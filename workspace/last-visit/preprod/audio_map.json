@@ -1,0 +1,2235 @@
+{
+ "file": "audio_exact.m4a / audio_exact.wav",
+ "duration_s": 155.413,
+ "fps": 30,
+ "frames": 4663,
+ "sample_rate": 44100,
+ "channels": 2,
+ "codec": "aac",
+ "method": [
+  "earshot timeline --detail high (956 events, 12 sections, loudness)",
+  "librosa 1.0.1 on the demucs htdemucs no_vocals stem (tempo, low-band onsets, band energies)",
+  "demucs vocals stem for voice-activity islands"
+ ],
+ "loudness": {
+  "integrated_lufs": -14.1,
+  "true_peak_dbtp": -2.9,
+  "lra_lu": 2.6,
+  "max_momentary": {
+   "t": 125.1,
+   "lufs": -9.8
+  },
+  "max_short_term": {
+   "start": 133.0,
+   "end": 136.0,
+   "lufs": -12.3
+  },
+  "note": "Flat, loud, voice-forward master (LRA 2.6 LU). Every phrase gap dips 6-12 LU (momentary to -22/-26 LUFS) because the music bed sits at -32 dBFS RMS under the voice; the bed itself only rises meaningfully from 93 s.",
+  "momentary_lufs_per_second": [
+   -13.5,
+   -14.4,
+   -14.8,
+   -16.1,
+   -18.7,
+   -13.4,
+   -14.9,
+   -16.1,
+   -17.0,
+   -13.5,
+   -13.9,
+   -15.8,
+   -17.2,
+   -12.6,
+   -17.5,
+   -14.1,
+   -16.5,
+   -13.0,
+   -15.3,
+   -19.9,
+   -17.8,
+   -12.3,
+   -15.2,
+   -18.5,
+   -13.3,
+   -14.6,
+   -18.2,
+   -19.5,
+   -12.7,
+   -13.5,
+   -16.5,
+   -12.9,
+   -14.4,
+   -13.7,
+   -20.1,
+   -16.5,
+   -13.1,
+   -18.3,
+   -14.9,
+   -12.9,
+   -19.2,
+   -13.6,
+   -13.5,
+   -18.7,
+   -15.5,
+   -16.4,
+   -16.9,
+   -15.6,
+   -12.5,
+   -14.1,
+   -18.6,
+   -18.5,
+   -14.9,
+   -16.8,
+   -14.6,
+   -14.9,
+   -16.5,
+   -17.3,
+   -17.7,
+   -13.3,
+   -13.8,
+   -13.6,
+   -19.9,
+   -12.4,
+   -18.9,
+   -13.6,
+   -13.8,
+   -18.4,
+   -18.0,
+   -13.7,
+   -18.5,
+   -13.1,
+   -17.4,
+   -14.0,
+   -15.5,
+   -14.7,
+   -15.5,
+   -18.4,
+   -13.4,
+   -15.2,
+   -13.5,
+   -15.9,
+   -13.1,
+   -13.1,
+   -11.8,
+   -15.6,
+   -14.1,
+   -15.1,
+   -17.6,
+   -17.9,
+   -13.6,
+   -16.9,
+   -22.1,
+   -16.9,
+   -14.7,
+   -17.0,
+   -15.3,
+   -17.9,
+   -13.2,
+   -14.5,
+   -14.5,
+   -14.5,
+   -16.9,
+   -17.5,
+   -15.1,
+   -17.8,
+   -13.3,
+   -15.1,
+   -13.2,
+   -15.7,
+   -15.4,
+   -12.4,
+   -16.1,
+   -13.0,
+   -16.0,
+   -15.3,
+   -13.8,
+   -13.2,
+   -13.4,
+   -15.7,
+   -12.8,
+   -16.7,
+   -16.2,
+   -12.9,
+   -16.3,
+   -15.1,
+   -13.9,
+   -14.9,
+   -12.1,
+   -15.0,
+   -11.9,
+   -15.6,
+   -12.9,
+   -12.7,
+   -14.9,
+   -11.5,
+   -13.7,
+   -15.4,
+   -12.2,
+   -14.0,
+   -14.8,
+   -12.7,
+   -12.7,
+   -15.5,
+   -12.8,
+   -14.1,
+   -14.6,
+   -16.8,
+   -14.3,
+   -15.7,
+   -19.5,
+   -22.3,
+   -23.6,
+   -28.6,
+   -36.7,
+   -47.3
+  ],
+  "short_term_lufs_0p5s_from_1p5s": [
+   -13.6,
+   -14.6,
+   -14.3,
+   -14.3,
+   -14.5,
+   -15.1,
+   -14.9,
+   -13.9,
+   -14.6,
+   -14.7,
+   -14.1,
+   -14.7,
+   -15.0,
+   -14.7,
+   -14.5,
+   -14.6,
+   -14.0,
+   -13.9,
+   -13.6,
+   -14.5,
+   -14.3,
+   -13.8,
+   -14.1,
+   -13.5,
+   -14.3,
+   -13.8,
+   -14.0,
+   -13.9,
+   -14.3,
+   -14.6,
+   -13.6,
+   -13.6,
+   -13.7,
+   -14.5,
+   -14.9,
+   -14.4,
+   -15.7,
+   -15.4,
+   -14.7,
+   -14.3,
+   -14.0,
+   -14.5,
+   -14.5,
+   -14.5,
+   -14.4,
+   -14.9,
+   -14.4,
+   -14.5,
+   -14.3,
+   -14.8,
+   -16.2,
+   -15.3,
+   -14.8,
+   -14.7,
+   -14.2,
+   -13.7,
+   -13.4,
+   -13.7,
+   -13.8,
+   -13.9,
+   -13.6,
+   -14.0,
+   -13.7,
+   -13.9,
+   -14.9,
+   -14.2,
+   -15.1,
+   -15.2,
+   -14.7,
+   -14.7,
+   -14.4,
+   -15.6,
+   -14.4,
+   -14.2,
+   -14.4,
+   -14.3,
+   -14.6,
+   -13.9,
+   -14.3,
+   -14.1,
+   -14.4,
+   -14.7,
+   -14.4,
+   -14.4,
+   -14.5,
+   -15.8,
+   -15.5,
+   -14.8,
+   -14.7,
+   -15.6,
+   -15.1,
+   -14.2,
+   -14.0,
+   -14.1,
+   -13.7,
+   -13.7,
+   -14.3,
+   -14.4,
+   -15.7,
+   -15.9,
+   -15.8,
+   -16.1,
+   -15.4,
+   -15.1,
+   -14.5,
+   -14.1,
+   -14.4,
+   -14.4,
+   -14.0,
+   -14.3,
+   -14.9,
+   -14.8,
+   -15.2,
+   -14.6,
+   -15.0,
+   -14.4,
+   -13.9,
+   -13.7,
+   -13.5,
+   -13.5,
+   -14.2,
+   -14.3,
+   -13.6,
+   -14.5,
+   -15.0,
+   -14.4,
+   -13.8,
+   -14.3,
+   -14.3,
+   -14.5,
+   -14.1,
+   -15.0,
+   -15.0,
+   -14.8,
+   -15.3,
+   -14.7,
+   -15.3,
+   -14.1,
+   -13.9,
+   -13.9,
+   -14.4,
+   -14.4,
+   -13.6,
+   -14.6,
+   -14.8,
+   -15.0,
+   -14.6,
+   -14.5,
+   -14.7,
+   -15.1,
+   -15.4,
+   -14.9,
+   -15.0,
+   -14.3,
+   -14.6,
+   -14.3,
+   -13.4,
+   -13.7,
+   -13.8,
+   -14.4,
+   -13.8,
+   -13.0,
+   -13.7,
+   -13.3,
+   -12.7,
+   -12.7,
+   -13.0,
+   -13.3,
+   -13.1,
+   -13.9,
+   -14.2,
+   -14.6,
+   -14.7,
+   -15.5,
+   -16.4,
+   -15.4,
+   -15.4,
+   -15.4,
+   -15.3,
+   -15.1,
+   -15.5,
+   -15.8,
+   -16.7,
+   -15.9,
+   -15.5,
+   -16.1,
+   -15.1,
+   -14.8,
+   -14.6,
+   -15.4,
+   -15.7,
+   -14.7,
+   -14.4,
+   -15.0,
+   -14.5,
+   -13.3,
+   -13.3,
+   -13.9,
+   -13.9,
+   -13.6,
+   -14.4,
+   -14.9,
+   -15.5,
+   -14.9,
+   -15.2,
+   -15.7,
+   -15.6,
+   -15.8,
+   -14.5,
+   -14.9,
+   -14.8,
+   -14.2,
+   -13.5,
+   -13.9,
+   -14.3,
+   -14.1,
+   -14.4,
+   -14.0,
+   -13.7,
+   -13.6,
+   -13.8,
+   -13.2,
+   -13.0,
+   -13.9,
+   -14.4,
+   -14.3,
+   -14.0,
+   -14.9,
+   -14.6,
+   -13.7,
+   -13.8,
+   -13.6,
+   -13.4,
+   -13.0,
+   -13.6,
+   -14.0,
+   -13.6,
+   -13.7,
+   -14.3,
+   -14.6,
+   -14.4,
+   -14.2,
+   -14.3,
+   -14.6,
+   -14.2,
+   -13.7,
+   -13.6,
+   -14.0,
+   -14.2,
+   -13.7,
+   -13.7,
+   -13.5,
+   -13.1,
+   -12.9,
+   -13.1,
+   -12.7,
+   -12.4,
+   -13.1,
+   -13.7,
+   -13.2,
+   -13.1,
+   -13.1,
+   -13.0,
+   -13.3,
+   -12.7,
+   -13.1,
+   -12.3,
+   -12.5,
+   -12.7,
+   -12.7,
+   -12.9,
+   -13.0,
+   -13.1,
+   -13.1,
+   -13.1,
+   -12.6,
+   -12.8,
+   -12.7,
+   -13.2,
+   -12.9,
+   -13.1,
+   -12.7,
+   -13.1,
+   -12.9,
+   -13.0,
+   -13.5,
+   -13.3,
+   -14.2,
+   -13.3,
+   -13.7,
+   -14.2,
+   -14.4,
+   -14.7,
+   -14.5,
+   -15.4,
+   -15.6,
+   -15.9,
+   -16.7,
+   -18.0,
+   -19.2,
+   -20.8,
+   -22.2,
+   -23.4,
+   -24.9,
+   -26.0
+  ],
+  "music_stem_rms_db_per_second": [
+   -33.8,
+   -30.5,
+   -29.3,
+   -29.0,
+   -29.3,
+   -28.6,
+   -32.0,
+   -32.4,
+   -31.7,
+   -31.9,
+   -31.5,
+   -30.4,
+   -31.3,
+   -31.4,
+   -31.7,
+   -32.8,
+   -31.2,
+   -30.4,
+   -30.4,
+   -32.4,
+   -31.9,
+   -33.3,
+   -34.3,
+   -32.3,
+   -34.3,
+   -31.1,
+   -31.5,
+   -30.9,
+   -33.7,
+   -33.9,
+   -32.4,
+   -30.4,
+   -30.9,
+   -33.6,
+   -31.6,
+   -32.5,
+   -33.9,
+   -32.8,
+   -31.0,
+   -31.1,
+   -30.7,
+   -32.3,
+   -34.7,
+   -32.9,
+   -33.0,
+   -30.2,
+   -30.4,
+   -31.6,
+   -32.6,
+   -31.7,
+   -29.5,
+   -29.9,
+   -29.0,
+   -28.9,
+   -32.6,
+   -31.1,
+   -29.9,
+   -32.9,
+   -31.7,
+   -30.5,
+   -31.7,
+   -32.8,
+   -32.3,
+   -34.6,
+   -32.0,
+   -34.0,
+   -31.6,
+   -30.6,
+   -31.5,
+   -33.0,
+   -32.8,
+   -33.1,
+   -30.0,
+   -28.9,
+   -29.5,
+   -34.6,
+   -33.9,
+   -28.0,
+   -27.9,
+   -29.4,
+   -26.3,
+   -27.9,
+   -26.3,
+   -29.5,
+   -33.2,
+   -29.7,
+   -34.1,
+   -31.0,
+   -28.1,
+   -27.0,
+   -36.6,
+   -29.8,
+   -43.6,
+   -42.5,
+   -27.2,
+   -26.5,
+   -25.8,
+   -24.7,
+   -27.3,
+   -22.7,
+   -23.6,
+   -23.4,
+   -24.4,
+   -24.9,
+   -24.9,
+   -24.2,
+   -23.0,
+   -20.9,
+   -23.2,
+   -22.5,
+   -21.6,
+   -23.6,
+   -22.1,
+   -21.9,
+   -21.6,
+   -23.0,
+   -23.7,
+   -25.0,
+   -19.4,
+   -22.3,
+   -23.8,
+   -24.6,
+   -22.7,
+   -26.0,
+   -28.8,
+   -26.1,
+   -26.7,
+   -25.8,
+   -25.3,
+   -25.1,
+   -25.4,
+   -24.2,
+   -23.7,
+   -25.2,
+   -25.7,
+   -24.5,
+   -24.3,
+   -26.2,
+   -24.9,
+   -24.1,
+   -24.4,
+   -23.6,
+   -26.2,
+   -21.8,
+   -21.8,
+   -22.4,
+   -24.0,
+   -23.9,
+   -27.2,
+   -25.0,
+   -26.4,
+   -25.0,
+   -26.9,
+   -33.8,
+   -37.1,
+   -52.7
+  ],
+  "voice_stem_rms_db_per_second": [
+   -17.7,
+   -24.0,
+   -18.4,
+   -35.7,
+   -27.3,
+   -25.8,
+   -24.4,
+   -20.2,
+   -37.8,
+   -20.1,
+   -21.6,
+   -28.3,
+   -34.1,
+   -17.1,
+   -27.1,
+   -20.6,
+   -20.6,
+   -30.6,
+   -22.2,
+   -36.3,
+   -36.7,
+   -23.0,
+   -21.8,
+   -32.5,
+   -16.5,
+   -26.3,
+   -31.7,
+   -35.9,
+   -19.2,
+   -19.2,
+   -19.8,
+   -27.0,
+   -23.6,
+   -18.5,
+   -43.2,
+   -26.4,
+   -19.7,
+   -23.6,
+   -32.2,
+   -22.0,
+   -35.8,
+   -20.4,
+   -18.1,
+   -36.5,
+   -18.5,
+   -37.3,
+   -21.2,
+   -34.7,
+   -21.0,
+   -20.3,
+   -41.5,
+   -31.5,
+   -25.3,
+   -36.7,
+   -21.3,
+   -20.4,
+   -36.4,
+   -34.3,
+   -24.2,
+   -29.2,
+   -21.0,
+   -25.4,
+   -39.0,
+   -15.3,
+   -38.3,
+   -18.1,
+   -18.3,
+   -33.7,
+   -37.8,
+   -18.8,
+   -38.5,
+   -16.3,
+   -23.8,
+   -32.4,
+   -23.7,
+   -18.2,
+   -19.3,
+   -35.8,
+   -21.5,
+   -19.7,
+   -29.2,
+   -23.7,
+   -28.7,
+   -20.7,
+   -16.2,
+   -34.0,
+   -17.6,
+   -28.4,
+   -37.2,
+   -42.4,
+   -16.8,
+   -37.8,
+   -37.9,
+   -31.7,
+   -18.3,
+   -35.2,
+   -19.5,
+   -37.9,
+   -17.5,
+   -35.6,
+   -18.6,
+   -29.8,
+   -33.0,
+   -32.7,
+   -22.9,
+   -39.4,
+   -26.3,
+   -33.9,
+   -20.4,
+   -34.0,
+   -38.7,
+   -17.3,
+   -31.8,
+   -19.9,
+   -39.1,
+   -28.8,
+   -29.9,
+   -17.8,
+   -25.8,
+   -21.0,
+   -18.9,
+   -24.6,
+   -23.2,
+   -21.4,
+   -22.8,
+   -18.7,
+   -20.0,
+   -20.7,
+   -16.0,
+   -20.2,
+   -17.6,
+   -22.0,
+   -18.7,
+   -15.1,
+   -22.4,
+   -16.8,
+   -17.8,
+   -22.3,
+   -17.7,
+   -18.2,
+   -22.0,
+   -21.4,
+   -20.0,
+   -25.7,
+   -23.1,
+   -20.3,
+   -20.2,
+   -23.3,
+   -22.8,
+   -20.0,
+   -25.1,
+   -30.9,
+   -29.3,
+   -33.6,
+   -43.5,
+   -59.4
+  ]
+ },
+ "music": {
+  "tempo_bpm_librosa_music_stem": 76.0,
+  "tempo_bpm_earshot": 77.5,
+  "beat_period_s": 0.79,
+  "regularity": "LOW. earshot pulse_clarity 0.033, beat_regularity 0.076 (\"no steady beat grid\"); windowed grid fits on the stem low-band hits give 68-84 bpm with a drifting phase. The bed is a voice-locked rubato, not a click-track. Do NOT cut to a metric grid; cut to phrase boundaries, the hit list and the chase pulses.",
+  "beats_s_earshot": [
+   0.01,
+   0.74,
+   1.45,
+   2.17,
+   2.95,
+   3.58,
+   4.42,
+   5.27,
+   6.12,
+   6.95,
+   7.66,
+   8.39,
+   9.14,
+   9.88,
+   10.62,
+   11.57,
+   12.36,
+   13.14,
+   13.94,
+   14.73,
+   15.5,
+   16.2,
+   17.09,
+   17.86,
+   18.65,
+   19.35,
+   20.1,
+   20.8,
+   21.65,
+   22.47,
+   23.2,
+   23.97,
+   24.84,
+   25.73,
+   26.53,
+   27.32,
+   28.1,
+   28.89,
+   29.66,
+   30.51,
+   31.25,
+   31.98,
+   32.68,
+   33.4,
+   34.27,
+   35.05,
+   35.75,
+   36.52,
+   37.25,
+   38.0,
+   38.77,
+   39.67,
+   40.42,
+   41.07,
+   41.72,
+   42.42,
+   43.18,
+   43.92,
+   44.56,
+   45.36,
+   46.08,
+   46.86,
+   47.59,
+   48.41,
+   49.15,
+   49.94,
+   50.67,
+   51.4,
+   52.09,
+   52.83,
+   53.64,
+   54.46,
+   55.22,
+   55.93,
+   56.66,
+   57.39,
+   58.2,
+   58.92,
+   59.7,
+   60.35,
+   61.09,
+   61.83,
+   62.59,
+   63.35,
+   64.2,
+   64.96,
+   65.74,
+   66.55,
+   67.41,
+   68.13,
+   68.85,
+   69.6,
+   70.3,
+   71.14,
+   71.86,
+   72.54,
+   73.22,
+   73.94,
+   74.66,
+   75.42,
+   76.18,
+   76.96,
+   77.67,
+   78.44,
+   79.17,
+   79.9,
+   80.54,
+   81.34,
+   82.12,
+   82.9,
+   83.67,
+   84.41,
+   85.05,
+   85.85,
+   86.62,
+   87.34,
+   88.15,
+   88.96,
+   89.68,
+   90.41,
+   91.08,
+   91.76,
+   92.4,
+   93.16,
+   93.99,
+   94.86,
+   95.66,
+   96.44,
+   97.27,
+   98.09,
+   98.87,
+   99.69,
+   100.55,
+   101.43,
+   102.23,
+   103.05,
+   103.88,
+   104.61,
+   105.55,
+   106.31,
+   107.08,
+   107.86,
+   108.65,
+   109.53,
+   110.33,
+   111.1,
+   111.93,
+   112.73,
+   113.53,
+   114.34,
+   115.05,
+   115.76,
+   116.47,
+   117.17,
+   117.93,
+   118.7,
+   119.5,
+   120.34,
+   121.12,
+   121.88,
+   122.68,
+   123.44,
+   124.17,
+   124.82,
+   125.63,
+   126.37,
+   127.13,
+   127.85,
+   128.74,
+   129.52,
+   130.3,
+   131.1,
+   132.0,
+   132.86,
+   133.64,
+   134.45,
+   135.2,
+   135.99,
+   136.8,
+   137.66,
+   138.42,
+   139.19,
+   140.06,
+   140.85,
+   141.62,
+   142.47,
+   143.3,
+   144.07,
+   144.82,
+   145.59,
+   146.43,
+   147.23,
+   147.99,
+   148.8,
+   149.59,
+   150.37,
+   151.16,
+   151.98,
+   152.78,
+   153.57,
+   154.34,
+   155.11
+  ],
+  "downbeats_s_earshot_guess": [
+   0.74,
+   3.58,
+   6.95,
+   9.88,
+   13.14,
+   16.2,
+   19.35,
+   22.47,
+   25.73,
+   28.89,
+   31.98,
+   35.05,
+   38.0,
+   41.07,
+   43.92,
+   46.86,
+   49.94,
+   52.83,
+   55.93,
+   58.92,
+   61.83,
+   64.96,
+   68.13,
+   71.14,
+   73.94,
+   76.96,
+   79.9,
+   82.9,
+   85.85,
+   88.96,
+   91.76,
+   94.86,
+   98.09,
+   101.43,
+   104.61,
+   107.86,
+   111.1,
+   114.34,
+   117.17,
+   120.34,
+   123.44,
+   126.37,
+   129.52,
+   132.86,
+   135.99,
+   139.19,
+   142.47,
+   145.59,
+   148.8,
+   151.98,
+   155.11
+  ],
+  "note": "downbeats are a 4/4 guess every 4th earshot beat; low confidence. The only rigorous grids are the chase pulses 77.67-91.06 s (listed as hits)."
+ },
+ "music_sections": [
+  {
+   "id": "M0",
+   "start": 0.0,
+   "end": 24.0,
+   "label": "bed A: lo-fi/trap bed, vocal-chop motif, thin low end, ~76 bpm rubato",
+   "music_stem_db": -32,
+   "evidence": "earshot section 0:00-0:24; stem low band 6-11 dB; hi band quiet"
+  },
+  {
+   "id": "M1",
+   "start": 24.0,
+   "end": 35.05,
+   "label": "uplifter into \"ग़ायब\" then cooler bed; noise riser 24.6-26.95 s, ends on a cut-off at ~26.95 s",
+   "music_stem_db": -32,
+   "evidence": "stem hi band 0 -> 18 dB at 24.5-26.5 then 0 at 27.0; earshot RISER 26.05, WHOOSH 25.27"
+  },
+  {
+   "id": "M2",
+   "start": 35.05,
+   "end": 45.4,
+   "label": "bed B: sub hit at 36.23, shimmer pad 38.9-40.6 (ice-chime layer under the false memory), then quiet",
+   "music_stem_db": -31,
+   "evidence": "earshot HIT sub bass drop 36.23; hi band 11-13 dB at 39.0-40.5"
+  },
+  {
+   "id": "M3",
+   "start": 45.4,
+   "end": 51.5,
+   "label": "BUILD: rising noise/shimmer riser 44.5-50.8 s resolving on a bass impact at 50.75 (the false \"realisation\")",
+   "music_stem_db": -30,
+   "evidence": "hi band 4 -> 18 dB 44.5-50.5, cut to -2 at 51.0; low-band hit 50.75"
+  },
+  {
+   "id": "M4",
+   "start": 51.5,
+   "end": 77.6,
+   "label": "bed C: groove with bass notes 50.75-56.0 (0.6 s apart), then sparse and steady (low end drops to 4-10 dB at 63-75 s)",
+   "music_stem_db": -31,
+   "evidence": "low-band hits 50.75,52.87,53.51,54.18,55.0,56.04"
+  },
+  {
+   "id": "M5",
+   "start": 77.67,
+   "end": 91.0,
+   "label": "CHASE: 4 PM. Driving sub pulses with ACCELERATING spacing 0.60 -> 0.43 s (77.67 ... 91.06), shimmer hats 80.5-83.5, riser/whoosh peak 85.95 (+42 dB), mids removed 84-91 (pulse + sub only; earshot tags it \"heartbeat/throbbing\" 87.45-92.5)",
+   "music_stem_db": -27,
+   "evidence": "low band 22-31 dB; stem mid band 11-15 dB at 84-93"
+  },
+  {
+   "id": "M6",
+   "start": 91.0,
+   "end": 92.55,
+   "label": "sub BOOM 91.0-91.9 (peak 91.46) decaying into the drop-out",
+   "music_stem_db": -24,
+   "evidence": "stem total 35-37 dB at 91.1-91.6 then 3-12 dB at 91.9-92.4; earshot HIT 91.46 937 ms"
+  },
+  {
+   "id": "M7",
+   "start": 92.55,
+   "end": 92.96,
+   "label": "TOTAL DROP-OUT (-35 LUFS). Voice and music both near silent for 0.4 s",
+   "music_stem_db": -43,
+   "evidence": "earshot silence 92.55-92.95 (drop, -35.3 LUFS)"
+  },
+  {
+   "id": "M8",
+   "start": 92.96,
+   "end": 123.0,
+   "label": "bed D \"pond\": music comes back 8 dB louder than the opening (stem -26 -> -21 dB): sustained sub-bass + warm pad/vocal chop, no percussion; soft low hits at 94.2, 96.2, 102.6, 116.67",
+   "music_stem_db": -23,
+   "evidence": "stem low band 31-36 dB; loud-music plateau 95-122 s"
+  },
+  {
+   "id": "M9",
+   "start": 123.0,
+   "end": 139.0,
+   "label": "bed D continues, voice at its loudest (125.1 s momentary -9.8 LUFS; 133-136 s short-term -12.3 LUFS). Low hit 126.47",
+   "music_stem_db": -25,
+   "evidence": "earshot max_momentary / max_short_term"
+  },
+  {
+   "id": "M10",
+   "start": 139.0,
+   "end": 150.3,
+   "label": "bed E: same bed with a bright shimmer/hat layer 143.5-150.5 (hi band 5-12 dB), low hits 139.29, 142.48, 148.82; voice ends ~150.95",
+   "music_stem_db": -23,
+   "evidence": "stem hi band; earshot sections 138.45-150.3"
+  },
+  {
+   "id": "M11",
+   "start": 150.3,
+   "end": 155.413,
+   "label": "OUTRO: music-only tail. Pad + music-box/glockenspiel line (note at 152.55), low thump 153.97, fade from -18 to -43 LUFS. Voice is gone after ~150.95",
+   "music_stem_db": -30,
+   "evidence": "earshot section 150.3-155.41 \"music box, sad and melancholic\" -23 LUFS; NOTE glockenspiel 152.55; silence tail 154.4-155.41"
+  }
+ ],
+ "hits_and_accents": [
+  {
+   "t": 0.0,
+   "f": 0,
+   "what": "file start: audio is already at -12 LUFS at t=0 (voice starts on frame 0)",
+   "kind": "sync"
+  },
+  {
+   "t": 24.21,
+   "f": 726,
+   "what": "spoken-word accent +26 dB (\"उन्हें\" after the pause)",
+   "kind": "accent"
+  },
+  {
+   "t": 26.95,
+   "f": 808,
+   "what": "riser cut-off / riser end; \"बिना किसी goodbye\" follows",
+   "kind": "hit"
+  },
+  {
+   "t": 36.23,
+   "f": 1087,
+   "what": "sub-bass drop on \"और मेरी\" (Lily intro)",
+   "kind": "hit"
+  },
+  {
+   "t": 38.9,
+   "f": 1167,
+   "what": "ice-chime shimmer begins under \"पिछली winter\"",
+   "kind": "layer"
+  },
+  {
+   "t": 50.75,
+   "f": 1522,
+   "what": "BASS IMPACT ending the 44.5-50.8 riser: \"तब मुझे समझ आया\" (false realisation)",
+   "kind": "HIT"
+  },
+  {
+   "t": 52.87,
+   "f": 1586,
+   "what": "bass note on \"Lily\"",
+   "kind": "hit"
+  },
+  {
+   "t": 53.51,
+   "f": 1605,
+   "what": "bass note (\"और मैंने क़सम\")",
+   "kind": "hit"
+  },
+  {
+   "t": 54.36,
+   "f": 1631,
+   "what": "strongest spoken accent in the file (+28 dB): \"क़सम खाई थी\"",
+   "kind": "ACCENT"
+  },
+  {
+   "t": 77.67,
+   "f": 2330,
+   "what": "bass re-enters on \"शाम के चार बजते ही\": chase heartbeat starts",
+   "kind": "HIT"
+  },
+  {
+   "t": 78.27,
+   "f": 2348,
+   "what": "chase pulse 2",
+   "kind": "pulse"
+  },
+  {
+   "t": 78.86,
+   "f": 2366,
+   "what": "chase pulse 3 (strongest, +8.8 dB): 4:00 on the clock",
+   "kind": "HIT"
+  },
+  {
+   "t": 79.45,
+   "f": 2384,
+   "what": "chase pulse 4",
+   "kind": "pulse"
+  },
+  {
+   "t": 80.0,
+   "f": 2400,
+   "what": "chase pulse 5",
+   "kind": "pulse"
+  },
+  {
+   "t": 80.55,
+   "f": 2416,
+   "what": "pulse 6",
+   "kind": "pulse"
+  },
+  {
+   "t": 81.08,
+   "f": 2432,
+   "what": "pulse 7",
+   "kind": "pulse"
+  },
+  {
+   "t": 82.15,
+   "f": 2464,
+   "what": "pulse 8",
+   "kind": "pulse"
+  },
+  {
+   "t": 82.66,
+   "f": 2480,
+   "what": "pulse 9",
+   "kind": "pulse"
+  },
+  {
+   "t": 83.17,
+   "f": 2495,
+   "what": "pulse 10",
+   "kind": "pulse"
+  },
+  {
+   "t": 83.66,
+   "f": 2510,
+   "what": "pulse 11",
+   "kind": "pulse"
+  },
+  {
+   "t": 84.15,
+   "f": 2524,
+   "what": "pulse 12",
+   "kind": "pulse"
+  },
+  {
+   "t": 84.63,
+   "f": 2539,
+   "what": "pulse 13",
+   "kind": "pulse"
+  },
+  {
+   "t": 85.1,
+   "f": 2553,
+   "what": "pulse 14",
+   "kind": "pulse"
+  },
+  {
+   "t": 85.95,
+   "f": 2578,
+   "what": "whoosh/riser peak (+41.9 dB, loudest non-voice event): \"अगर उसने वो pond देख लिया\"",
+   "kind": "HIT"
+  },
+  {
+   "t": 86.02,
+   "f": 2581,
+   "what": "pulse 15",
+   "kind": "pulse"
+  },
+  {
+   "t": 86.47,
+   "f": 2594,
+   "what": "pulse 16",
+   "kind": "pulse"
+  },
+  {
+   "t": 86.92,
+   "f": 2608,
+   "what": "pulse 17",
+   "kind": "pulse"
+  },
+  {
+   "t": 87.37,
+   "f": 2621,
+   "what": "pulse 18",
+   "kind": "pulse"
+  },
+  {
+   "t": 87.8,
+   "f": 2634,
+   "what": "pulse 19",
+   "kind": "pulse"
+  },
+  {
+   "t": 88.21,
+   "f": 2646,
+   "what": "pulse 20",
+   "kind": "pulse"
+  },
+  {
+   "t": 89.05,
+   "f": 2672,
+   "what": "pulse 21",
+   "kind": "pulse"
+  },
+  {
+   "t": 90.06,
+   "f": 2702,
+   "what": "pulse 22",
+   "kind": "pulse"
+  },
+  {
+   "t": 90.28,
+   "f": 2708,
+   "what": "pulse 23",
+   "kind": "pulse"
+  },
+  {
+   "t": 90.67,
+   "f": 2720,
+   "what": "pulse 24",
+   "kind": "pulse"
+  },
+  {
+   "t": 91.0,
+   "f": 2730,
+   "what": "SUB BOOM onset (rises to 91.46, ends 91.9)",
+   "kind": "HIT"
+  },
+  {
+   "t": 92.55,
+   "f": 2776,
+   "what": "TOTAL DROP-OUT begins (0.4 s)",
+   "kind": "DROP"
+  },
+  {
+   "t": 92.96,
+   "f": 2789,
+   "what": "drop-out ends: voice + music return; music is 8 dB louder from here",
+   "kind": "HIT"
+  },
+  {
+   "t": 94.2,
+   "f": 2826,
+   "what": "soft low hit",
+   "kind": "soft"
+  },
+  {
+   "t": 96.25,
+   "f": 2888,
+   "what": "soft low hit",
+   "kind": "soft"
+  },
+  {
+   "t": 102.62,
+   "f": 3079,
+   "what": "soft low hit (during \"वो रो रही थी\" lead-in)",
+   "kind": "soft"
+  },
+  {
+   "t": 116.67,
+   "f": 3500,
+   "what": "low hit on \"Dad का\"",
+   "kind": "hit"
+  },
+  {
+   "t": 126.47,
+   "f": 3794,
+   "what": "low hit on \"अब मैं ग़ायब हो जाऊँगा\"",
+   "kind": "hit"
+  },
+  {
+   "t": 139.29,
+   "f": 4179,
+   "what": "low hit (\"अब कभी भी बर्फ़ पर\")",
+   "kind": "soft"
+  },
+  {
+   "t": 142.48,
+   "f": 4274,
+   "what": "low hit (\"हँस भी रही थी\")",
+   "kind": "soft"
+  },
+  {
+   "t": 148.82,
+   "f": 4465,
+   "what": "low hit (\"बर्फ़ पर अपने\")",
+   "kind": "soft"
+  },
+  {
+   "t": 152.55,
+   "f": 4576,
+   "what": "glockenspiel/music-box note (outro title beat)",
+   "kind": "HIT"
+  },
+  {
+   "t": 153.97,
+   "f": 4619,
+   "what": "final low thump",
+   "kind": "soft"
+  }
+ ],
+ "swells": [
+  {
+   "start": 44.5,
+   "end": 50.8,
+   "type": "riser",
+   "what": "build to the false realisation"
+  },
+  {
+   "start": 77.67,
+   "end": 91.0,
+   "type": "accelerating pulse",
+   "what": "chase"
+  },
+  {
+   "start": 92.96,
+   "end": 122,
+   "type": "level step +8 dB",
+   "what": "music plateau after the drop"
+  },
+  {
+   "start": 133.0,
+   "end": 136.0,
+   "type": "loudest short-term",
+   "what": "Thank you / the hug"
+  },
+  {
+   "start": 150.3,
+   "end": 155.4,
+   "type": "fade-out",
+   "what": "outro"
+  }
+ ],
+ "silences": [
+  {
+   "start": 92.55,
+   "end": 92.95,
+   "dur": 0.4,
+   "kind": "total drop-out",
+   "level_lufs": -35.3
+  },
+  {
+   "start": 154.4,
+   "end": 155.413,
+   "dur": 1.01,
+   "kind": "tail fade to silence",
+   "level_lufs": -42.1
+  }
+ ],
+ "phrase_dips": [
+  {
+   "start": 3.1,
+   "end": 3.56,
+   "dur": 0.46,
+   "frames": [
+    93,
+    107
+   ]
+  },
+  {
+   "start": 4.76,
+   "end": 5.26,
+   "dur": 0.5,
+   "frames": [
+    143,
+    158
+   ]
+  },
+  {
+   "start": 8.02,
+   "end": 8.46,
+   "dur": 0.44,
+   "frames": [
+    241,
+    254
+   ]
+  },
+  {
+   "start": 12.28,
+   "end": 12.7,
+   "dur": 0.42,
+   "frames": [
+    368,
+    381
+   ]
+  },
+  {
+   "start": 14.56,
+   "end": 14.88,
+   "dur": 0.32,
+   "frames": [
+    437,
+    446
+   ]
+  },
+  {
+   "start": 16.92,
+   "end": 17.28,
+   "dur": 0.36,
+   "frames": [
+    508,
+    518
+   ]
+  },
+  {
+   "start": 19.64,
+   "end": 20.1,
+   "dur": 0.46,
+   "frames": [
+    589,
+    603
+   ]
+  },
+  {
+   "start": 20.62,
+   "end": 21.14,
+   "dur": 0.52,
+   "frames": [
+    619,
+    634
+   ]
+  },
+  {
+   "start": 23.6,
+   "end": 23.96,
+   "dur": 0.36,
+   "frames": [
+    708,
+    719
+   ]
+  },
+  {
+   "start": 26.52,
+   "end": 26.84,
+   "dur": 0.32,
+   "frames": [
+    796,
+    805
+   ]
+  },
+  {
+   "start": 27.64,
+   "end": 28.08,
+   "dur": 0.44,
+   "frames": [
+    829,
+    842
+   ]
+  },
+  {
+   "start": 30.92,
+   "end": 31.24,
+   "dur": 0.32,
+   "frames": [
+    928,
+    937
+   ]
+  },
+  {
+   "start": 34.48,
+   "end": 35.0,
+   "dur": 0.52,
+   "frames": [
+    1034,
+    1050
+   ]
+  },
+  {
+   "start": 37.96,
+   "end": 38.36,
+   "dur": 0.4,
+   "frames": [
+    1139,
+    1151
+   ]
+  },
+  {
+   "start": 40.66,
+   "end": 41.06,
+   "dur": 0.4,
+   "frames": [
+    1220,
+    1232
+   ]
+  },
+  {
+   "start": 43.48,
+   "end": 43.86,
+   "dur": 0.38,
+   "frames": [
+    1304,
+    1316
+   ]
+  },
+  {
+   "start": 45.12,
+   "end": 45.48,
+   "dur": 0.36,
+   "frames": [
+    1354,
+    1364
+   ]
+  },
+  {
+   "start": 47.04,
+   "end": 47.4,
+   "dur": 0.36,
+   "frames": [
+    1411,
+    1422
+   ]
+  },
+  {
+   "start": 50.28,
+   "end": 50.88,
+   "dur": 0.6,
+   "frames": [
+    1508,
+    1526
+   ]
+  },
+  {
+   "start": 51.68,
+   "end": 52.06,
+   "dur": 0.38,
+   "frames": [
+    1550,
+    1562
+   ]
+  },
+  {
+   "start": 53.24,
+   "end": 53.64,
+   "dur": 0.4,
+   "frames": [
+    1597,
+    1609
+   ]
+  },
+  {
+   "start": 56.18,
+   "end": 56.64,
+   "dur": 0.46,
+   "frames": [
+    1685,
+    1699
+   ]
+  },
+  {
+   "start": 57.64,
+   "end": 57.98,
+   "dur": 0.34,
+   "frames": [
+    1729,
+    1739
+   ]
+  },
+  {
+   "start": 58.86,
+   "end": 59.24,
+   "dur": 0.38,
+   "frames": [
+    1766,
+    1777
+   ]
+  },
+  {
+   "start": 62.46,
+   "end": 63.02,
+   "dur": 0.56,
+   "frames": [
+    1874,
+    1891
+   ]
+  },
+  {
+   "start": 64.5,
+   "end": 64.9,
+   "dur": 0.4,
+   "frames": [
+    1935,
+    1947
+   ]
+  },
+  {
+   "start": 67.2,
+   "end": 67.58,
+   "dur": 0.38,
+   "frames": [
+    2016,
+    2027
+   ]
+  },
+  {
+   "start": 68.3,
+   "end": 68.76,
+   "dur": 0.46,
+   "frames": [
+    2049,
+    2063
+   ]
+  },
+  {
+   "start": 70.54,
+   "end": 70.92,
+   "dur": 0.38,
+   "frames": [
+    2116,
+    2128
+   ]
+  },
+  {
+   "start": 72.96,
+   "end": 73.32,
+   "dur": 0.36,
+   "frames": [
+    2189,
+    2200
+   ]
+  },
+  {
+   "start": 77.34,
+   "end": 77.8,
+   "dur": 0.46,
+   "frames": [
+    2320,
+    2334
+   ]
+  },
+  {
+   "start": 80.02,
+   "end": 80.34,
+   "dur": 0.32,
+   "frames": [
+    2401,
+    2410
+   ]
+  },
+  {
+   "start": 81.86,
+   "end": 82.28,
+   "dur": 0.42,
+   "frames": [
+    2456,
+    2468
+   ]
+  },
+  {
+   "start": 85.4,
+   "end": 85.84,
+   "dur": 0.44,
+   "frames": [
+    2562,
+    2575
+   ]
+  },
+  {
+   "start": 88.24,
+   "end": 88.72,
+   "dur": 0.48,
+   "frames": [
+    2647,
+    2662
+   ]
+  },
+  {
+   "start": 89.38,
+   "end": 89.92,
+   "dur": 0.54,
+   "frames": [
+    2681,
+    2698
+   ]
+  },
+  {
+   "start": 91.18,
+   "end": 91.6,
+   "dur": 0.42,
+   "frames": [
+    2735,
+    2748
+   ]
+  },
+  {
+   "start": 92.54,
+   "end": 92.96,
+   "dur": 0.42,
+   "frames": [
+    2776,
+    2789
+   ]
+  },
+  {
+   "start": 93.42,
+   "end": 93.74,
+   "dur": 0.32,
+   "frames": [
+    2803,
+    2812
+   ]
+  },
+  {
+   "start": 95.12,
+   "end": 95.52,
+   "dur": 0.4,
+   "frames": [
+    2854,
+    2866
+   ]
+  },
+  {
+   "start": 97.08,
+   "end": 97.48,
+   "dur": 0.4,
+   "frames": [
+    2912,
+    2924
+   ]
+  },
+  {
+   "start": 99.18,
+   "end": 99.64,
+   "dur": 0.46,
+   "frames": [
+    2975,
+    2989
+   ]
+  },
+  {
+   "start": 101.08,
+   "end": 101.48,
+   "dur": 0.4,
+   "frames": [
+    3032,
+    3044
+   ]
+  },
+  {
+   "start": 102.66,
+   "end": 103.04,
+   "dur": 0.38,
+   "frames": [
+    3080,
+    3091
+   ]
+  },
+  {
+   "start": 103.66,
+   "end": 104.1,
+   "dur": 0.44,
+   "frames": [
+    3110,
+    3123
+   ]
+  },
+  {
+   "start": 104.96,
+   "end": 105.36,
+   "dur": 0.4,
+   "frames": [
+    3149,
+    3161
+   ]
+  },
+  {
+   "start": 105.84,
+   "end": 106.28,
+   "dur": 0.44,
+   "frames": [
+    3175,
+    3188
+   ]
+  },
+  {
+   "start": 107.22,
+   "end": 107.54,
+   "dur": 0.32,
+   "frames": [
+    3217,
+    3226
+   ]
+  },
+  {
+   "start": 109.34,
+   "end": 109.68,
+   "dur": 0.34,
+   "frames": [
+    3280,
+    3290
+   ]
+  },
+  {
+   "start": 110.42,
+   "end": 110.84,
+   "dur": 0.42,
+   "frames": [
+    3313,
+    3325
+   ]
+  },
+  {
+   "start": 112.38,
+   "end": 112.72,
+   "dur": 0.34,
+   "frames": [
+    3371,
+    3382
+   ]
+  },
+  {
+   "start": 114.3,
+   "end": 114.78,
+   "dur": 0.48,
+   "frames": [
+    3429,
+    3443
+   ]
+  },
+  {
+   "start": 119.9,
+   "end": 120.28,
+   "dur": 0.38,
+   "frames": [
+    3597,
+    3608
+   ]
+  },
+  {
+   "start": 124.24,
+   "end": 124.68,
+   "dur": 0.44,
+   "frames": [
+    3727,
+    3740
+   ]
+  },
+  {
+   "start": 125.86,
+   "end": 126.34,
+   "dur": 0.48,
+   "frames": [
+    3776,
+    3790
+   ]
+  },
+  {
+   "start": 131.5,
+   "end": 131.84,
+   "dur": 0.34,
+   "frames": [
+    3945,
+    3955
+   ]
+  },
+  {
+   "start": 137.2,
+   "end": 137.5,
+   "dur": 0.3,
+   "frames": [
+    4116,
+    4125
+   ]
+  },
+  {
+   "start": 143.66,
+   "end": 144.14,
+   "dur": 0.48,
+   "frames": [
+    4310,
+    4324
+   ]
+  }
+ ],
+ "sfx_in_original_mix": {
+  "summary": "There are NO discrete foley/SFX in the original mix (no footsteps, door, wind, snow). All \"UI/pop/voice\" tags from earshot are word onsets of the narration. What exists is music-bed design: 4 risers/impacts and one drop-out.",
+  "items": [
+   {
+    "t": 26.95,
+    "kind": "riser end (noise uplifter 24.6-26.95)"
+   },
+   {
+    "t": 36.23,
+    "kind": "sub drop"
+   },
+   {
+    "t": "44.5-50.8",
+    "kind": "riser -> impact at 50.75"
+   },
+   {
+    "t": 77.67,
+    "kind": "bass re-entry"
+   },
+   {
+    "t": 85.95,
+    "kind": "whoosh/riser peak"
+   },
+   {
+    "t": "87.4-91.1",
+    "kind": "heartbeat-like sub pulses"
+   },
+   {
+    "t": 91.46,
+    "kind": "sub boom 937 ms"
+   },
+   {
+    "t": "92.55-92.95",
+    "kind": "total drop-out"
+   },
+   {
+    "t": 152.55,
+    "kind": "glockenspiel note"
+   }
+  ],
+  "constraint": "Audio must stay unchanged and nothing may be added on top; so the picture must carry foley-free scenes (snow, steps, wind) convincingly: lean on visible physics (breath, snow puffs, ripples)."
+ },
+ "picture_cut_guidance": {
+  "rule": "Cuts land inside a speech gap (0.3-0.6 s) or within +-2 frames of a phrase onset or a listed hit. The phrase-gap list is in phrase_dips; mid-gap is the default cut frame.",
+  "must_hit": [
+   {
+    "t": 0.0,
+    "f": 0,
+    "what": "frame 0 hook"
+   },
+   {
+    "t": 5.36,
+    "f": 161,
+    "what": "\"sunrise\" word: sun cracks the horizon"
+   },
+   {
+    "t": 26.95,
+    "f": 808,
+    "what": "riser cut-off"
+   },
+   {
+    "t": 50.75,
+    "f": 1523,
+    "what": "bass impact: cut to the boy realising"
+   },
+   {
+    "t": 54.36,
+    "f": 1631,
+    "what": "oath accent"
+   },
+   {
+    "t": 77.67,
+    "f": 2330,
+    "what": "4:00 clock, chase starts"
+   },
+   {
+    "t": 78.86,
+    "f": 2366,
+    "what": "strongest pulse"
+   },
+   {
+    "t": 85.95,
+    "f": 2578,
+    "what": "whoosh peak"
+   },
+   {
+    "t": 91.0,
+    "f": 2730,
+    "what": "sub boom onset"
+   },
+   {
+    "t": 92.55,
+    "f": 2777,
+    "what": "drop-out: void beat"
+   },
+   {
+    "t": 92.96,
+    "f": 2789,
+    "what": "everything returns"
+   },
+   {
+    "t": 116.67,
+    "f": 3500,
+    "what": "Dad hit"
+   },
+   {
+    "t": 121.62,
+    "f": 3649,
+    "what": "\"आज\" of the reveal line; words at 122.08 and 122.66"
+   },
+   {
+    "t": 126.47,
+    "f": 3794,
+    "what": "\"ग़ायब\" hit"
+   },
+   {
+    "t": 146.04,
+    "f": 4381,
+    "what": "\"डूब\": sun disappears, vanish"
+   },
+   {
+    "t": 152.55,
+    "f": 4577,
+    "what": "outro note: title beat"
+   }
+  ],
+  "reveal_sting": "There is NO sting at the twist itself. The audio builds the emotion with a sub boom (91.0-91.9) and a 0.4 s total drop-out at 92.55 BEFORE Lily speaks, then plays the three reveal lines (reflection 101.5, nobody beside her 105.4, one set of prints 107.5, \"my Visit\" 122.7) over a calm, loud bed with no hits. Picture design must therefore make the reveals land with its own punctuation (dolly-zoom, hold, letterbox, hit-stop) and treat 92.55 s as the big held-breath beat."
+ },
+ "earshot_sections_raw": [
+  {
+   "start": 0.0,
+   "end": 24.0,
+   "label": "trap beat?, vocal chop, confident and cool | also: speech synthesizer (AST) | voice: voice-over narration",
+   "lufs": -14.1
+  },
+  {
+   "start": 24.0,
+   "end": 35.05,
+   "label": "inspirational corporate background music?, vocal chop, confident and cool | also: spray (AST) | voice: voice-over narration",
+   "lufs": -14.1
+  },
+  {
+   "start": 35.05,
+   "end": 45.4,
+   "label": "trap beat?, vocal chop, confident and cool | voice: voice-over narration",
+   "lufs": -14.4
+  },
+  {
+   "start": 45.4,
+   "end": 51.5,
+   "label": "inspirational corporate background music, vocal chop, confident and cool | voice: voice-over narration",
+   "lufs": -14.2
+  },
+  {
+   "start": 51.5,
+   "end": 80.4,
+   "label": "trap beat?, vocal chop, confident and cool | also: chop, speech synthesizer (AST) | voice: voice-over narration",
+   "lufs": -14.3
+  },
+  {
+   "start": 80.4,
+   "end": 87.45,
+   "label": "techno music, vocal chop, confident and cool | voice: voice-over narration",
+   "lufs": -13.3
+  },
+  {
+   "start": 87.45,
+   "end": 92.5,
+   "label": "also: heart sounds, heartbeat, throbbing, heart murmur (AST) | voice: voice-over narration",
+   "lufs": -15.3
+  },
+  {
+   "start": 92.5,
+   "end": 114.6,
+   "label": "inspirational corporate background music?, vocal chop | voice: voice-over narration",
+   "lufs": -14.4
+  },
+  {
+   "start": 114.6,
+   "end": 138.45,
+   "label": "inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration",
+   "lufs": -13.5
+  },
+  {
+   "start": 138.45,
+   "end": 144.1,
+   "label": "inspirational corporate background music?, vocal chop, confident and cool | also: bow-wow, domestic animals, pets (AST) | voice: voice-over narration",
+   "lufs": -12.8
+  },
+  {
+   "start": 144.1,
+   "end": 150.3,
+   "label": "funk music?, vocal chop, confident and cool | voice: voice-over narration",
+   "lufs": -14.3
+  },
+  {
+   "start": 150.3,
+   "end": 155.41,
+   "label": "indie pop music?, music box, sad and melancholic",
+   "lufs": -23.1
+  }
+ ],
+ "caveats": [
+  "The 5 s tail is the only music-only stretch; the brief's 19.6-23.4 and 34.8-50.4 gaps contain narration (see transcript_fixed.md).",
+  "earshot tags such as \"chat message pop\" are voice onsets, not SFX.",
+  "Section boundaries inside the continuous bed are judgement calls from stem energy, not hard edits."
+ ]
+}

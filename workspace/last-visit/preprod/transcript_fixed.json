@@ -1,0 +1,6950 @@
+{
+ "meta": {
+  "title": "The Last Visit",
+  "source": "audio_exact.m4a (AAC 44.1 kHz stereo, 155.413 s); analysis decode audio_exact.wav 48 kHz",
+  "duration_s": 155.413,
+  "video_duration_s": 155.433,
+  "fps": 30,
+  "frames": 4663,
+  "method": [
+   "faster-whisper small transcript.json (given) used for word timing",
+   "faster-whisper medium re-run (this session) over the whole file + targeted windows: recovers the speech the small model missed (19.9-23.6 s and 35.0-50.5 s) and many spellings",
+   "demucs htdemucs vocal stem -> voice-activity islands (>=0.14 s gaps) used as hard phrase boundaries; ASR word times were linearly re-fitted inside each island (+-0.1 s accuracy; whisper small-medium word times drift up to 0.3 s on stretched words)",
+   "Hindi-grammar read by hand; English words restored in Latin script"
+  ],
+  "speakers": {
+   "NARRATOR": "the boy, narration (past tense, to the viewer)",
+   "NARRATOR_SPOKEN": "the boy speaking aloud inside the scene (to Lily). Same voice as the narration; captions show it in quotes",
+   "LILY": "Lily, quoted. The same male narrator voice reads her lines; captions need a distinct colour"
+  },
+  "warnings": [
+   "The brief says 19.6-23.4 s and 34.8-50.4 s are music-only gaps. They are NOT: they contain narration the small ASR dropped (rule sentence, ages, last winter, bedsheets, Dad, Mom, pancakes). Voice-activity from the demucs vocal stem confirms speech in both windows. The only true music-only stretch is the tail 150.95-155.41 s.",
+   "The \"I love you\" guess at 132.7 s decodes as \"Thank you\" (whisper-medium \"थाइंक्यू\", small \"आईईईईउ\"); medium confidence, confirm by ear.",
+   "Low-confidence tokens (confirm by ear): L66 \"Dad\" (116.4-116.7), L80 \"हमेशा के लिए\", L84 final words \"छोड़ते हुए\", L26 \"incident\" vs \"accident\", L76 Thank you.",
+   "Text in lines may mix scripts on purpose: Devanagari for Hindi, Latin for English (Visit, sunrise, mirror, footprints, ...)."
+  ]
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 0.0,
+   "end": 1.8,
+   "text": "इस शहर में जब किसी की मौत हो जाती है,",
+   "words": [
+    {
+     "w": "इस",
+     "start": 0.0,
+     "end": 0.152,
+     "lang": "hi",
+     "start_frame": 0,
+     "end_frame": 5
+    },
+    {
+     "w": "शहर",
+     "start": 0.152,
+     "end": 0.434,
+     "lang": "hi",
+     "start_frame": 5,
+     "end_frame": 13
+    },
+    {
+     "w": "में",
+     "start": 0.434,
+     "end": 0.607,
+     "lang": "hi",
+     "start_frame": 13,
+     "end_frame": 18
+    },
+    {
+     "w": "जब",
+     "start": 0.607,
+     "end": 0.781,
+     "lang": "hi",
+     "start_frame": 18,
+     "end_frame": 23
+    },
+    {
+     "w": "किसी",
+     "start": 0.781,
+     "end": 0.976,
+     "lang": "hi",
+     "start_frame": 23,
+     "end_frame": 29
+    },
+    {
+     "w": "की",
+     "start": 0.976,
+     "end": 1.084,
+     "lang": "hi",
+     "start_frame": 29,
+     "end_frame": 33
+    },
+    {
+     "w": "मौत",
+     "start": 1.084,
+     "end": 1.28,
+     "lang": "hi",
+     "start_frame": 33,
+     "end_frame": 38
+    },
+    {
+     "w": "हो",
+     "start": 1.28,
+     "end": 1.431,
+     "lang": "hi",
+     "start_frame": 38,
+     "end_frame": 43
+    },
+    {
+     "w": "जाती",
+     "start": 1.431,
+     "end": 1.67,
+     "lang": "hi",
+     "start_frame": 43,
+     "end_frame": 50
+    },
+    {
+     "w": "है,",
+     "start": 1.67,
+     "end": 1.8,
+     "lang": "hi",
+     "start_frame": 50,
+     "end_frame": 54
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "शेहर",
+     "fixed": "शहर"
+    },
+    {
+     "asr": "देथ",
+     "fixed": "मौत"
+    }
+   ],
+   "note": "ASR gave \"इस\" 20 ms; widened. \"देथ\" is the Hindi \"death\": Hindi \"मौत\" chosen because the reel says \"जब किसी की मौत हो जाती है\"; whisper-medium agrees.",
+   "start_frame": 0,
+   "end_frame": 54
+  },
+  {
+   "id": "L02",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 1.96,
+   "end": 3.1,
+   "text": "तो उन्हें एक और दिन मिलता है.",
+   "words": [
+    {
+     "w": "तो",
+     "start": 1.96,
+     "end": 2.107,
+     "lang": "hi",
+     "start_frame": 59,
+     "end_frame": 63
+    },
+    {
+     "w": "उन्हें",
+     "start": 2.107,
+     "end": 2.254,
+     "lang": "hi",
+     "start_frame": 63,
+     "end_frame": 68
+    },
+    {
+     "w": "एक",
+     "start": 2.254,
+     "end": 2.456,
+     "lang": "hi",
+     "start_frame": 68,
+     "end_frame": 74
+    },
+    {
+     "w": "और",
+     "start": 2.456,
+     "end": 2.659,
+     "lang": "hi",
+     "start_frame": 74,
+     "end_frame": 80
+    },
+    {
+     "w": "दिन",
+     "start": 2.659,
+     "end": 2.751,
+     "lang": "hi",
+     "start_frame": 80,
+     "end_frame": 83
+    },
+    {
+     "w": "मिलता",
+     "start": 2.751,
+     "end": 2.99,
+     "lang": "hi",
+     "start_frame": 83,
+     "end_frame": 90
+    },
+    {
+     "w": "है.",
+     "start": 2.99,
+     "end": 3.1,
+     "lang": "hi",
+     "start_frame": 90,
+     "end_frame": 93
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "उने",
+     "fixed": "उन्हें"
+    }
+   ],
+   "note": "",
+   "start_frame": 59,
+   "end_frame": 93
+  },
+  {
+   "id": "L03",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 3.56,
+   "end": 4.76,
+   "text": "हम इसे the Visit कहते हैं.",
+   "words": [
+    {
+     "w": "हम",
+     "start": 3.56,
+     "end": 3.674,
+     "lang": "hi",
+     "start_frame": 107,
+     "end_frame": 110
+    },
+    {
+     "w": "इसे",
+     "start": 3.674,
+     "end": 3.836,
+     "lang": "hi",
+     "start_frame": 110,
+     "end_frame": 115
+    },
+    {
+     "w": "the",
+     "start": 3.836,
+     "end": 3.998,
+     "lang": "en",
+     "start_frame": 115,
+     "end_frame": 120
+    },
+    {
+     "w": "Visit",
+     "start": 3.998,
+     "end": 4.29,
+     "lang": "en",
+     "start_frame": 120,
+     "end_frame": 129
+    },
+    {
+     "w": "कहते",
+     "start": 4.29,
+     "end": 4.484,
+     "lang": "hi",
+     "start_frame": 129,
+     "end_frame": 135
+    },
+    {
+     "w": "हैं.",
+     "start": 4.484,
+     "end": 4.76,
+     "lang": "hi",
+     "start_frame": 135,
+     "end_frame": 143
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "दविजट",
+     "fixed": "the Visit (split into 2 words)"
+    }
+   ],
+   "note": "ASR merged \"the Visit\" into one token; split. Hard 0.4 s pause after \"हैं\".",
+   "start_frame": 107,
+   "end_frame": 143
+  },
+  {
+   "id": "L04",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 5.26,
+   "end": 6.58,
+   "text": "वो sunrise के वक़्त वापस आते हैं,",
+   "words": [
+    {
+     "w": "वो",
+     "start": 5.26,
+     "end": 5.39,
+     "lang": "hi",
+     "start_frame": 158,
+     "end_frame": 162
+    },
+    {
+     "w": "sunrise",
+     "start": 5.39,
+     "end": 5.725,
+     "lang": "en",
+     "start_frame": 162,
+     "end_frame": 172
+    },
+    {
+     "w": "के",
+     "start": 5.725,
+     "end": 5.818,
+     "lang": "hi",
+     "start_frame": 172,
+     "end_frame": 175
+    },
+    {
+     "w": "वक़्त",
+     "start": 5.818,
+     "end": 5.948,
+     "lang": "hi",
+     "start_frame": 175,
+     "end_frame": 178
+    },
+    {
+     "w": "वापस",
+     "start": 5.948,
+     "end": 6.171,
+     "lang": "hi",
+     "start_frame": 178,
+     "end_frame": 185
+    },
+    {
+     "w": "आते",
+     "start": 6.171,
+     "end": 6.357,
+     "lang": "hi",
+     "start_frame": 185,
+     "end_frame": 191
+    },
+    {
+     "w": "हैं,",
+     "start": 6.357,
+     "end": 6.58,
+     "lang": "hi",
+     "start_frame": 191,
+     "end_frame": 197
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "संड़ाइस",
+     "fixed": "sunrise"
+    },
+    {
+     "asr": "वबस",
+     "fixed": "वक़्त"
+    },
+    {
+     "asr": "अपस",
+     "fixed": "वापस"
+    }
+   ],
+   "note": "\"वबस अपस\" is \"वक़्त वापस\" (word boundary was wrong).",
+   "start_frame": 158,
+   "end_frame": 197
+  },
+  {
+   "id": "L05",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 6.74,
+   "end": 8.02,
+   "text": "और sunset होते ही चले जाते हैं.",
+   "words": [
+    {
+     "w": "और",
+     "start": 6.74,
+     "end": 6.876,
+     "lang": "hi",
+     "start_frame": 202,
+     "end_frame": 206
+    },
+    {
+     "w": "sunset",
+     "start": 6.876,
+     "end": 7.128,
+     "lang": "en",
+     "start_frame": 206,
+     "end_frame": 214
+    },
+    {
+     "w": "होते",
+     "start": 7.128,
+     "end": 7.419,
+     "lang": "hi",
+     "start_frame": 214,
+     "end_frame": 223
+    },
+    {
+     "w": "ही",
+     "start": 7.419,
+     "end": 7.496,
+     "lang": "hi",
+     "start_frame": 223,
+     "end_frame": 225
+    },
+    {
+     "w": "चले",
+     "start": 7.496,
+     "end": 7.652,
+     "lang": "hi",
+     "start_frame": 225,
+     "end_frame": 230
+    },
+    {
+     "w": "जाते",
+     "start": 7.652,
+     "end": 7.884,
+     "lang": "hi",
+     "start_frame": 230,
+     "end_frame": 237
+    },
+    {
+     "w": "हैं.",
+     "start": 7.884,
+     "end": 8.02,
+     "lang": "hi",
+     "start_frame": 237,
+     "end_frame": 241
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "संसेट",
+     "fixed": "sunset"
+    }
+   ],
+   "note": "",
+   "start_frame": 202,
+   "end_frame": 241
+  },
+  {
+   "id": "L06",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 8.46,
+   "end": 9.4,
+   "text": "वो तुम्हारे साथ खाते हैं,",
+   "words": [
+    {
+     "w": "वो",
+     "start": 8.46,
+     "end": 8.542,
+     "lang": "hi",
+     "start_frame": 254,
+     "end_frame": 256
+    },
+    {
+     "w": "तुम्हारे",
+     "start": 8.542,
+     "end": 8.787,
+     "lang": "hi",
+     "start_frame": 256,
+     "end_frame": 264
+    },
+    {
+     "w": "साथ",
+     "start": 8.787,
+     "end": 8.91,
+     "lang": "hi",
+     "start_frame": 264,
+     "end_frame": 267
+    },
+    {
+     "w": "खाते",
+     "start": 8.91,
+     "end": 9.237,
+     "lang": "hi",
+     "start_frame": 267,
+     "end_frame": 277
+    },
+    {
+     "w": "हैं,",
+     "start": 9.237,
+     "end": 9.4,
+     "lang": "hi",
+     "start_frame": 277,
+     "end_frame": 282
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "तुमहरे",
+     "fixed": "तुम्हारे"
+    }
+   ],
+   "note": "",
+   "start_frame": 254,
+   "end_frame": 282
+  },
+  {
+   "id": "L07",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 9.62,
+   "end": 11.24,
+   "text": "हँसते हैं, तुम्हें गले लगाते हैं.",
+   "words": [
+    {
+     "w": "हँसते",
+     "start": 9.62,
+     "end": 9.96,
+     "lang": "hi",
+     "start_frame": 289,
+     "end_frame": 299
+    },
+    {
+     "w": "हैं,",
+     "start": 9.96,
+     "end": 10.12,
+     "lang": "hi",
+     "start_frame": 299,
+     "end_frame": 304
+    },
+    {
+     "w": "तुम्हें",
+     "start": 10.4,
+     "end": 10.56,
+     "lang": "hi",
+     "start_frame": 312,
+     "end_frame": 317
+    },
+    {
+     "w": "गले",
+     "start": 10.56,
+     "end": 10.74,
+     "lang": "hi",
+     "start_frame": 317,
+     "end_frame": 322
+    },
+    {
+     "w": "लगाते",
+     "start": 10.74,
+     "end": 11.06,
+     "lang": "hi",
+     "start_frame": 322,
+     "end_frame": 332
+    },
+    {
+     "w": "हैं.",
+     "start": 11.06,
+     "end": 11.24,
+     "lang": "hi",
+     "start_frame": 332,
+     "end_frame": 337
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "असते",
+     "fixed": "हँसते"
+    },
+    {
+     "asr": "तुमहे",
+     "fixed": "तुम्हें"
+    }
+   ],
+   "note": "\"असते\" = \"हँसते\" (dropped the first consonant). Gap 10.28-10.42 is a breath.",
+   "start_frame": 289,
+   "end_frame": 337
+  },
+  {
+   "id": "L08",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 11.5,
+   "end": 12.28,
+   "text": "बिल्कुल पहले की तरह.",
+   "words": [
+    {
+     "w": "बिल्कुल",
+     "start": 11.5,
+     "end": 11.9,
+     "lang": "hi",
+     "start_frame": 345,
+     "end_frame": 357
+    },
+    {
+     "w": "पहले",
+     "start": 11.9,
+     "end": 12.06,
+     "lang": "hi",
+     "start_frame": 357,
+     "end_frame": 362
+    },
+    {
+     "w": "की",
+     "start": 12.06,
+     "end": 12.14,
+     "lang": "hi",
+     "start_frame": 362,
+     "end_frame": 364
+    },
+    {
+     "w": "तरह.",
+     "start": 12.14,
+     "end": 12.28,
+     "lang": "hi",
+     "start_frame": 364,
+     "end_frame": 368
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "बिलकुल पहले कितारा",
+     "fixed": "बिल्कुल पहले की तरह"
+    }
+   ],
+   "note": "ASR fused this with L09 into one segment and mangled \"की तरह\" as \"कितारा\". Split.",
+   "start_frame": 345,
+   "end_frame": 368
+  },
+  {
+   "id": "L09",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 12.7,
+   "end": 14.56,
+   "text": "लेकिन Visitors की reflection mirror में नहीं दिखती.",
+   "words": [
+    {
+     "w": "लेकिन",
+     "start": 12.7,
+     "end": 12.955,
+     "lang": "hi",
+     "start_frame": 381,
+     "end_frame": 389
+    },
+    {
+     "w": "Visitors",
+     "start": 12.955,
+     "end": 13.327,
+     "lang": "en",
+     "start_frame": 389,
+     "end_frame": 400
+    },
+    {
+     "w": "की",
+     "start": 13.327,
+     "end": 13.424,
+     "lang": "hi",
+     "start_frame": 400,
+     "end_frame": 403
+    },
+    {
+     "w": "reflection",
+     "start": 13.424,
+     "end": 13.816,
+     "lang": "en",
+     "start_frame": 403,
+     "end_frame": 414
+    },
+    {
+     "w": "mirror",
+     "start": 13.816,
+     "end": 14.11,
+     "lang": "en",
+     "start_frame": 414,
+     "end_frame": 423
+    },
+    {
+     "w": "में",
+     "start": 14.11,
+     "end": 14.208,
+     "lang": "hi",
+     "start_frame": 423,
+     "end_frame": 426
+    },
+    {
+     "w": "नहीं",
+     "start": 14.208,
+     "end": 14.325,
+     "lang": "hi",
+     "start_frame": 426,
+     "end_frame": 430
+    },
+    {
+     "w": "दिखती.",
+     "start": 14.325,
+     "end": 14.56,
+     "lang": "hi",
+     "start_frame": 430,
+     "end_frame": 437
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "विजटरस",
+     "fixed": "Visitors"
+    },
+    {
+     "asr": "रेफलेक्षन",
+     "fixed": "reflection"
+    },
+    {
+     "asr": "मिलर",
+     "fixed": "mirror"
+    },
+    {
+     "asr": "दिकती",
+     "fixed": "दिखती"
+    }
+   ],
+   "note": "CLUE 1 line (mirror).",
+   "start_frame": 381,
+   "end_frame": 437
+  },
+  {
+   "id": "L10",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 14.88,
+   "end": 16.92,
+   "text": "उनके footprints बर्फ़ पर बनते ही पिघल जाते हैं.",
+   "words": [
+    {
+     "w": "उनके",
+     "start": 14.88,
+     "end": 15.12,
+     "lang": "hi",
+     "start_frame": 446,
+     "end_frame": 454
+    },
+    {
+     "w": "footprints",
+     "start": 15.12,
+     "end": 15.52,
+     "lang": "en",
+     "start_frame": 454,
+     "end_frame": 466
+    },
+    {
+     "w": "बर्फ़",
+     "start": 15.52,
+     "end": 15.78,
+     "lang": "hi",
+     "start_frame": 466,
+     "end_frame": 473
+    },
+    {
+     "w": "पर",
+     "start": 15.78,
+     "end": 15.96,
+     "lang": "hi",
+     "start_frame": 473,
+     "end_frame": 479
+    },
+    {
+     "w": "बनते",
+     "start": 15.96,
+     "end": 16.28,
+     "lang": "hi",
+     "start_frame": 479,
+     "end_frame": 488
+    },
+    {
+     "w": "ही",
+     "start": 16.28,
+     "end": 16.38,
+     "lang": "hi",
+     "start_frame": 488,
+     "end_frame": 491
+    },
+    {
+     "w": "पिघल",
+     "start": 16.38,
+     "end": 16.6,
+     "lang": "hi",
+     "start_frame": 491,
+     "end_frame": 498
+    },
+    {
+     "w": "जाते",
+     "start": 16.6,
+     "end": 16.86,
+     "lang": "hi",
+     "start_frame": 498,
+     "end_frame": 506
+    },
+    {
+     "w": "हैं.",
+     "start": 16.86,
+     "end": 16.92,
+     "lang": "hi",
+     "start_frame": 506,
+     "end_frame": 508
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "फुट्प्रिंष",
+     "fixed": "footprints"
+    },
+    {
+     "asr": "बरफ",
+     "fixed": "बर्फ़"
+    },
+    {
+     "asr": "पिखल",
+     "fixed": "पिघल"
+    }
+   ],
+   "note": "CLUE 2 line (footprints). ASR stretched \"हैं\" to 17.24; island ends 16.92.",
+   "start_frame": 446,
+   "end_frame": 508
+  },
+  {
+   "id": "L11",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 17.28,
+   "end": 19.64,
+   "text": "और उन्हें कभी याद नहीं रहता कि उनकी death कैसे हुई थी.",
+   "words": [
+    {
+     "w": "और",
+     "start": 17.28,
+     "end": 17.458,
+     "lang": "hi",
+     "start_frame": 518,
+     "end_frame": 524
+    },
+    {
+     "w": "उन्हें",
+     "start": 17.458,
+     "end": 17.597,
+     "lang": "hi",
+     "start_frame": 524,
+     "end_frame": 528
+    },
+    {
+     "w": "कभी",
+     "start": 17.597,
+     "end": 17.835,
+     "lang": "hi",
+     "start_frame": 528,
+     "end_frame": 535
+    },
+    {
+     "w": "याद",
+     "start": 17.835,
+     "end": 18.034,
+     "lang": "hi",
+     "start_frame": 535,
+     "end_frame": 541
+    },
+    {
+     "w": "नहीं",
+     "start": 18.034,
+     "end": 18.172,
+     "lang": "hi",
+     "start_frame": 541,
+     "end_frame": 545
+    },
+    {
+     "w": "रहता",
+     "start": 18.172,
+     "end": 18.47,
+     "lang": "hi",
+     "start_frame": 545,
+     "end_frame": 554
+    },
+    {
+     "w": "कि",
+     "start": 18.47,
+     "end": 18.728,
+     "lang": "hi",
+     "start_frame": 554,
+     "end_frame": 562
+    },
+    {
+     "w": "उनकी",
+     "start": 18.728,
+     "end": 18.926,
+     "lang": "hi",
+     "start_frame": 562,
+     "end_frame": 568
+    },
+    {
+     "w": "death",
+     "start": 18.926,
+     "end": 19.144,
+     "lang": "en",
+     "start_frame": 568,
+     "end_frame": 574
+    },
+    {
+     "w": "कैसे",
+     "start": 19.144,
+     "end": 19.382,
+     "lang": "hi",
+     "start_frame": 574,
+     "end_frame": 581
+    },
+    {
+     "w": "हुई",
+     "start": 19.382,
+     "end": 19.521,
+     "lang": "hi",
+     "start_frame": 581,
+     "end_frame": 586
+    },
+    {
+     "w": "थी.",
+     "start": 19.521,
+     "end": 19.64,
+     "lang": "hi",
+     "start_frame": 586,
+     "end_frame": 589
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "रहाता",
+     "fixed": "रहता"
+    },
+    {
+     "asr": "देथ",
+     "fixed": "death"
+    },
+    {
+     "asr": "ती",
+     "fixed": "थी"
+    }
+   ],
+   "note": "CLUE 3 line (they do not remember how they died). Small mis-heard \"उने\".",
+   "start_frame": 518,
+   "end_frame": 589
+  },
+  {
+   "id": "L12",
+   "speaker": "NARRATOR",
+   "confidence": "medium",
+   "start": 20.1,
+   "end": 20.62,
+   "text": "और एक rule है,",
+   "words": [
+    {
+     "w": "और",
+     "start": 20.1,
+     "end": 20.273,
+     "lang": "hi",
+     "start_frame": 603,
+     "end_frame": 608
+    },
+    {
+     "w": "एक",
+     "start": 20.273,
+     "end": 20.377,
+     "lang": "hi",
+     "start_frame": 608,
+     "end_frame": 611
+    },
+    {
+     "w": "rule",
+     "start": 20.377,
+     "end": 20.533,
+     "lang": "en",
+     "start_frame": 611,
+     "end_frame": 616
+    },
+    {
+     "w": "है,",
+     "start": 20.533,
+     "end": 20.62,
+     "lang": "hi",
+     "start_frame": 616,
+     "end_frame": 619
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "(missing in small ASR)",
+     "fixed": "और एक rule है,"
+    }
+   ],
+   "note": "RECOVERED. The original transcript had a \"gap\" 19.6-23.4; this is speech (vocal stem island 20.10-20.62 and 21.14-23.60; whisper-medium).",
+   "start_frame": 603,
+   "end_frame": 619
+  },
+  {
+   "id": "L13",
+   "speaker": "NARRATOR",
+   "confidence": "medium",
+   "start": 21.14,
+   "end": 23.6,
+   "text": "कभी भी किसी Visitor को मत बताना कि वो मर चुका है.",
+   "words": [
+    {
+     "w": "कभी",
+     "start": 21.14,
+     "end": 21.5,
+     "lang": "hi",
+     "start_frame": 634,
+     "end_frame": 645
+    },
+    {
+     "w": "भी",
+     "start": 21.5,
+     "end": 21.64,
+     "lang": "hi",
+     "start_frame": 645,
+     "end_frame": 649
+    },
+    {
+     "w": "किसी",
+     "start": 21.64,
+     "end": 21.88,
+     "lang": "hi",
+     "start_frame": 649,
+     "end_frame": 656
+    },
+    {
+     "w": "Visitor",
+     "start": 21.88,
+     "end": 22.22,
+     "lang": "en",
+     "start_frame": 656,
+     "end_frame": 667
+    },
+    {
+     "w": "को",
+     "start": 22.22,
+     "end": 22.36,
+     "lang": "hi",
+     "start_frame": 667,
+     "end_frame": 671
+    },
+    {
+     "w": "मत",
+     "start": 22.36,
+     "end": 22.52,
+     "lang": "hi",
+     "start_frame": 671,
+     "end_frame": 676
+    },
+    {
+     "w": "बताना",
+     "start": 22.52,
+     "end": 22.92,
+     "lang": "hi",
+     "start_frame": 676,
+     "end_frame": 688
+    },
+    {
+     "w": "कि",
+     "start": 22.92,
+     "end": 23.02,
+     "lang": "hi",
+     "start_frame": 688,
+     "end_frame": 691
+    },
+    {
+     "w": "वो",
+     "start": 23.02,
+     "end": 23.14,
+     "lang": "hi",
+     "start_frame": 691,
+     "end_frame": 694
+    },
+    {
+     "w": "मर",
+     "start": 23.14,
+     "end": 23.34,
+     "lang": "hi",
+     "start_frame": 694,
+     "end_frame": 700
+    },
+    {
+     "w": "चुका",
+     "start": 23.34,
+     "end": 23.58,
+     "lang": "hi",
+     "start_frame": 700,
+     "end_frame": 707
+    },
+    {
+     "w": "है.",
+     "start": 23.58,
+     "end": 23.6,
+     "lang": "hi",
+     "start_frame": 707,
+     "end_frame": 708
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "(missing in small ASR)",
+     "fixed": "कभी भी किसी Visitor को मत बताना कि वो मर चुका है."
+    }
+   ],
+   "note": "RECOVERED. THE RULE. Vocal stem shows a 0.14 s breath at 22.82-22.96 (after \"बताना\"). whisper-medium variants: \"विसिटर/विजेटर\" -> Visitor; \"चुखा\" -> चुका.",
+   "start_frame": 634,
+   "end_frame": 708
+  },
+  {
+   "id": "L14",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 23.96,
+   "end": 26.52,
+   "text": "अगर उन्हें सच पता चल गया, तो उसी वक़्त ग़ायब हो जाते हैं.",
+   "words": [
+    {
+     "w": "अगर",
+     "start": 23.96,
+     "end": 24.2,
+     "lang": "hi",
+     "start_frame": 719,
+     "end_frame": 726
+    },
+    {
+     "w": "उन्हें",
+     "start": 24.2,
+     "end": 24.4,
+     "lang": "hi",
+     "start_frame": 726,
+     "end_frame": 732
+    },
+    {
+     "w": "सच",
+     "start": 24.4,
+     "end": 24.6,
+     "lang": "hi",
+     "start_frame": 732,
+     "end_frame": 738
+    },
+    {
+     "w": "पता",
+     "start": 24.6,
+     "end": 24.82,
+     "lang": "hi",
+     "start_frame": 738,
+     "end_frame": 745
+    },
+    {
+     "w": "चल",
+     "start": 24.82,
+     "end": 24.98,
+     "lang": "hi",
+     "start_frame": 745,
+     "end_frame": 749
+    },
+    {
+     "w": "गया,",
+     "start": 24.98,
+     "end": 25.08,
+     "lang": "hi",
+     "start_frame": 749,
+     "end_frame": 752
+    },
+    {
+     "w": "तो",
+     "start": 25.3,
+     "end": 25.46,
+     "lang": "hi",
+     "start_frame": 759,
+     "end_frame": 764
+    },
+    {
+     "w": "उसी",
+     "start": 25.46,
+     "end": 25.7,
+     "lang": "hi",
+     "start_frame": 764,
+     "end_frame": 771
+    },
+    {
+     "w": "वक़्त",
+     "start": 25.7,
+     "end": 25.9,
+     "lang": "hi",
+     "start_frame": 771,
+     "end_frame": 777
+    },
+    {
+     "w": "ग़ायब",
+     "start": 25.9,
+     "end": 26.18,
+     "lang": "hi",
+     "start_frame": 777,
+     "end_frame": 785
+    },
+    {
+     "w": "हो",
+     "start": 26.18,
+     "end": 26.3,
+     "lang": "hi",
+     "start_frame": 785,
+     "end_frame": 789
+    },
+    {
+     "w": "जाते",
+     "start": 26.3,
+     "end": 26.42,
+     "lang": "hi",
+     "start_frame": 789,
+     "end_frame": 793
+    },
+    {
+     "w": "हैं.",
+     "start": 26.42,
+     "end": 26.52,
+     "lang": "hi",
+     "start_frame": 793,
+     "end_frame": 796
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "अगर उने सच पता चल गया तो उसी वक्त गायब हो जाते हैं",
+     "fixed": "corrected + start moved 23.38->23.96 (small ASR stretched \"अगर\" across the silence)"
+    }
+   ],
+   "note": "Vocal island 23.96-25.08 and 25.26-26.52. THE VANISH RULE.",
+   "start_frame": 719,
+   "end_frame": 796
+  },
+  {
+   "id": "L15",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 26.84,
+   "end": 27.64,
+   "text": "बिना किसी goodbye के.",
+   "words": [
+    {
+     "w": "बिना",
+     "start": 26.84,
+     "end": 27.1,
+     "lang": "hi",
+     "start_frame": 805,
+     "end_frame": 813
+    },
+    {
+     "w": "किसी",
+     "start": 27.1,
+     "end": 27.28,
+     "lang": "hi",
+     "start_frame": 813,
+     "end_frame": 818
+    },
+    {
+     "w": "goodbye",
+     "start": 27.28,
+     "end": 27.58,
+     "lang": "en",
+     "start_frame": 818,
+     "end_frame": 827
+    },
+    {
+     "w": "के.",
+     "start": 27.58,
+     "end": 27.64,
+     "lang": "hi",
+     "start_frame": 827,
+     "end_frame": 829
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "गुड़बाएके",
+     "fixed": "goodbye के (split)"
+    }
+   ],
+   "note": "Hard stop; 0.4 s silence follows (27.64-28.08).",
+   "start_frame": 805,
+   "end_frame": 829
+  },
+  {
+   "id": "L16",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 28.08,
+   "end": 30.92,
+   "text": "इसलिए Visit वाले दिन, families घर के सारे mirrors ढक देती हैं.",
+   "words": [
+    {
+     "w": "इसलिए",
+     "start": 28.08,
+     "end": 28.38,
+     "lang": "hi",
+     "start_frame": 842,
+     "end_frame": 851
+    },
+    {
+     "w": "Visit",
+     "start": 28.38,
+     "end": 28.62,
+     "lang": "en",
+     "start_frame": 851,
+     "end_frame": 859
+    },
+    {
+     "w": "वाले",
+     "start": 28.62,
+     "end": 28.8,
+     "lang": "hi",
+     "start_frame": 859,
+     "end_frame": 864
+    },
+    {
+     "w": "दिन,",
+     "start": 28.8,
+     "end": 29.04,
+     "lang": "hi",
+     "start_frame": 864,
+     "end_frame": 871
+    },
+    {
+     "w": "families",
+     "start": 29.22,
+     "end": 29.58,
+     "lang": "en",
+     "start_frame": 877,
+     "end_frame": 887
+    },
+    {
+     "w": "घर",
+     "start": 29.58,
+     "end": 29.74,
+     "lang": "hi",
+     "start_frame": 887,
+     "end_frame": 892
+    },
+    {
+     "w": "के",
+     "start": 29.74,
+     "end": 29.84,
+     "lang": "hi",
+     "start_frame": 892,
+     "end_frame": 895
+    },
+    {
+     "w": "सारे",
+     "start": 29.84,
+     "end": 30.18,
+     "lang": "hi",
+     "start_frame": 895,
+     "end_frame": 905
+    },
+    {
+     "w": "mirrors",
+     "start": 30.18,
+     "end": 30.44,
+     "lang": "en",
+     "start_frame": 905,
+     "end_frame": 913
+    },
+    {
+     "w": "ढक",
+     "start": 30.44,
+     "end": 30.62,
+     "lang": "hi",
+     "start_frame": 913,
+     "end_frame": 919
+    },
+    {
+     "w": "देती",
+     "start": 30.62,
+     "end": 30.84,
+     "lang": "hi",
+     "start_frame": 919,
+     "end_frame": 925
+    },
+    {
+     "w": "हैं.",
+     "start": 30.84,
+     "end": 30.92,
+     "lang": "hi",
+     "start_frame": 925,
+     "end_frame": 928
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "फामलीगs",
+     "fixed": "families"
+    },
+    {
+     "asr": "गर",
+     "fixed": "घर"
+    },
+    {
+     "asr": "मिररज",
+     "fixed": "mirrors"
+    },
+    {
+     "asr": "दब",
+     "fixed": "ढक"
+    }
+   ],
+   "note": "CLUE: mirrors covered.",
+   "start_frame": 842,
+   "end_frame": 928
+  },
+  {
+   "id": "L17",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 31.24,
+   "end": 32.34,
+   "text": "newspapers छुपा देती हैं,",
+   "words": [
+    {
+     "w": "newspapers",
+     "start": 31.24,
+     "end": 31.714,
+     "lang": "en",
+     "start_frame": 937,
+     "end_frame": 951
+    },
+    {
+     "w": "छुपा",
+     "start": 31.714,
+     "end": 31.961,
+     "lang": "hi",
+     "start_frame": 951,
+     "end_frame": 959
+    },
+    {
+     "w": "देती",
+     "start": 31.961,
+     "end": 32.15,
+     "lang": "hi",
+     "start_frame": 959,
+     "end_frame": 964
+    },
+    {
+     "w": "हैं,",
+     "start": 32.15,
+     "end": 32.34,
+     "lang": "hi",
+     "start_frame": 964,
+     "end_frame": 970
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "नूस पेपर",
+     "fixed": "newspapers (merged)"
+    },
+    {
+     "asr": "सचबा",
+     "fixed": "छुपा"
+    }
+   ],
+   "note": "CLUE: newspapers hidden. (Medium says \"newspapers\", small says singular-ish; plural fits \"देती हैं\".)",
+   "start_frame": 937,
+   "end_frame": 970
+  },
+  {
+   "id": "L18",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 32.58,
+   "end": 34.48,
+   "text": "और ज़रूरत से ज़्यादा ख़ुश दिखने की कोशिश करती हैं.",
+   "words": [
+    {
+     "w": "और",
+     "start": 32.58,
+     "end": 32.753,
+     "lang": "hi",
+     "start_frame": 977,
+     "end_frame": 983
+    },
+    {
+     "w": "ज़रूरत",
+     "start": 32.753,
+     "end": 33.041,
+     "lang": "hi",
+     "start_frame": 983,
+     "end_frame": 991
+    },
+    {
+     "w": "से",
+     "start": 33.041,
+     "end": 33.213,
+     "lang": "hi",
+     "start_frame": 991,
+     "end_frame": 996
+    },
+    {
+     "w": "ज़्यादा",
+     "start": 33.213,
+     "end": 33.52,
+     "lang": "hi",
+     "start_frame": 996,
+     "end_frame": 1006
+    },
+    {
+     "w": "ख़ुश",
+     "start": 33.52,
+     "end": 33.655,
+     "lang": "hi",
+     "start_frame": 1006,
+     "end_frame": 1010
+    },
+    {
+     "w": "दिखने",
+     "start": 33.655,
+     "end": 33.885,
+     "lang": "hi",
+     "start_frame": 1010,
+     "end_frame": 1017
+    },
+    {
+     "w": "की",
+     "start": 33.885,
+     "end": 34.0,
+     "lang": "hi",
+     "start_frame": 1017,
+     "end_frame": 1020
+    },
+    {
+     "w": "कोशिश",
+     "start": 34.0,
+     "end": 34.192,
+     "lang": "hi",
+     "start_frame": 1020,
+     "end_frame": 1026
+    },
+    {
+     "w": "करती",
+     "start": 34.192,
+     "end": 34.403,
+     "lang": "hi",
+     "start_frame": 1026,
+     "end_frame": 1032
+    },
+    {
+     "w": "हैं.",
+     "start": 34.403,
+     "end": 34.48,
+     "lang": "hi",
+     "start_frame": 1032,
+     "end_frame": 1034
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "जरूरद",
+     "fixed": "ज़रूरत"
+    },
+    {
+     "asr": "जआदा",
+     "fixed": "ज़्यादा"
+    },
+    {
+     "asr": "खुष",
+     "fixed": "ख़ुश"
+    },
+    {
+     "asr": "खोषच",
+     "fixed": "कोशिश"
+    }
+   ],
+   "note": "CLUE: families act too happy. ASR stretched \"हैं\" to 34.82.",
+   "start_frame": 977,
+   "end_frame": 1034
+  },
+  {
+   "id": "L19",
+   "speaker": "NARRATOR",
+   "confidence": "medium",
+   "start": 35.0,
+   "end": 35.8,
+   "text": "मैं बारह साल का हूँ",
+   "words": [
+    {
+     "w": "मैं",
+     "start": 35.0,
+     "end": 35.147,
+     "lang": "hi",
+     "start_frame": 1050,
+     "end_frame": 1054
+    },
+    {
+     "w": "बारह",
+     "start": 35.147,
+     "end": 35.421,
+     "lang": "hi",
+     "start_frame": 1054,
+     "end_frame": 1063
+    },
+    {
+     "w": "साल",
+     "start": 35.421,
+     "end": 35.568,
+     "lang": "hi",
+     "start_frame": 1063,
+     "end_frame": 1067
+    },
+    {
+     "w": "का",
+     "start": 35.568,
+     "end": 35.653,
+     "lang": "hi",
+     "start_frame": 1067,
+     "end_frame": 1070
+    },
+    {
+     "w": "हूँ",
+     "start": 35.653,
+     "end": 35.8,
+     "lang": "hi",
+     "start_frame": 1070,
+     "end_frame": 1074
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "(missing in small ASR)",
+     "fixed": "मैं बारह साल का हूँ"
+    }
+   ],
+   "note": "RECOVERED. The original transcript had a \"gap\" 34.8-50.4; it is full of speech. Narrator age 12.",
+   "start_frame": 1050,
+   "end_frame": 1074
+  },
+  {
+   "id": "L20",
+   "speaker": "NARRATOR",
+   "confidence": "medium",
+   "start": 36.08,
+   "end": 37.96,
+   "text": "और मेरी छोटी बहन Lily सिर्फ़ सात साल की है.",
+   "words": [
+    {
+     "w": "और",
+     "start": 36.08,
+     "end": 36.274,
+     "lang": "hi",
+     "start_frame": 1082,
+     "end_frame": 1088
+    },
+    {
+     "w": "मेरी",
+     "start": 36.274,
+     "end": 36.429,
+     "lang": "hi",
+     "start_frame": 1088,
+     "end_frame": 1093
+    },
+    {
+     "w": "छोटी",
+     "start": 36.429,
+     "end": 36.681,
+     "lang": "hi",
+     "start_frame": 1093,
+     "end_frame": 1100
+    },
+    {
+     "w": "बहन",
+     "start": 36.681,
+     "end": 36.875,
+     "lang": "hi",
+     "start_frame": 1100,
+     "end_frame": 1106
+    },
+    {
+     "w": "Lily",
+     "start": 36.875,
+     "end": 37.185,
+     "lang": "en",
+     "start_frame": 1106,
+     "end_frame": 1116
+    },
+    {
+     "w": "सिर्फ़",
+     "start": 37.185,
+     "end": 37.456,
+     "lang": "hi",
+     "start_frame": 1116,
+     "end_frame": 1124
+    },
+    {
+     "w": "सात",
+     "start": 37.456,
+     "end": 37.689,
+     "lang": "hi",
+     "start_frame": 1124,
+     "end_frame": 1131
+    },
+    {
+     "w": "साल",
+     "start": 37.689,
+     "end": 37.863,
+     "lang": "hi",
+     "start_frame": 1131,
+     "end_frame": 1136
+    },
+    {
+     "w": "की",
+     "start": 37.863,
+     "end": 37.921,
+     "lang": "hi",
+     "start_frame": 1136,
+     "end_frame": 1138
+    },
+    {
+     "w": "है.",
+     "start": 37.921,
+     "end": 37.96,
+     "lang": "hi",
+     "start_frame": 1138,
+     "end_frame": 1139
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "(missing)",
+     "fixed": "और मेरी छोटी बहन Lily सिर्फ़ सात साल की है."
+    }
+   ],
+   "note": "RECOVERED. Lily age 7. Earshot \"HIT sub bass drop\" at 36.23 is a music sub-hit on \"और मेरी\".",
+   "start_frame": 1082,
+   "end_frame": 1139
+  },
+  {
+   "id": "L21",
+   "speaker": "NARRATOR",
+   "confidence": "medium",
+   "start": 38.36,
+   "end": 39.0,
+   "text": "पिछली winter",
+   "words": [
+    {
+     "w": "पिछली",
+     "start": 38.36,
+     "end": 38.651,
+     "lang": "hi",
+     "start_frame": 1151,
+     "end_frame": 1160
+    },
+    {
+     "w": "winter",
+     "start": 38.651,
+     "end": 39.0,
+     "lang": "en",
+     "start_frame": 1160,
+     "end_frame": 1170
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "(missing)",
+     "fixed": "पिछली winter"
+    }
+   ],
+   "note": "RECOVERED.",
+   "start_frame": 1151,
+   "end_frame": 1170
+  },
+  {
+   "id": "L22",
+   "speaker": "NARRATOR",
+   "confidence": "medium",
+   "start": 39.14,
+   "end": 40.66,
+   "text": "Lily Mirror Pond की बर्फ़ में गिर गई थी.",
+   "words": [
+    {
+     "w": "Lily",
+     "start": 39.14,
+     "end": 39.403,
+     "lang": "en",
+     "start_frame": 1174,
+     "end_frame": 1182
+    },
+    {
+     "w": "Mirror",
+     "start": 39.403,
+     "end": 39.667,
+     "lang": "en",
+     "start_frame": 1182,
+     "end_frame": 1190
+    },
+    {
+     "w": "Pond",
+     "start": 39.667,
+     "end": 39.87,
+     "lang": "en",
+     "start_frame": 1190,
+     "end_frame": 1196
+    },
+    {
+     "w": "की",
+     "start": 39.87,
+     "end": 39.991,
+     "lang": "hi",
+     "start_frame": 1196,
+     "end_frame": 1200
+    },
+    {
+     "w": "बर्फ़",
+     "start": 39.991,
+     "end": 40.194,
+     "lang": "hi",
+     "start_frame": 1200,
+     "end_frame": 1206
+    },
+    {
+     "w": "में",
+     "start": 40.194,
+     "end": 40.336,
+     "lang": "hi",
+     "start_frame": 1206,
+     "end_frame": 1210
+    },
+    {
+     "w": "गिर",
+     "start": 40.336,
+     "end": 40.457,
+     "lang": "hi",
+     "start_frame": 1210,
+     "end_frame": 1214
+    },
+    {
+     "w": "गई",
+     "start": 40.457,
+     "end": 40.579,
+     "lang": "hi",
+     "start_frame": 1214,
+     "end_frame": 1217
+    },
+    {
+     "w": "थी.",
+     "start": 40.579,
+     "end": 40.66,
+     "lang": "hi",
+     "start_frame": 1217,
+     "end_frame": 1220
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "इसलिए विन्टर लिली मिल्लर पॉंट के बर्थ में गिर गई थी",
+     "fixed": "पिछली winter Lily Mirror Pond की बर्फ़ में गिर गई थी (medium heard \"बर्थ\" for \"बर्फ़\")"
+    }
+   ],
+   "note": "RECOVERED. THE NARRATOR'S FALSE BELIEF: he thinks LILY fell through the ice last winter and died (it was he who did not come out). Name of the pond = Mirror Pond.",
+   "start_frame": 1174,
+   "end_frame": 1220
+  },
+  {
+   "id": "L23",
+   "speaker": "NARRATOR",
+   "confidence": "medium",
+   "start": 41.06,
+   "end": 43.48,
+   "text": "आज सुबह मेरे घर के हर mirror पर bedsheet लगी हुई थी.",
+   "words": [
+    {
+     "w": "आज",
+     "start": 41.06,
+     "end": 41.333,
+     "lang": "hi",
+     "start_frame": 1232,
+     "end_frame": 1240
+    },
+    {
+     "w": "सुबह",
+     "start": 41.333,
+     "end": 41.606,
+     "lang": "hi",
+     "start_frame": 1240,
+     "end_frame": 1248
+    },
+    {
+     "w": "मेरे",
+     "start": 41.606,
+     "end": 41.782,
+     "lang": "hi",
+     "start_frame": 1248,
+     "end_frame": 1253
+    },
+    {
+     "w": "घर",
+     "start": 41.782,
+     "end": 41.958,
+     "lang": "hi",
+     "start_frame": 1253,
+     "end_frame": 1259
+    },
+    {
+     "w": "के",
+     "start": 41.958,
+     "end": 42.133,
+     "lang": "hi",
+     "start_frame": 1259,
+     "end_frame": 1264
+    },
+    {
+     "w": "हर",
+     "start": 42.133,
+     "end": 42.329,
+     "lang": "hi",
+     "start_frame": 1264,
+     "end_frame": 1270
+    },
+    {
+     "w": "mirror",
+     "start": 42.329,
+     "end": 42.582,
+     "lang": "en",
+     "start_frame": 1270,
+     "end_frame": 1277
+    },
+    {
+     "w": "पर",
+     "start": 42.582,
+     "end": 42.758,
+     "lang": "hi",
+     "start_frame": 1277,
+     "end_frame": 1283
+    },
+    {
+     "w": "bedsheet",
+     "start": 42.758,
+     "end": 43.109,
+     "lang": "en",
+     "start_frame": 1283,
+     "end_frame": 1293
+    },
+    {
+     "w": "लगी",
+     "start": 43.109,
+     "end": 43.304,
+     "lang": "hi",
+     "start_frame": 1293,
+     "end_frame": 1299
+    },
+    {
+     "w": "हुई",
+     "start": 43.304,
+     "end": 43.421,
+     "lang": "hi",
+     "start_frame": 1299,
+     "end_frame": 1303
+    },
+    {
+     "w": "थी.",
+     "start": 43.421,
+     "end": 43.48,
+     "lang": "hi",
+     "start_frame": 1303,
+     "end_frame": 1304
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "(missing)",
+     "fixed": "आज सुबह मेरे घर के हर mirror पर bedsheet लगी हुई थी."
+    }
+   ],
+   "note": "RECOVERED. CLUE (mirrors covered by bedsheets this morning).",
+   "start_frame": 1232,
+   "end_frame": 1304
+  },
+  {
+   "id": "L24",
+   "speaker": "NARRATOR",
+   "confidence": "medium",
+   "start": 43.86,
+   "end": 45.12,
+   "text": "Dad ने office से छुट्टी ले ली थी.",
+   "words": [
+    {
+     "w": "Dad",
+     "start": 43.86,
+     "end": 44.104,
+     "lang": "en",
+     "start_frame": 1316,
+     "end_frame": 1323
+    },
+    {
+     "w": "ने",
+     "start": 44.104,
+     "end": 44.226,
+     "lang": "hi",
+     "start_frame": 1323,
+     "end_frame": 1327
+    },
+    {
+     "w": "office",
+     "start": 44.226,
+     "end": 44.429,
+     "lang": "en",
+     "start_frame": 1327,
+     "end_frame": 1333
+    },
+    {
+     "w": "से",
+     "start": 44.429,
+     "end": 44.551,
+     "lang": "hi",
+     "start_frame": 1333,
+     "end_frame": 1337
+    },
+    {
+     "w": "छुट्टी",
+     "start": 44.551,
+     "end": 44.815,
+     "lang": "hi",
+     "start_frame": 1337,
+     "end_frame": 1344
+    },
+    {
+     "w": "ले",
+     "start": 44.815,
+     "end": 44.937,
+     "lang": "hi",
+     "start_frame": 1344,
+     "end_frame": 1348
+    },
+    {
+     "w": "ली",
+     "start": 44.937,
+     "end": 45.039,
+     "lang": "hi",
+     "start_frame": 1348,
+     "end_frame": 1351
+    },
+    {
+     "w": "थी.",
+     "start": 45.039,
+     "end": 45.12,
+     "lang": "hi",
+     "start_frame": 1351,
+     "end_frame": 1354
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "(missing)",
+     "fixed": "Dad ने office से छुट्टी ली थी."
+    }
+   ],
+   "note": "RECOVERED. CLUE: Dad took the day off.",
+   "start_frame": 1316,
+   "end_frame": 1354
+  },
+  {
+   "id": "L25",
+   "speaker": "NARRATOR",
+   "confidence": "medium",
+   "start": 45.48,
+   "end": 47.04,
+   "text": "Mom chocolate chip pancakes बना रही थी.",
+   "words": [
+    {
+     "w": "Mom",
+     "start": 45.48,
+     "end": 45.73,
+     "lang": "en",
+     "start_frame": 1364,
+     "end_frame": 1372
+    },
+    {
+     "w": "chocolate",
+     "start": 45.73,
+     "end": 46.083,
+     "lang": "en",
+     "start_frame": 1372,
+     "end_frame": 1382
+    },
+    {
+     "w": "chip",
+     "start": 46.083,
+     "end": 46.229,
+     "lang": "en",
+     "start_frame": 1382,
+     "end_frame": 1387
+    },
+    {
+     "w": "pancakes",
+     "start": 46.229,
+     "end": 46.582,
+     "lang": "en",
+     "start_frame": 1387,
+     "end_frame": 1397
+    },
+    {
+     "w": "बना",
+     "start": 46.582,
+     "end": 46.79,
+     "lang": "hi",
+     "start_frame": 1397,
+     "end_frame": 1404
+    },
+    {
+     "w": "रही",
+     "start": 46.79,
+     "end": 46.936,
+     "lang": "hi",
+     "start_frame": 1404,
+     "end_frame": 1408
+    },
+    {
+     "w": "थी.",
+     "start": 46.936,
+     "end": 47.04,
+     "lang": "hi",
+     "start_frame": 1408,
+     "end_frame": 1411
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "(missing)",
+     "fixed": "Mom chocolate chip pancakes बना रही थी."
+    }
+   ],
+   "note": "RECOVERED.",
+   "start_frame": 1364,
+   "end_frame": 1411
+  },
+  {
+   "id": "L26",
+   "speaker": "NARRATOR",
+   "confidence": "medium",
+   "start": 47.4,
+   "end": 50.28,
+   "text": "वो pancakes जो हमने उस pond वाले incident के बाद कभी नहीं बनाए थे.",
+   "words": [
+    {
+     "w": "वो",
+     "start": 47.4,
+     "end": 47.549,
+     "lang": "hi",
+     "start_frame": 1422,
+     "end_frame": 1426
+    },
+    {
+     "w": "pancakes",
+     "start": 47.549,
+     "end": 48.106,
+     "lang": "en",
+     "start_frame": 1426,
+     "end_frame": 1443
+    },
+    {
+     "w": "जो",
+     "start": 48.106,
+     "end": 48.218,
+     "lang": "hi",
+     "start_frame": 1443,
+     "end_frame": 1447
+    },
+    {
+     "w": "हमने",
+     "start": 48.218,
+     "end": 48.403,
+     "lang": "hi",
+     "start_frame": 1447,
+     "end_frame": 1452
+    },
+    {
+     "w": "उस",
+     "start": 48.403,
+     "end": 48.571,
+     "lang": "hi",
+     "start_frame": 1452,
+     "end_frame": 1457
+    },
+    {
+     "w": "pond",
+     "start": 48.571,
+     "end": 48.775,
+     "lang": "en",
+     "start_frame": 1457,
+     "end_frame": 1463
+    },
+    {
+     "w": "वाले",
+     "start": 48.775,
+     "end": 48.942,
+     "lang": "hi",
+     "start_frame": 1463,
+     "end_frame": 1468
+    },
+    {
+     "w": "incident",
+     "start": 48.942,
+     "end": 49.202,
+     "lang": "en",
+     "start_frame": 1468,
+     "end_frame": 1476
+    },
+    {
+     "w": "के",
+     "start": 49.202,
+     "end": 49.314,
+     "lang": "hi",
+     "start_frame": 1476,
+     "end_frame": 1479
+    },
+    {
+     "w": "बाद",
+     "start": 49.314,
+     "end": 49.537,
+     "lang": "hi",
+     "start_frame": 1479,
+     "end_frame": 1486
+    },
+    {
+     "w": "कभी",
+     "start": 49.537,
+     "end": 49.778,
+     "lang": "hi",
+     "start_frame": 1486,
+     "end_frame": 1493
+    },
+    {
+     "w": "नहीं",
+     "start": 49.778,
+     "end": 49.89,
+     "lang": "hi",
+     "start_frame": 1493,
+     "end_frame": 1497
+    },
+    {
+     "w": "बनाए",
+     "start": 49.89,
+     "end": 50.15,
+     "lang": "hi",
+     "start_frame": 1497,
+     "end_frame": 1504
+    },
+    {
+     "w": "थे.",
+     "start": 50.15,
+     "end": 50.28,
+     "lang": "hi",
+     "start_frame": 1504,
+     "end_frame": 1508
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "(missing)",
+     "fixed": "वो pancakes जो हमने उस pond वाले incident के बाद कभी नहीं बनाए थे."
+    }
+   ],
+   "note": "RECOVERED. \"इंस्टिरेंट/इंस्ट्रेन्ट\" read as \"incident\" (could be \"accident\"; same Latin-script spot). Pancakes = the family has not made them since the pond: they are a farewell meal.",
+   "start_frame": 1422,
+   "end_frame": 1508
+  },
+  {
+   "id": "L27",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 50.88,
+   "end": 51.68,
+   "text": "तब मुझे समझ आया.",
+   "words": [
+    {
+     "w": "तब",
+     "start": 50.88,
+     "end": 51.0,
+     "lang": "hi",
+     "start_frame": 1526,
+     "end_frame": 1530
+    },
+    {
+     "w": "मुझे",
+     "start": 51.0,
+     "end": 51.22,
+     "lang": "hi",
+     "start_frame": 1530,
+     "end_frame": 1537
+    },
+    {
+     "w": "समझ",
+     "start": 51.22,
+     "end": 51.44,
+     "lang": "hi",
+     "start_frame": 1537,
+     "end_frame": 1543
+    },
+    {
+     "w": "आया.",
+     "start": 51.44,
+     "end": 51.68,
+     "lang": "hi",
+     "start_frame": 1543,
+     "end_frame": 1550
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "तब मुझे समचा गया",
+     "fixed": "तब मुझे समझ आया"
+    }
+   ],
+   "note": "Small ASR start 50.38 was 0.5 s early. FIRST FALSE REVEAL (he \"realises\" it is Lily).",
+   "start_frame": 1526,
+   "end_frame": 1550
+  },
+  {
+   "id": "L28",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 52.06,
+   "end": 53.24,
+   "text": "आज Lily का Visit है.",
+   "words": [
+    {
+     "w": "आज",
+     "start": 52.06,
+     "end": 52.4,
+     "lang": "hi",
+     "start_frame": 1562,
+     "end_frame": 1572
+    },
+    {
+     "w": "Lily",
+     "start": 52.56,
+     "end": 52.82,
+     "lang": "en",
+     "start_frame": 1577,
+     "end_frame": 1585
+    },
+    {
+     "w": "का",
+     "start": 52.82,
+     "end": 52.96,
+     "lang": "hi",
+     "start_frame": 1585,
+     "end_frame": 1589
+    },
+    {
+     "w": "Visit",
+     "start": 52.96,
+     "end": 53.12,
+     "lang": "en",
+     "start_frame": 1589,
+     "end_frame": 1594
+    },
+    {
+     "w": "है.",
+     "start": 53.12,
+     "end": 53.24,
+     "lang": "hi",
+     "start_frame": 1594,
+     "end_frame": 1597
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "आज लिली का विजट है",
+     "fixed": "आज Lily का Visit है"
+    }
+   ],
+   "note": "FALSE HYPOTHESIS stated. Island splits 52.40-52.56.",
+   "start_frame": 1562,
+   "end_frame": 1597
+  },
+  {
+   "id": "L29",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 53.64,
+   "end": 56.18,
+   "text": "और मैंने क़सम खाई थी, कि मैं उसे कभी सच नहीं जानने दूँगा.",
+   "words": [
+    {
+     "w": "और",
+     "start": 53.64,
+     "end": 53.85,
+     "lang": "hi",
+     "start_frame": 1609,
+     "end_frame": 1616
+    },
+    {
+     "w": "मैंने",
+     "start": 53.85,
+     "end": 54.003,
+     "lang": "hi",
+     "start_frame": 1616,
+     "end_frame": 1620
+    },
+    {
+     "w": "क़सम",
+     "start": 54.003,
+     "end": 54.27,
+     "lang": "hi",
+     "start_frame": 1620,
+     "end_frame": 1628
+    },
+    {
+     "w": "खाई",
+     "start": 54.27,
+     "end": 54.499,
+     "lang": "hi",
+     "start_frame": 1628,
+     "end_frame": 1635
+    },
+    {
+     "w": "थी,",
+     "start": 54.499,
+     "end": 54.671,
+     "lang": "hi",
+     "start_frame": 1635,
+     "end_frame": 1640
+    },
+    {
+     "w": "कि",
+     "start": 54.862,
+     "end": 54.92,
+     "lang": "hi",
+     "start_frame": 1646,
+     "end_frame": 1648
+    },
+    {
+     "w": "मैं",
+     "start": 54.92,
+     "end": 54.996,
+     "lang": "hi",
+     "start_frame": 1648,
+     "end_frame": 1650
+    },
+    {
+     "w": "उसे",
+     "start": 54.996,
+     "end": 55.149,
+     "lang": "hi",
+     "start_frame": 1650,
+     "end_frame": 1654
+    },
+    {
+     "w": "कभी",
+     "start": 55.149,
+     "end": 55.454,
+     "lang": "hi",
+     "start_frame": 1654,
+     "end_frame": 1664
+    },
+    {
+     "w": "सच",
+     "start": 55.454,
+     "end": 55.588,
+     "lang": "hi",
+     "start_frame": 1664,
+     "end_frame": 1668
+    },
+    {
+     "w": "नहीं",
+     "start": 55.588,
+     "end": 55.76,
+     "lang": "hi",
+     "start_frame": 1668,
+     "end_frame": 1673
+    },
+    {
+     "w": "जानने",
+     "start": 55.76,
+     "end": 55.97,
+     "lang": "hi",
+     "start_frame": 1673,
+     "end_frame": 1679
+    },
+    {
+     "w": "दूँगा.",
+     "start": 55.97,
+     "end": 56.18,
+     "lang": "hi",
+     "start_frame": 1679,
+     "end_frame": 1685
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "खाली",
+     "fixed": "खाई"
+    },
+    {
+     "asr": "असे",
+     "fixed": "उसे"
+    },
+    {
+     "asr": "दुला",
+     "fixed": "दूँगा"
+    }
+   ],
+   "note": "THE OATH. Earshot: strongest accent in the file at 54.36 (+28 dB spoken word).",
+   "start_frame": 1609,
+   "end_frame": 1685
+  },
+  {
+   "id": "L30",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 56.64,
+   "end": 57.64,
+   "text": "मैंने newspaper छुपा दिया.",
+   "words": [
+    {
+     "w": "मैंने",
+     "start": 56.64,
+     "end": 56.899,
+     "lang": "hi",
+     "start_frame": 1699,
+     "end_frame": 1707
+    },
+    {
+     "w": "newspaper",
+     "start": 56.899,
+     "end": 57.251,
+     "lang": "en",
+     "start_frame": 1707,
+     "end_frame": 1718
+    },
+    {
+     "w": "छुपा",
+     "start": 57.251,
+     "end": 57.492,
+     "lang": "hi",
+     "start_frame": 1718,
+     "end_frame": 1725
+    },
+    {
+     "w": "दिया.",
+     "start": 57.492,
+     "end": 57.64,
+     "lang": "hi",
+     "start_frame": 1725,
+     "end_frame": 1729
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "नूस पेपर चुपा",
+     "fixed": "newspaper छुपा"
+    }
+   ],
+   "note": "",
+   "start_frame": 1699,
+   "end_frame": 1729
+  },
+  {
+   "id": "L31",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 57.98,
+   "end": 58.86,
+   "text": "TV का plug निकाल दिया.",
+   "words": [
+    {
+     "w": "TV",
+     "start": 57.98,
+     "end": 58.195,
+     "lang": "en",
+     "start_frame": 1739,
+     "end_frame": 1746
+    },
+    {
+     "w": "का",
+     "start": 58.195,
+     "end": 58.293,
+     "lang": "hi",
+     "start_frame": 1746,
+     "end_frame": 1749
+    },
+    {
+     "w": "plug",
+     "start": 58.293,
+     "end": 58.469,
+     "lang": "en",
+     "start_frame": 1749,
+     "end_frame": 1754
+    },
+    {
+     "w": "निकाल",
+     "start": 58.469,
+     "end": 58.704,
+     "lang": "hi",
+     "start_frame": 1754,
+     "end_frame": 1761
+    },
+    {
+     "w": "दिया.",
+     "start": 58.704,
+     "end": 58.86,
+     "lang": "hi",
+     "start_frame": 1761,
+     "end_frame": 1766
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "तीवी",
+     "fixed": "TV"
+    }
+   ],
+   "note": "",
+   "start_frame": 1739,
+   "end_frame": 1766
+  },
+  {
+   "id": "L32",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 59.24,
+   "end": 60.86,
+   "text": "जब उसने पूछा कि Mom रो क्यों रही हैं,",
+   "words": [
+    {
+     "w": "जब",
+     "start": 59.24,
+     "end": 59.378,
+     "lang": "hi",
+     "start_frame": 1777,
+     "end_frame": 1781
+    },
+    {
+     "w": "उसने",
+     "start": 59.378,
+     "end": 59.536,
+     "lang": "hi",
+     "start_frame": 1781,
+     "end_frame": 1786
+    },
+    {
+     "w": "पूछा",
+     "start": 59.536,
+     "end": 59.813,
+     "lang": "hi",
+     "start_frame": 1786,
+     "end_frame": 1794
+    },
+    {
+     "w": "कि",
+     "start": 59.813,
+     "end": 59.951,
+     "lang": "hi",
+     "start_frame": 1794,
+     "end_frame": 1799
+    },
+    {
+     "w": "Mom",
+     "start": 59.951,
+     "end": 60.149,
+     "lang": "en",
+     "start_frame": 1799,
+     "end_frame": 1804
+    },
+    {
+     "w": "रो",
+     "start": 60.149,
+     "end": 60.327,
+     "lang": "hi",
+     "start_frame": 1804,
+     "end_frame": 1810
+    },
+    {
+     "w": "क्यों",
+     "start": 60.327,
+     "end": 60.465,
+     "lang": "hi",
+     "start_frame": 1810,
+     "end_frame": 1814
+    },
+    {
+     "w": "रही",
+     "start": 60.465,
+     "end": 60.623,
+     "lang": "hi",
+     "start_frame": 1814,
+     "end_frame": 1819
+    },
+    {
+     "w": "हैं,",
+     "start": 60.623,
+     "end": 60.86,
+     "lang": "hi",
+     "start_frame": 1819,
+     "end_frame": 1826
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "पूचा",
+     "fixed": "पूछा"
+    },
+    {
+     "asr": "माँम",
+     "fixed": "Mom"
+    },
+    {
+     "asr": "क्यो",
+     "fixed": "क्यों"
+    }
+   ],
+   "note": "Lily asks (indirect speech).",
+   "start_frame": 1777,
+   "end_frame": 1826
+  },
+  {
+   "id": "L33",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 61.02,
+   "end": 61.56,
+   "text": "तो मैंने कहा",
+   "words": [
+    {
+     "w": "तो",
+     "start": 61.02,
+     "end": 61.12,
+     "lang": "hi",
+     "start_frame": 1831,
+     "end_frame": 1834
+    },
+    {
+     "w": "मैंने",
+     "start": 61.12,
+     "end": 61.32,
+     "lang": "hi",
+     "start_frame": 1834,
+     "end_frame": 1840
+    },
+    {
+     "w": "कहा",
+     "start": 61.32,
+     "end": 61.56,
+     "lang": "hi",
+     "start_frame": 1840,
+     "end_frame": 1847
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "तो मैंने कहा",
+     "fixed": "तो मैंने कहा"
+    }
+   ],
+   "note": "",
+   "start_frame": 1831,
+   "end_frame": 1847
+  },
+  {
+   "id": "L34",
+   "speaker": "NARRATOR_SPOKEN",
+   "confidence": "high",
+   "start": 61.82,
+   "end": 62.46,
+   "text": "onions काट रही हैं.",
+   "words": [
+    {
+     "w": "onions",
+     "start": 61.82,
+     "end": 62.186,
+     "lang": "en",
+     "start_frame": 1855,
+     "end_frame": 1866
+    },
+    {
+     "w": "काट",
+     "start": 62.186,
+     "end": 62.292,
+     "lang": "hi",
+     "start_frame": 1866,
+     "end_frame": 1869
+    },
+    {
+     "w": "रही",
+     "start": 62.292,
+     "end": 62.399,
+     "lang": "hi",
+     "start_frame": 1869,
+     "end_frame": 1872
+    },
+    {
+     "w": "हैं.",
+     "start": 62.399,
+     "end": 62.46,
+     "lang": "hi",
+     "start_frame": 1872,
+     "end_frame": 1874
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "अन्यन्स",
+     "fixed": "onions"
+    }
+   ],
+   "note": "The narrator's spoken lie to Lily (\"Mom is cutting onions\"). Speaker is the narrator boy, same voice.",
+   "start_frame": 1855,
+   "end_frame": 1874
+  },
+  {
+   "id": "L35",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 63.02,
+   "end": 64.5,
+   "text": "पूरे दिन Lily ने मेरा हाथ नहीं छोड़ा.",
+   "words": [
+    {
+     "w": "पूरे",
+     "start": 63.02,
+     "end": 63.385,
+     "lang": "hi",
+     "start_frame": 1891,
+     "end_frame": 1902
+    },
+    {
+     "w": "दिन",
+     "start": 63.385,
+     "end": 63.568,
+     "lang": "hi",
+     "start_frame": 1902,
+     "end_frame": 1907
+    },
+    {
+     "w": "Lily",
+     "start": 63.568,
+     "end": 63.751,
+     "lang": "en",
+     "start_frame": 1907,
+     "end_frame": 1913
+    },
+    {
+     "w": "ने",
+     "start": 63.751,
+     "end": 63.879,
+     "lang": "hi",
+     "start_frame": 1913,
+     "end_frame": 1916
+    },
+    {
+     "w": "मेरा",
+     "start": 63.879,
+     "end": 64.025,
+     "lang": "hi",
+     "start_frame": 1916,
+     "end_frame": 1921
+    },
+    {
+     "w": "हाथ",
+     "start": 64.025,
+     "end": 64.171,
+     "lang": "hi",
+     "start_frame": 1921,
+     "end_frame": 1925
+    },
+    {
+     "w": "नहीं",
+     "start": 64.171,
+     "end": 64.336,
+     "lang": "hi",
+     "start_frame": 1925,
+     "end_frame": 1930
+    },
+    {
+     "w": "छोड़ा.",
+     "start": 64.336,
+     "end": 64.5,
+     "lang": "hi",
+     "start_frame": 1930,
+     "end_frame": 1935
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "चोडा",
+     "fixed": "छोड़ा"
+    }
+   ],
+   "note": "CLUE: Lily holds HIS hand all day.",
+   "start_frame": 1891,
+   "end_frame": 1935
+  },
+  {
+   "id": "L36",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 64.9,
+   "end": 67.2,
+   "text": "बाहर चलते वक़्त वो मेरे footprints के अंदर ही क़दम रखती थी.",
+   "words": [
+    {
+     "w": "बाहर",
+     "start": 64.9,
+     "end": 65.192,
+     "lang": "hi",
+     "start_frame": 1947,
+     "end_frame": 1956
+    },
+    {
+     "w": "चलते",
+     "start": 65.192,
+     "end": 65.446,
+     "lang": "hi",
+     "start_frame": 1956,
+     "end_frame": 1963
+    },
+    {
+     "w": "वक़्त",
+     "start": 65.446,
+     "end": 65.641,
+     "lang": "hi",
+     "start_frame": 1963,
+     "end_frame": 1969
+    },
+    {
+     "w": "वो",
+     "start": 65.641,
+     "end": 65.738,
+     "lang": "hi",
+     "start_frame": 1969,
+     "end_frame": 1972
+    },
+    {
+     "w": "मेरे",
+     "start": 65.738,
+     "end": 65.894,
+     "lang": "hi",
+     "start_frame": 1972,
+     "end_frame": 1977
+    },
+    {
+     "w": "footprints",
+     "start": 65.894,
+     "end": 66.264,
+     "lang": "en",
+     "start_frame": 1977,
+     "end_frame": 1988
+    },
+    {
+     "w": "के",
+     "start": 66.264,
+     "end": 66.362,
+     "lang": "hi",
+     "start_frame": 1988,
+     "end_frame": 1991
+    },
+    {
+     "w": "अंदर",
+     "start": 66.362,
+     "end": 66.654,
+     "lang": "hi",
+     "start_frame": 1991,
+     "end_frame": 2000
+    },
+    {
+     "w": "ही",
+     "start": 66.654,
+     "end": 66.732,
+     "lang": "hi",
+     "start_frame": 2000,
+     "end_frame": 2002
+    },
+    {
+     "w": "क़दम",
+     "start": 66.732,
+     "end": 66.869,
+     "lang": "hi",
+     "start_frame": 2002,
+     "end_frame": 2006
+    },
+    {
+     "w": "रखती",
+     "start": 66.869,
+     "end": 67.142,
+     "lang": "hi",
+     "start_frame": 2006,
+     "end_frame": 2014
+    },
+    {
+     "w": "थी.",
+     "start": 67.142,
+     "end": 67.2,
+     "lang": "hi",
+     "start_frame": 2014,
+     "end_frame": 2016
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "वगत",
+     "fixed": "वक़्त"
+    },
+    {
+     "asr": "कडम रकती",
+     "fixed": "क़दम रखती"
+    }
+   ],
+   "note": "CLUE: Lily steps INSIDE HIS footprints.",
+   "start_frame": 1947,
+   "end_frame": 2016
+  },
+  {
+   "id": "L37",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 67.58,
+   "end": 68.3,
+   "text": "बिल्कुल पहले की तरह.",
+   "words": [
+    {
+     "w": "बिल्कुल",
+     "start": 67.58,
+     "end": 67.88,
+     "lang": "hi",
+     "start_frame": 2027,
+     "end_frame": 2036
+    },
+    {
+     "w": "पहले",
+     "start": 67.88,
+     "end": 68.1,
+     "lang": "hi",
+     "start_frame": 2036,
+     "end_frame": 2043
+    },
+    {
+     "w": "की",
+     "start": 68.1,
+     "end": 68.2,
+     "lang": "hi",
+     "start_frame": 2043,
+     "end_frame": 2046
+    },
+    {
+     "w": "तरह.",
+     "start": 68.2,
+     "end": 68.3,
+     "lang": "hi",
+     "start_frame": 2046,
+     "end_frame": 2049
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "विलकुल पहले की तर",
+     "fixed": "बिल्कुल पहले की तरह"
+    }
+   ],
+   "note": "Callback to L08 (\"just like before\").",
+   "start_frame": 2027,
+   "end_frame": 2049
+  },
+  {
+   "id": "L38",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 68.76,
+   "end": 70.54,
+   "text": "हमारा dog Biscuit porch के नीचे छुप गया था.",
+   "words": [
+    {
+     "w": "हमारा",
+     "start": 68.76,
+     "end": 69.053,
+     "lang": "hi",
+     "start_frame": 2063,
+     "end_frame": 2072
+    },
+    {
+     "w": "dog",
+     "start": 69.053,
+     "end": 69.21,
+     "lang": "en",
+     "start_frame": 2072,
+     "end_frame": 2076
+    },
+    {
+     "w": "Biscuit",
+     "start": 69.21,
+     "end": 69.562,
+     "lang": "en",
+     "start_frame": 2076,
+     "end_frame": 2087
+    },
+    {
+     "w": "porch",
+     "start": 69.562,
+     "end": 69.797,
+     "lang": "en",
+     "start_frame": 2087,
+     "end_frame": 2094
+    },
+    {
+     "w": "के",
+     "start": 69.797,
+     "end": 69.895,
+     "lang": "hi",
+     "start_frame": 2094,
+     "end_frame": 2097
+    },
+    {
+     "w": "नीचे",
+     "start": 69.895,
+     "end": 70.129,
+     "lang": "hi",
+     "start_frame": 2097,
+     "end_frame": 2104
+    },
+    {
+     "w": "छुप",
+     "start": 70.129,
+     "end": 70.266,
+     "lang": "hi",
+     "start_frame": 2104,
+     "end_frame": 2108
+    },
+    {
+     "w": "गया",
+     "start": 70.266,
+     "end": 70.423,
+     "lang": "hi",
+     "start_frame": 2108,
+     "end_frame": 2113
+    },
+    {
+     "w": "था.",
+     "start": 70.423,
+     "end": 70.54,
+     "lang": "hi",
+     "start_frame": 2113,
+     "end_frame": 2116
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "डोग बिस्किट पोर्च",
+     "fixed": "dog Biscuit porch"
+    },
+    {
+     "asr": "चुप गया",
+     "fixed": "छुप गया"
+    }
+   ],
+   "note": "Biscuit the dog. \"चुप\" in the ASR is \"छुप\" (hid), not \"चुप\" (quiet).",
+   "start_frame": 2063,
+   "end_frame": 2116
+  },
+  {
+   "id": "L39",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 70.92,
+   "end": 72.96,
+   "text": "जब भी हम उसके पास जाते, वो whimper करने लगता.",
+   "words": [
+    {
+     "w": "जब",
+     "start": 70.92,
+     "end": 71.375,
+     "lang": "hi",
+     "start_frame": 2128,
+     "end_frame": 2141
+    },
+    {
+     "w": "भी",
+     "start": 71.375,
+     "end": 71.493,
+     "lang": "hi",
+     "start_frame": 2141,
+     "end_frame": 2145
+    },
+    {
+     "w": "हम",
+     "start": 71.493,
+     "end": 71.561,
+     "lang": "hi",
+     "start_frame": 2145,
+     "end_frame": 2147
+    },
+    {
+     "w": "उसके",
+     "start": 71.561,
+     "end": 71.712,
+     "lang": "hi",
+     "start_frame": 2147,
+     "end_frame": 2151
+    },
+    {
+     "w": "पास",
+     "start": 71.712,
+     "end": 71.847,
+     "lang": "hi",
+     "start_frame": 2151,
+     "end_frame": 2155
+    },
+    {
+     "w": "जाते,",
+     "start": 71.847,
+     "end": 72.1,
+     "lang": "hi",
+     "start_frame": 2155,
+     "end_frame": 2163
+    },
+    {
+     "w": "वो",
+     "start": 72.1,
+     "end": 72.353,
+     "lang": "hi",
+     "start_frame": 2163,
+     "end_frame": 2171
+    },
+    {
+     "w": "whimper",
+     "start": 72.353,
+     "end": 72.589,
+     "lang": "en",
+     "start_frame": 2171,
+     "end_frame": 2178
+    },
+    {
+     "w": "करने",
+     "start": 72.589,
+     "end": 72.758,
+     "lang": "hi",
+     "start_frame": 2178,
+     "end_frame": 2183
+    },
+    {
+     "w": "लगता.",
+     "start": 72.758,
+     "end": 72.96,
+     "lang": "hi",
+     "start_frame": 2183,
+     "end_frame": 2189
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "विंपर",
+     "fixed": "whimper"
+    }
+   ],
+   "note": "Island starts 70.92 (ASR \"जब\" started 70.54 and was stretched).",
+   "start_frame": 2128,
+   "end_frame": 2189
+  },
+  {
+   "id": "L40",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 73.32,
+   "end": 74.5,
+   "text": "वो हमें ऐसे देख रहा था,",
+   "words": [
+    {
+     "w": "वो",
+     "start": 73.32,
+     "end": 73.444,
+     "lang": "hi",
+     "start_frame": 2200,
+     "end_frame": 2203
+    },
+    {
+     "w": "हमें",
+     "start": 73.444,
+     "end": 73.672,
+     "lang": "hi",
+     "start_frame": 2203,
+     "end_frame": 2210
+    },
+    {
+     "w": "ऐसे",
+     "start": 73.672,
+     "end": 73.962,
+     "lang": "hi",
+     "start_frame": 2210,
+     "end_frame": 2219
+    },
+    {
+     "w": "देख",
+     "start": 73.962,
+     "end": 74.127,
+     "lang": "hi",
+     "start_frame": 2219,
+     "end_frame": 2224
+    },
+    {
+     "w": "रहा",
+     "start": 74.127,
+     "end": 74.314,
+     "lang": "hi",
+     "start_frame": 2224,
+     "end_frame": 2229
+    },
+    {
+     "w": "था,",
+     "start": 74.314,
+     "end": 74.5,
+     "lang": "hi",
+     "start_frame": 2229,
+     "end_frame": 2235
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "एसे",
+     "fixed": "ऐसे"
+    }
+   ],
+   "note": "CLUE: the dog looks at \"us\".",
+   "start_frame": 2200,
+   "end_frame": 2235
+  },
+  {
+   "id": "L41",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 74.64,
+   "end": 77.34,
+   "text": "जैसे हमारा चेहरा अपनी यादों में हमेशा के लिए याद रखना चाहता हो.",
+   "words": [
+    {
+     "w": "जैसे",
+     "start": 74.64,
+     "end": 74.802,
+     "lang": "hi",
+     "start_frame": 2239,
+     "end_frame": 2244
+    },
+    {
+     "w": "हमारा",
+     "start": 74.802,
+     "end": 75.107,
+     "lang": "hi",
+     "start_frame": 2244,
+     "end_frame": 2253
+    },
+    {
+     "w": "चेहरा",
+     "start": 75.107,
+     "end": 75.351,
+     "lang": "hi",
+     "start_frame": 2253,
+     "end_frame": 2261
+    },
+    {
+     "w": "अपनी",
+     "start": 75.351,
+     "end": 75.574,
+     "lang": "hi",
+     "start_frame": 2261,
+     "end_frame": 2267
+    },
+    {
+     "w": "यादों",
+     "start": 75.574,
+     "end": 75.838,
+     "lang": "hi",
+     "start_frame": 2267,
+     "end_frame": 2275
+    },
+    {
+     "w": "में",
+     "start": 75.838,
+     "end": 76.02,
+     "lang": "hi",
+     "start_frame": 2275,
+     "end_frame": 2281
+    },
+    {
+     "w": "हमेशा",
+     "start": 76.02,
+     "end": 76.386,
+     "lang": "hi",
+     "start_frame": 2281,
+     "end_frame": 2292
+    },
+    {
+     "w": "के",
+     "start": 76.386,
+     "end": 76.508,
+     "lang": "hi",
+     "start_frame": 2292,
+     "end_frame": 2295
+    },
+    {
+     "w": "लिए",
+     "start": 76.508,
+     "end": 76.609,
+     "lang": "hi",
+     "start_frame": 2295,
+     "end_frame": 2298
+    },
+    {
+     "w": "याद",
+     "start": 76.609,
+     "end": 76.772,
+     "lang": "hi",
+     "start_frame": 2298,
+     "end_frame": 2303
+    },
+    {
+     "w": "रखना",
+     "start": 76.772,
+     "end": 77.015,
+     "lang": "hi",
+     "start_frame": 2303,
+     "end_frame": 2310
+    },
+    {
+     "w": "चाहता",
+     "start": 77.015,
+     "end": 77.279,
+     "lang": "hi",
+     "start_frame": 2310,
+     "end_frame": 2318
+    },
+    {
+     "w": "हो.",
+     "start": 77.279,
+     "end": 77.34,
+     "lang": "hi",
+     "start_frame": 2318,
+     "end_frame": 2320
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "चेरा",
+     "fixed": "चेहरा"
+    },
+    {
+     "asr": "याडो",
+     "fixed": "यादों"
+    },
+    {
+     "asr": "चाता",
+     "fixed": "चाहता"
+    }
+   ],
+   "note": "KEY LINE for the Dad echo at L66: \"memorising the face\".",
+   "start_frame": 2239,
+   "end_frame": 2320
+  },
+  {
+   "id": "L42",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 77.8,
+   "end": 80.02,
+   "text": "शाम के चार बजते ही Lily ने मेरा हाथ छोड़ दिया.",
+   "words": [
+    {
+     "w": "शाम",
+     "start": 77.8,
+     "end": 78.136,
+     "lang": "hi",
+     "start_frame": 2334,
+     "end_frame": 2344
+    },
+    {
+     "w": "के",
+     "start": 78.136,
+     "end": 78.266,
+     "lang": "hi",
+     "start_frame": 2344,
+     "end_frame": 2348
+    },
+    {
+     "w": "चार",
+     "start": 78.266,
+     "end": 78.49,
+     "lang": "hi",
+     "start_frame": 2348,
+     "end_frame": 2355
+    },
+    {
+     "w": "बजते",
+     "start": 78.49,
+     "end": 78.77,
+     "lang": "hi",
+     "start_frame": 2355,
+     "end_frame": 2363
+    },
+    {
+     "w": "ही",
+     "start": 78.77,
+     "end": 78.938,
+     "lang": "hi",
+     "start_frame": 2363,
+     "end_frame": 2368
+    },
+    {
+     "w": "Lily",
+     "start": 78.938,
+     "end": 79.236,
+     "lang": "en",
+     "start_frame": 2368,
+     "end_frame": 2377
+    },
+    {
+     "w": "ने",
+     "start": 79.236,
+     "end": 79.386,
+     "lang": "hi",
+     "start_frame": 2377,
+     "end_frame": 2382
+    },
+    {
+     "w": "मेरा",
+     "start": 79.386,
+     "end": 79.516,
+     "lang": "hi",
+     "start_frame": 2382,
+     "end_frame": 2385
+    },
+    {
+     "w": "हाथ",
+     "start": 79.516,
+     "end": 79.684,
+     "lang": "hi",
+     "start_frame": 2385,
+     "end_frame": 2391
+    },
+    {
+     "w": "छोड़",
+     "start": 79.684,
+     "end": 79.871,
+     "lang": "hi",
+     "start_frame": 2391,
+     "end_frame": 2396
+    },
+    {
+     "w": "दिया.",
+     "start": 79.871,
+     "end": 80.02,
+     "lang": "hi",
+     "start_frame": 2396,
+     "end_frame": 2401
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "शान के चार बच्ते",
+     "fixed": "शाम के चार बजते"
+    }
+   ],
+   "note": "4 PM. Bass re-enters at 77.67 (low-band hit) = the chase heartbeat begins. Island starts 77.80 (ASR 77.64).",
+   "start_frame": 2334,
+   "end_frame": 2401
+  },
+  {
+   "id": "L43",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 80.34,
+   "end": 81.86,
+   "text": "और सीधा Mirror Pond की तरफ़ भागने लगी,",
+   "words": [
+    {
+     "w": "और",
+     "start": 80.34,
+     "end": 80.62,
+     "lang": "hi",
+     "start_frame": 2410,
+     "end_frame": 2419
+    },
+    {
+     "w": "सीधा",
+     "start": 80.62,
+     "end": 80.934,
+     "lang": "hi",
+     "start_frame": 2419,
+     "end_frame": 2428
+    },
+    {
+     "w": "Mirror",
+     "start": 80.934,
+     "end": 81.144,
+     "lang": "en",
+     "start_frame": 2428,
+     "end_frame": 2434
+    },
+    {
+     "w": "Pond",
+     "start": 81.144,
+     "end": 81.301,
+     "lang": "en",
+     "start_frame": 2434,
+     "end_frame": 2439
+    },
+    {
+     "w": "की",
+     "start": 81.301,
+     "end": 81.388,
+     "lang": "hi",
+     "start_frame": 2439,
+     "end_frame": 2442
+    },
+    {
+     "w": "तरफ़",
+     "start": 81.388,
+     "end": 81.511,
+     "lang": "hi",
+     "start_frame": 2442,
+     "end_frame": 2445
+    },
+    {
+     "w": "भागने",
+     "start": 81.511,
+     "end": 81.773,
+     "lang": "hi",
+     "start_frame": 2445,
+     "end_frame": 2453
+    },
+    {
+     "w": "लगी,",
+     "start": 81.773,
+     "end": 81.86,
+     "lang": "hi",
+     "start_frame": 2453,
+     "end_frame": 2456
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "सीड़ा मिलर पार्ट की तरव बागने लिए",
+     "fixed": "सीधा Mirror Pond की तरफ़ भागने लगी"
+    }
+   ],
+   "note": "",
+   "start_frame": 2410,
+   "end_frame": 2456
+  },
+  {
+   "id": "L44",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 82.28,
+   "end": 83.7,
+   "text": "मैं उसके पीछे बर्फ़ में दौड़ने लगा,",
+   "words": [
+    {
+     "w": "मैं",
+     "start": 82.28,
+     "end": 82.422,
+     "lang": "hi",
+     "start_frame": 2468,
+     "end_frame": 2473
+    },
+    {
+     "w": "उसके",
+     "start": 82.422,
+     "end": 82.625,
+     "lang": "hi",
+     "start_frame": 2473,
+     "end_frame": 2479
+    },
+    {
+     "w": "पीछे",
+     "start": 82.625,
+     "end": 82.868,
+     "lang": "hi",
+     "start_frame": 2479,
+     "end_frame": 2486
+    },
+    {
+     "w": "बर्फ़",
+     "start": 82.868,
+     "end": 83.112,
+     "lang": "hi",
+     "start_frame": 2486,
+     "end_frame": 2493
+    },
+    {
+     "w": "में",
+     "start": 83.112,
+     "end": 83.254,
+     "lang": "hi",
+     "start_frame": 2493,
+     "end_frame": 2498
+    },
+    {
+     "w": "दौड़ने",
+     "start": 83.254,
+     "end": 83.497,
+     "lang": "hi",
+     "start_frame": 2498,
+     "end_frame": 2505
+    },
+    {
+     "w": "लगा,",
+     "start": 83.497,
+     "end": 83.7,
+     "lang": "hi",
+     "start_frame": 2505,
+     "end_frame": 2511
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "दोडने",
+     "fixed": "दौड़ने"
+    }
+   ],
+   "note": "",
+   "start_frame": 2468,
+   "end_frame": 2511
+  },
+  {
+   "id": "L45",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 83.88,
+   "end": 85.4,
+   "text": "और ज़ोर ज़ोर से उसका नाम चिल्लाने लगा.",
+   "words": [
+    {
+     "w": "और",
+     "start": 83.88,
+     "end": 84.002,
+     "lang": "hi",
+     "start_frame": 2516,
+     "end_frame": 2520
+    },
+    {
+     "w": "ज़ोर",
+     "start": 84.002,
+     "end": 84.285,
+     "lang": "hi",
+     "start_frame": 2520,
+     "end_frame": 2529
+    },
+    {
+     "w": "ज़ोर",
+     "start": 84.285,
+     "end": 84.508,
+     "lang": "hi",
+     "start_frame": 2529,
+     "end_frame": 2535
+    },
+    {
+     "w": "से",
+     "start": 84.508,
+     "end": 84.65,
+     "lang": "hi",
+     "start_frame": 2535,
+     "end_frame": 2540
+    },
+    {
+     "w": "उसका",
+     "start": 84.65,
+     "end": 84.833,
+     "lang": "hi",
+     "start_frame": 2540,
+     "end_frame": 2545
+    },
+    {
+     "w": "नाम",
+     "start": 84.833,
+     "end": 84.995,
+     "lang": "hi",
+     "start_frame": 2545,
+     "end_frame": 2550
+    },
+    {
+     "w": "चिल्लाने",
+     "start": 84.995,
+     "end": 85.278,
+     "lang": "hi",
+     "start_frame": 2550,
+     "end_frame": 2558
+    },
+    {
+     "w": "लगा.",
+     "start": 85.278,
+     "end": 85.4,
+     "lang": "hi",
+     "start_frame": 2558,
+     "end_frame": 2562
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "नान चिलाने",
+     "fixed": "नाम चिल्लाने"
+    }
+   ],
+   "note": "",
+   "start_frame": 2516,
+   "end_frame": 2562
+  },
+  {
+   "id": "L46",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 85.84,
+   "end": 87.1,
+   "text": "अगर उसने वो pond देख लिया,",
+   "words": [
+    {
+     "w": "अगर",
+     "start": 85.84,
+     "end": 85.987,
+     "lang": "hi",
+     "start_frame": 2575,
+     "end_frame": 2580
+    },
+    {
+     "w": "उसने",
+     "start": 85.987,
+     "end": 86.239,
+     "lang": "hi",
+     "start_frame": 2580,
+     "end_frame": 2587
+    },
+    {
+     "w": "वो",
+     "start": 86.239,
+     "end": 86.323,
+     "lang": "hi",
+     "start_frame": 2587,
+     "end_frame": 2590
+    },
+    {
+     "w": "pond",
+     "start": 86.323,
+     "end": 86.596,
+     "lang": "en",
+     "start_frame": 2590,
+     "end_frame": 2598
+    },
+    {
+     "w": "देख",
+     "start": 86.596,
+     "end": 86.848,
+     "lang": "hi",
+     "start_frame": 2598,
+     "end_frame": 2605
+    },
+    {
+     "w": "लिया,",
+     "start": 86.848,
+     "end": 87.1,
+     "lang": "hi",
+     "start_frame": 2605,
+     "end_frame": 2613
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "पार्ट",
+     "fixed": "pond"
+    }
+   ],
+   "note": "Earshot: whoosh 85.95 (+41.9 dB) = the loudest non-voice event: a riser peak at \"उसने\".",
+   "start_frame": 2575,
+   "end_frame": 2613
+  },
+  {
+   "id": "L47",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 87.34,
+   "end": 88.24,
+   "text": "तो उसे सब याद आ जाता.",
+   "words": [
+    {
+     "w": "तो",
+     "start": 87.34,
+     "end": 87.487,
+     "lang": "hi",
+     "start_frame": 2620,
+     "end_frame": 2625
+    },
+    {
+     "w": "उसे",
+     "start": 87.487,
+     "end": 87.616,
+     "lang": "hi",
+     "start_frame": 2625,
+     "end_frame": 2628
+    },
+    {
+     "w": "सब",
+     "start": 87.616,
+     "end": 87.836,
+     "lang": "hi",
+     "start_frame": 2628,
+     "end_frame": 2635
+    },
+    {
+     "w": "याद",
+     "start": 87.836,
+     "end": 88.093,
+     "lang": "hi",
+     "start_frame": 2635,
+     "end_frame": 2643
+    },
+    {
+     "w": "आ",
+     "start": 88.093,
+     "end": 88.167,
+     "lang": "hi",
+     "start_frame": 2643,
+     "end_frame": 2645
+    },
+    {
+     "w": "जाता.",
+     "start": 88.167,
+     "end": 88.24,
+     "lang": "hi",
+     "start_frame": 2645,
+     "end_frame": 2647
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "याडा जाता",
+     "fixed": "याद आ जाता"
+    }
+   ],
+   "note": "",
+   "start_frame": 2620,
+   "end_frame": 2647
+  },
+  {
+   "id": "L48",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 88.72,
+   "end": 89.38,
+   "text": "और वो ग़ायब हो जाती.",
+   "words": [
+    {
+     "w": "और",
+     "start": 88.72,
+     "end": 88.889,
+     "lang": "hi",
+     "start_frame": 2662,
+     "end_frame": 2667
+    },
+    {
+     "w": "वो",
+     "start": 88.889,
+     "end": 88.974,
+     "lang": "hi",
+     "start_frame": 2667,
+     "end_frame": 2669
+    },
+    {
+     "w": "ग़ायब",
+     "start": 88.974,
+     "end": 89.194,
+     "lang": "hi",
+     "start_frame": 2669,
+     "end_frame": 2676
+    },
+    {
+     "w": "हो",
+     "start": 89.194,
+     "end": 89.295,
+     "lang": "hi",
+     "start_frame": 2676,
+     "end_frame": 2679
+    },
+    {
+     "w": "जाती.",
+     "start": 89.295,
+     "end": 89.38,
+     "lang": "hi",
+     "start_frame": 2679,
+     "end_frame": 2681
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "गायब हो जाती",
+     "fixed": "ग़ायब हो जाती"
+    }
+   ],
+   "note": "STAKES: she would vanish. Heartbeat-like sub pulse tagged 87.45-92.5.",
+   "start_frame": 2662,
+   "end_frame": 2681
+  },
+  {
+   "id": "L49",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 89.92,
+   "end": 91.18,
+   "text": "वो pond के किनारे जाकर रुक गई,",
+   "words": [
+    {
+     "w": "वो",
+     "start": 89.92,
+     "end": 90.304,
+     "lang": "hi",
+     "start_frame": 2698,
+     "end_frame": 2709
+    },
+    {
+     "w": "pond",
+     "start": 90.304,
+     "end": 90.489,
+     "lang": "en",
+     "start_frame": 2709,
+     "end_frame": 2715
+    },
+    {
+     "w": "के",
+     "start": 90.489,
+     "end": 90.596,
+     "lang": "hi",
+     "start_frame": 2715,
+     "end_frame": 2718
+    },
+    {
+     "w": "किनारे",
+     "start": 90.596,
+     "end": 90.811,
+     "lang": "hi",
+     "start_frame": 2718,
+     "end_frame": 2724
+    },
+    {
+     "w": "जाकर",
+     "start": 90.811,
+     "end": 91.011,
+     "lang": "hi",
+     "start_frame": 2724,
+     "end_frame": 2730
+    },
+    {
+     "w": "रुक",
+     "start": 91.011,
+     "end": 91.119,
+     "lang": "hi",
+     "start_frame": 2730,
+     "end_frame": 2734
+    },
+    {
+     "w": "गई,",
+     "start": 91.119,
+     "end": 91.18,
+     "lang": "hi",
+     "start_frame": 2734,
+     "end_frame": 2735
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "रूगग",
+     "fixed": "रुक गई"
+    }
+   ],
+   "note": "Sub drop at 91.46 (937 ms), then a 0.4 s TOTAL DROP-OUT 92.55-92.95.",
+   "start_frame": 2698,
+   "end_frame": 2735
+  },
+  {
+   "id": "L50",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 91.6,
+   "end": 92.54,
+   "text": "उसकी आँखों में आँसू थे.",
+   "words": [
+    {
+     "w": "उसकी",
+     "start": 91.6,
+     "end": 91.924,
+     "lang": "hi",
+     "start_frame": 2748,
+     "end_frame": 2758
+    },
+    {
+     "w": "आँखों",
+     "start": 91.924,
+     "end": 92.102,
+     "lang": "hi",
+     "start_frame": 2758,
+     "end_frame": 2763
+    },
+    {
+     "w": "में",
+     "start": 92.102,
+     "end": 92.2,
+     "lang": "hi",
+     "start_frame": 2763,
+     "end_frame": 2766
+    },
+    {
+     "w": "आँसू",
+     "start": 92.2,
+     "end": 92.443,
+     "lang": "hi",
+     "start_frame": 2766,
+     "end_frame": 2773
+    },
+    {
+     "w": "थे.",
+     "start": 92.443,
+     "end": 92.54,
+     "lang": "hi",
+     "start_frame": 2773,
+     "end_frame": 2776
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "आखो",
+     "fixed": "आँखों"
+    },
+    {
+     "asr": "आसुथ है",
+     "fixed": "आँसू थे"
+    }
+   ],
+   "note": "Last words before the drop.",
+   "start_frame": 2748,
+   "end_frame": 2776
+  },
+  {
+   "id": "L51",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 92.96,
+   "end": 93.42,
+   "text": "उसने कहा,",
+   "words": [
+    {
+     "w": "उसने",
+     "start": 92.96,
+     "end": 93.213,
+     "lang": "hi",
+     "start_frame": 2789,
+     "end_frame": 2796
+    },
+    {
+     "w": "कहा,",
+     "start": 93.213,
+     "end": 93.42,
+     "lang": "hi",
+     "start_frame": 2796,
+     "end_frame": 2803
+    }
+   ],
+   "asr_fixes": [],
+   "note": "",
+   "start_frame": 2789,
+   "end_frame": 2803
+  },
+  {
+   "id": "L52",
+   "speaker": "LILY",
+   "confidence": "high",
+   "start": 93.74,
+   "end": 95.12,
+   "text": "यहीं तुमने मेरी जान बचाई थी ना,",
+   "words": [
+    {
+     "w": "यहीं",
+     "start": 93.74,
+     "end": 94.038,
+     "lang": "hi",
+     "start_frame": 2812,
+     "end_frame": 2821
+    },
+    {
+     "w": "तुमने",
+     "start": 94.038,
+     "end": 94.299,
+     "lang": "hi",
+     "start_frame": 2821,
+     "end_frame": 2829
+    },
+    {
+     "w": "मेरी",
+     "start": 94.299,
+     "end": 94.411,
+     "lang": "hi",
+     "start_frame": 2829,
+     "end_frame": 2832
+    },
+    {
+     "w": "जान",
+     "start": 94.411,
+     "end": 94.616,
+     "lang": "hi",
+     "start_frame": 2832,
+     "end_frame": 2838
+    },
+    {
+     "w": "बचाई",
+     "start": 94.616,
+     "end": 94.84,
+     "lang": "hi",
+     "start_frame": 2838,
+     "end_frame": 2845
+    },
+    {
+     "w": "थी",
+     "start": 94.84,
+     "end": 94.971,
+     "lang": "hi",
+     "start_frame": 2845,
+     "end_frame": 2849
+    },
+    {
+     "w": "ना,",
+     "start": 94.971,
+     "end": 95.12,
+     "lang": "hi",
+     "start_frame": 2849,
+     "end_frame": 2854
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "यही तुम ने मेरी जान बचाए थी ना",
+     "fixed": "यहीं तुमने मेरी जान बचाई थी ना"
+    }
+   ],
+   "note": "LILY (quoted). The firsts words said by Lily in the file. Same male voice reads her; captions must mark her.",
+   "start_frame": 2812,
+   "end_frame": 2854
+  },
+  {
+   "id": "L53",
+   "speaker": "LILY",
+   "confidence": "high",
+   "start": 95.52,
+   "end": 97.08,
+   "text": "तुमने मुझे बर्फ़ के ऊपर धकेल दिया था,",
+   "words": [
+    {
+     "w": "तुमने",
+     "start": 95.52,
+     "end": 95.757,
+     "lang": "hi",
+     "start_frame": 2866,
+     "end_frame": 2873
+    },
+    {
+     "w": "मुझे",
+     "start": 95.757,
+     "end": 95.895,
+     "lang": "hi",
+     "start_frame": 2873,
+     "end_frame": 2877
+    },
+    {
+     "w": "बर्फ़",
+     "start": 95.895,
+     "end": 96.093,
+     "lang": "hi",
+     "start_frame": 2877,
+     "end_frame": 2883
+    },
+    {
+     "w": "के",
+     "start": 96.093,
+     "end": 96.211,
+     "lang": "hi",
+     "start_frame": 2883,
+     "end_frame": 2886
+    },
+    {
+     "w": "ऊपर",
+     "start": 96.211,
+     "end": 96.428,
+     "lang": "hi",
+     "start_frame": 2886,
+     "end_frame": 2893
+    },
+    {
+     "w": "धकेल",
+     "start": 96.428,
+     "end": 96.725,
+     "lang": "hi",
+     "start_frame": 2893,
+     "end_frame": 2902
+    },
+    {
+     "w": "दिया",
+     "start": 96.725,
+     "end": 96.883,
+     "lang": "hi",
+     "start_frame": 2902,
+     "end_frame": 2906
+    },
+    {
+     "w": "था,",
+     "start": 96.883,
+     "end": 97.08,
+     "lang": "hi",
+     "start_frame": 2906,
+     "end_frame": 2912
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "दखेल",
+     "fixed": "धकेल"
+    },
+    {
+     "asr": "उपर",
+     "fixed": "ऊपर"
+    }
+   ],
+   "note": "LILY.",
+   "start_frame": 2866,
+   "end_frame": 2912
+  },
+  {
+   "id": "L54",
+   "speaker": "LILY",
+   "confidence": "high",
+   "start": 97.48,
+   "end": 99.18,
+   "text": "लेकिन तुम ख़ुद कभी वापस बाहर नहीं आए.",
+   "words": [
+    {
+     "w": "लेकिन",
+     "start": 97.48,
+     "end": 97.746,
+     "lang": "hi",
+     "start_frame": 2924,
+     "end_frame": 2932
+    },
+    {
+     "w": "तुम",
+     "start": 97.746,
+     "end": 97.89,
+     "lang": "hi",
+     "start_frame": 2932,
+     "end_frame": 2937
+    },
+    {
+     "w": "ख़ुद",
+     "start": 97.89,
+     "end": 98.074,
+     "lang": "hi",
+     "start_frame": 2937,
+     "end_frame": 2942
+    },
+    {
+     "w": "कभी",
+     "start": 98.074,
+     "end": 98.299,
+     "lang": "hi",
+     "start_frame": 2942,
+     "end_frame": 2949
+    },
+    {
+     "w": "वापस",
+     "start": 98.299,
+     "end": 98.607,
+     "lang": "hi",
+     "start_frame": 2949,
+     "end_frame": 2958
+    },
+    {
+     "w": "बाहर",
+     "start": 98.607,
+     "end": 98.852,
+     "lang": "hi",
+     "start_frame": 2958,
+     "end_frame": 2966
+    },
+    {
+     "w": "नहीं",
+     "start": 98.852,
+     "end": 99.037,
+     "lang": "hi",
+     "start_frame": 2966,
+     "end_frame": 2971
+    },
+    {
+     "w": "आए.",
+     "start": 99.037,
+     "end": 99.18,
+     "lang": "hi",
+     "start_frame": 2971,
+     "end_frame": 2975
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "नहीं है",
+     "fixed": "नहीं आए"
+    }
+   ],
+   "note": "LILY. The truth, said plainly (the narrator mishears/does not process it).",
+   "start_frame": 2924,
+   "end_frame": 2975
+  },
+  {
+   "id": "L55",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 99.64,
+   "end": 101.08,
+   "text": "मैंने नीचे जमी हुई बर्फ़ में देखा,",
+   "words": [
+    {
+     "w": "मैंने",
+     "start": 99.64,
+     "end": 100.171,
+     "lang": "hi",
+     "start_frame": 2989,
+     "end_frame": 3005
+    },
+    {
+     "w": "नीचे",
+     "start": 100.171,
+     "end": 100.368,
+     "lang": "hi",
+     "start_frame": 3005,
+     "end_frame": 3011
+    },
+    {
+     "w": "जमी",
+     "start": 100.368,
+     "end": 100.534,
+     "lang": "hi",
+     "start_frame": 3011,
+     "end_frame": 3016
+    },
+    {
+     "w": "हुई",
+     "start": 100.534,
+     "end": 100.656,
+     "lang": "hi",
+     "start_frame": 3016,
+     "end_frame": 3020
+    },
+    {
+     "w": "बर्फ़",
+     "start": 100.656,
+     "end": 100.822,
+     "lang": "hi",
+     "start_frame": 3020,
+     "end_frame": 3025
+    },
+    {
+     "w": "में",
+     "start": 100.822,
+     "end": 100.928,
+     "lang": "hi",
+     "start_frame": 3025,
+     "end_frame": 3028
+    },
+    {
+     "w": "देखा,",
+     "start": 100.928,
+     "end": 101.08,
+     "lang": "hi",
+     "start_frame": 3028,
+     "end_frame": 3032
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "मैंने नीचे जमी हुई बरफ में देखा",
+     "fixed": "corrected"
+    }
+   ],
+   "note": "",
+   "start_frame": 2989,
+   "end_frame": 3032
+  },
+  {
+   "id": "L56",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 101.48,
+   "end": 102.66,
+   "text": "Lily की reflection दिख रही थी.",
+   "words": [
+    {
+     "w": "Lily",
+     "start": 101.48,
+     "end": 101.716,
+     "lang": "en",
+     "start_frame": 3044,
+     "end_frame": 3051
+    },
+    {
+     "w": "की",
+     "start": 101.716,
+     "end": 101.854,
+     "lang": "hi",
+     "start_frame": 3051,
+     "end_frame": 3056
+    },
+    {
+     "w": "reflection",
+     "start": 101.854,
+     "end": 102.227,
+     "lang": "en",
+     "start_frame": 3056,
+     "end_frame": 3067
+    },
+    {
+     "w": "दिख",
+     "start": 102.227,
+     "end": 102.385,
+     "lang": "hi",
+     "start_frame": 3067,
+     "end_frame": 3072
+    },
+    {
+     "w": "रही",
+     "start": 102.385,
+     "end": 102.542,
+     "lang": "hi",
+     "start_frame": 3072,
+     "end_frame": 3076
+    },
+    {
+     "w": "थी.",
+     "start": 102.542,
+     "end": 102.66,
+     "lang": "hi",
+     "start_frame": 3076,
+     "end_frame": 3080
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "रिफलेक्षन",
+     "fixed": "reflection"
+    }
+   ],
+   "note": "REVEAL PART 1.",
+   "start_frame": 3044,
+   "end_frame": 3080
+  },
+  {
+   "id": "L57",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 103.04,
+   "end": 103.66,
+   "text": "वो रो रही थी.",
+   "words": [
+    {
+     "w": "वो",
+     "start": 103.04,
+     "end": 103.143,
+     "lang": "hi",
+     "start_frame": 3091,
+     "end_frame": 3094
+    },
+    {
+     "w": "रो",
+     "start": 103.143,
+     "end": 103.288,
+     "lang": "hi",
+     "start_frame": 3094,
+     "end_frame": 3099
+    },
+    {
+     "w": "रही",
+     "start": 103.288,
+     "end": 103.474,
+     "lang": "hi",
+     "start_frame": 3099,
+     "end_frame": 3104
+    },
+    {
+     "w": "थी.",
+     "start": 103.474,
+     "end": 103.66,
+     "lang": "hi",
+     "start_frame": 3104,
+     "end_frame": 3110
+    }
+   ],
+   "asr_fixes": [],
+   "note": "",
+   "start_frame": 3091,
+   "end_frame": 3110
+  },
+  {
+   "id": "L58",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 104.1,
+   "end": 104.96,
+   "text": "लेकिन उसके बगल में,",
+   "words": [
+    {
+     "w": "लेकिन",
+     "start": 104.1,
+     "end": 104.28,
+     "lang": "hi",
+     "start_frame": 3123,
+     "end_frame": 3128
+    },
+    {
+     "w": "उसके",
+     "start": 104.28,
+     "end": 104.46,
+     "lang": "hi",
+     "start_frame": 3128,
+     "end_frame": 3134
+    },
+    {
+     "w": "बगल",
+     "start": 104.46,
+     "end": 104.72,
+     "lang": "hi",
+     "start_frame": 3134,
+     "end_frame": 3142
+    },
+    {
+     "w": "में,",
+     "start": 104.72,
+     "end": 104.96,
+     "lang": "hi",
+     "start_frame": 3142,
+     "end_frame": 3149
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "(ASR end 105.30 stretched)",
+     "fixed": "island ends 104.96"
+    }
+   ],
+   "note": "",
+   "start_frame": 3123,
+   "end_frame": 3149
+  },
+  {
+   "id": "L59",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 105.36,
+   "end": 105.84,
+   "text": "कोई नहीं था.",
+   "words": [
+    {
+     "w": "कोई",
+     "start": 105.36,
+     "end": 105.533,
+     "lang": "hi",
+     "start_frame": 3161,
+     "end_frame": 3166
+    },
+    {
+     "w": "नहीं",
+     "start": 105.533,
+     "end": 105.744,
+     "lang": "hi",
+     "start_frame": 3166,
+     "end_frame": 3172
+    },
+    {
+     "w": "था.",
+     "start": 105.744,
+     "end": 105.84,
+     "lang": "hi",
+     "start_frame": 3172,
+     "end_frame": 3175
+    }
+   ],
+   "asr_fixes": [],
+   "note": "REVEAL PART 2 (no reflection beside Lily). 0.4 s of held breath before it.",
+   "start_frame": 3161,
+   "end_frame": 3175
+  },
+  {
+   "id": "L60",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 106.28,
+   "end": 107.22,
+   "text": "मैंने पीछे मुड़कर देखा,",
+   "words": [
+    {
+     "w": "मैंने",
+     "start": 106.28,
+     "end": 106.464,
+     "lang": "hi",
+     "start_frame": 3188,
+     "end_frame": 3194
+    },
+    {
+     "w": "पीछे",
+     "start": 106.464,
+     "end": 106.689,
+     "lang": "hi",
+     "start_frame": 3194,
+     "end_frame": 3201
+    },
+    {
+     "w": "मुड़कर",
+     "start": 106.689,
+     "end": 106.954,
+     "lang": "hi",
+     "start_frame": 3201,
+     "end_frame": 3209
+    },
+    {
+     "w": "देखा,",
+     "start": 106.954,
+     "end": 107.22,
+     "lang": "hi",
+     "start_frame": 3209,
+     "end_frame": 3217
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "मुरकर",
+     "fixed": "मुड़कर"
+    }
+   ],
+   "note": "",
+   "start_frame": 3188,
+   "end_frame": 3217
+  },
+  {
+   "id": "L61",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 107.54,
+   "end": 109.34,
+   "text": "बर्फ़ पर सिर्फ़ एक ही पैरों के निशान थे.",
+   "words": [
+    {
+     "w": "बर्फ़",
+     "start": 107.54,
+     "end": 107.853,
+     "lang": "hi",
+     "start_frame": 3226,
+     "end_frame": 3236
+    },
+    {
+     "w": "पर",
+     "start": 107.853,
+     "end": 108.049,
+     "lang": "hi",
+     "start_frame": 3236,
+     "end_frame": 3241
+    },
+    {
+     "w": "सिर्फ़",
+     "start": 108.049,
+     "end": 108.264,
+     "lang": "hi",
+     "start_frame": 3241,
+     "end_frame": 3248
+    },
+    {
+     "w": "एक",
+     "start": 108.264,
+     "end": 108.538,
+     "lang": "hi",
+     "start_frame": 3248,
+     "end_frame": 3256
+    },
+    {
+     "w": "ही",
+     "start": 108.538,
+     "end": 108.636,
+     "lang": "hi",
+     "start_frame": 3256,
+     "end_frame": 3259
+    },
+    {
+     "w": "पैरों",
+     "start": 108.636,
+     "end": 108.87,
+     "lang": "hi",
+     "start_frame": 3259,
+     "end_frame": 3266
+    },
+    {
+     "w": "के",
+     "start": 108.87,
+     "end": 108.929,
+     "lang": "hi",
+     "start_frame": 3266,
+     "end_frame": 3268
+    },
+    {
+     "w": "निशान",
+     "start": 108.929,
+     "end": 109.262,
+     "lang": "hi",
+     "start_frame": 3268,
+     "end_frame": 3278
+    },
+    {
+     "w": "थे.",
+     "start": 109.262,
+     "end": 109.34,
+     "lang": "hi",
+     "start_frame": 3278,
+     "end_frame": 3280
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "सुफ",
+     "fixed": "सिर्फ़"
+    },
+    {
+     "asr": "निशांत है",
+     "fixed": "निशान थे"
+    }
+   ],
+   "note": "REVEAL PART 3 (one set of footprints).",
+   "start_frame": 3226,
+   "end_frame": 3280
+  },
+  {
+   "id": "L62",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 109.68,
+   "end": 110.42,
+   "text": "वो भी छोटे-छोटे.",
+   "words": [
+    {
+     "w": "वो",
+     "start": 109.68,
+     "end": 109.842,
+     "lang": "hi",
+     "start_frame": 3290,
+     "end_frame": 3295
+    },
+    {
+     "w": "भी",
+     "start": 109.842,
+     "end": 109.933,
+     "lang": "hi",
+     "start_frame": 3295,
+     "end_frame": 3298
+    },
+    {
+     "w": "छोटे-छोटे.",
+     "start": 109.933,
+     "end": 110.42,
+     "lang": "hi",
+     "start_frame": 3298,
+     "end_frame": 3313
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "चोटे-चोटे",
+     "fixed": "छोटे-छोटे"
+    }
+   ],
+   "note": "KEY: they are small = Lily's.",
+   "start_frame": 3290,
+   "end_frame": 3313
+  },
+  {
+   "id": "L63",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 110.84,
+   "end": 112.38,
+   "text": "Lily मेरे footprints पर नहीं चल रही थी.",
+   "words": [
+    {
+     "w": "Lily",
+     "start": 110.84,
+     "end": 111.316,
+     "lang": "en",
+     "start_frame": 3325,
+     "end_frame": 3339
+    },
+    {
+     "w": "मेरे",
+     "start": 111.316,
+     "end": 111.475,
+     "lang": "hi",
+     "start_frame": 3339,
+     "end_frame": 3344
+    },
+    {
+     "w": "footprints",
+     "start": 111.475,
+     "end": 111.777,
+     "lang": "en",
+     "start_frame": 3344,
+     "end_frame": 3353
+    },
+    {
+     "w": "पर",
+     "start": 111.777,
+     "end": 111.872,
+     "lang": "hi",
+     "start_frame": 3353,
+     "end_frame": 3356
+    },
+    {
+     "w": "नहीं",
+     "start": 111.872,
+     "end": 112.015,
+     "lang": "hi",
+     "start_frame": 3356,
+     "end_frame": 3360
+    },
+    {
+     "w": "चल",
+     "start": 112.015,
+     "end": 112.126,
+     "lang": "hi",
+     "start_frame": 3360,
+     "end_frame": 3364
+    },
+    {
+     "w": "रही",
+     "start": 112.126,
+     "end": 112.269,
+     "lang": "hi",
+     "start_frame": 3364,
+     "end_frame": 3368
+    },
+    {
+     "w": "थी.",
+     "start": 112.269,
+     "end": 112.38,
+     "lang": "hi",
+     "start_frame": 3368,
+     "end_frame": 3371
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "पुट्प्रिंष",
+     "fixed": "footprints"
+    }
+   ],
+   "note": "ASR \"लिली\" start stretched; island 110.84.",
+   "start_frame": 3325,
+   "end_frame": 3371
+  },
+  {
+   "id": "L64",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 112.72,
+   "end": 114.3,
+   "text": "वो ख़ुद अपने footprints बना रही थी.",
+   "words": [
+    {
+     "w": "वो",
+     "start": 112.72,
+     "end": 112.823,
+     "lang": "hi",
+     "start_frame": 3382,
+     "end_frame": 3385
+    },
+    {
+     "w": "ख़ुद",
+     "start": 112.823,
+     "end": 113.028,
+     "lang": "hi",
+     "start_frame": 3385,
+     "end_frame": 3391
+    },
+    {
+     "w": "अपने",
+     "start": 113.028,
+     "end": 113.438,
+     "lang": "hi",
+     "start_frame": 3391,
+     "end_frame": 3403
+    },
+    {
+     "w": "footprints",
+     "start": 113.438,
+     "end": 113.808,
+     "lang": "en",
+     "start_frame": 3403,
+     "end_frame": 3414
+    },
+    {
+     "w": "बना",
+     "start": 113.808,
+     "end": 113.972,
+     "lang": "hi",
+     "start_frame": 3414,
+     "end_frame": 3419
+    },
+    {
+     "w": "रही",
+     "start": 113.972,
+     "end": 114.156,
+     "lang": "hi",
+     "start_frame": 3419,
+     "end_frame": 3425
+    },
+    {
+     "w": "थी.",
+     "start": 114.156,
+     "end": 114.3,
+     "lang": "hi",
+     "start_frame": 3425,
+     "end_frame": 3429
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "खुड",
+     "fixed": "ख़ुद"
+    }
+   ],
+   "note": "",
+   "start_frame": 3382,
+   "end_frame": 3429
+  },
+  {
+   "id": "L65",
+   "speaker": "NARRATOR",
+   "confidence": "medium",
+   "start": 114.78,
+   "end": 116.14,
+   "text": "Mirrors, pancakes,",
+   "words": [
+    {
+     "w": "Mirrors,",
+     "start": 114.78,
+     "end": 115.3,
+     "lang": "en",
+     "start_frame": 3443,
+     "end_frame": 3459
+    },
+    {
+     "w": "pancakes,",
+     "start": 115.52,
+     "end": 116.14,
+     "lang": "en",
+     "start_frame": 3466,
+     "end_frame": 3484
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "मिरस, पैन केएक्स",
+     "fixed": "Mirrors, pancakes"
+    }
+   ],
+   "note": "The clue list (checklist montage). ASR split \"pancakes\" as \"पैन केएक्स\".",
+   "start_frame": 3443,
+   "end_frame": 3484
+  },
+  {
+   "id": "L66",
+   "speaker": "NARRATOR",
+   "confidence": "medium",
+   "start": 116.42,
+   "end": 118.5,
+   "text": "Dad का मेरा चेहरा याद रखने की कोशिश करना.",
+   "words": [
+    {
+     "w": "Dad",
+     "start": 116.42,
+     "end": 116.641,
+     "lang": "en",
+     "start_frame": 3493,
+     "end_frame": 3499
+    },
+    {
+     "w": "का",
+     "start": 116.641,
+     "end": 116.796,
+     "lang": "hi",
+     "start_frame": 3499,
+     "end_frame": 3504
+    },
+    {
+     "w": "मेरा",
+     "start": 116.796,
+     "end": 116.995,
+     "lang": "hi",
+     "start_frame": 3504,
+     "end_frame": 3510
+    },
+    {
+     "w": "चेहरा",
+     "start": 116.995,
+     "end": 117.283,
+     "lang": "hi",
+     "start_frame": 3510,
+     "end_frame": 3518
+    },
+    {
+     "w": "याद",
+     "start": 117.283,
+     "end": 117.571,
+     "lang": "hi",
+     "start_frame": 3518,
+     "end_frame": 3527
+    },
+    {
+     "w": "रखने",
+     "start": 117.571,
+     "end": 117.792,
+     "lang": "hi",
+     "start_frame": 3527,
+     "end_frame": 3534
+    },
+    {
+     "w": "की",
+     "start": 117.792,
+     "end": 117.903,
+     "lang": "hi",
+     "start_frame": 3534,
+     "end_frame": 3537
+    },
+    {
+     "w": "कोशिश",
+     "start": 117.903,
+     "end": 118.212,
+     "lang": "hi",
+     "start_frame": 3537,
+     "end_frame": 3546
+    },
+    {
+     "w": "करना.",
+     "start": 118.212,
+     "end": 118.5,
+     "lang": "hi",
+     "start_frame": 3546,
+     "end_frame": 3555
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "दाड का",
+     "fixed": "Dad का"
+    }
+   ],
+   "note": "LOW CONFIDENCE on \"Dad\": whisper-small \"दाड\", medium \"ड़ाट/डड़\". Reads as the list item \"Dad trying to memorise my face\" (echo of L41). Alternative: \"Dad का\" -> none. Confirm by ear.",
+   "start_frame": 3493,
+   "end_frame": 3555
+  },
+  {
+   "id": "L67",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 118.68,
+   "end": 119.9,
+   "text": "अब मुझे सब समझ आ गया था.",
+   "words": [
+    {
+     "w": "अब",
+     "start": 118.68,
+     "end": 118.852,
+     "lang": "hi",
+     "start_frame": 3560,
+     "end_frame": 3566
+    },
+    {
+     "w": "मुझे",
+     "start": 118.852,
+     "end": 119.042,
+     "lang": "hi",
+     "start_frame": 3566,
+     "end_frame": 3571
+    },
+    {
+     "w": "सब",
+     "start": 119.042,
+     "end": 119.29,
+     "lang": "hi",
+     "start_frame": 3571,
+     "end_frame": 3579
+    },
+    {
+     "w": "समझ",
+     "start": 119.29,
+     "end": 119.519,
+     "lang": "hi",
+     "start_frame": 3579,
+     "end_frame": 3586
+    },
+    {
+     "w": "आ",
+     "start": 119.519,
+     "end": 119.633,
+     "lang": "hi",
+     "start_frame": 3586,
+     "end_frame": 3589
+    },
+    {
+     "w": "गया",
+     "start": 119.633,
+     "end": 119.786,
+     "lang": "hi",
+     "start_frame": 3589,
+     "end_frame": 3594
+    },
+    {
+     "w": "था.",
+     "start": 119.786,
+     "end": 119.9,
+     "lang": "hi",
+     "start_frame": 3594,
+     "end_frame": 3597
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "समचागया आदा",
+     "fixed": "समझ आ गया था"
+    }
+   ],
+   "note": "",
+   "start_frame": 3560,
+   "end_frame": 3597
+  },
+  {
+   "id": "L68",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 120.28,
+   "end": 121.48,
+   "text": "आज Lily का Visit नहीं था.",
+   "words": [
+    {
+     "w": "आज",
+     "start": 120.28,
+     "end": 120.52,
+     "lang": "hi",
+     "start_frame": 3608,
+     "end_frame": 3616
+    },
+    {
+     "w": "Lily",
+     "start": 120.52,
+     "end": 120.782,
+     "lang": "en",
+     "start_frame": 3616,
+     "end_frame": 3623
+    },
+    {
+     "w": "का",
+     "start": 120.782,
+     "end": 120.913,
+     "lang": "hi",
+     "start_frame": 3623,
+     "end_frame": 3627
+    },
+    {
+     "w": "Visit",
+     "start": 120.913,
+     "end": 121.131,
+     "lang": "en",
+     "start_frame": 3627,
+     "end_frame": 3634
+    },
+    {
+     "w": "नहीं",
+     "start": 121.131,
+     "end": 121.371,
+     "lang": "hi",
+     "start_frame": 3634,
+     "end_frame": 3641
+    },
+    {
+     "w": "था.",
+     "start": 121.371,
+     "end": 121.48,
+     "lang": "hi",
+     "start_frame": 3641,
+     "end_frame": 3644
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "विजट",
+     "fixed": "Visit"
+    }
+   ],
+   "note": "REVERSAL part 1.",
+   "start_frame": 3608,
+   "end_frame": 3644
+  },
+  {
+   "id": "L69",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 121.62,
+   "end": 123.04,
+   "text": "आज मेरा Visit था.",
+   "words": [
+    {
+     "w": "आज",
+     "start": 121.62,
+     "end": 122.087,
+     "lang": "hi",
+     "start_frame": 3649,
+     "end_frame": 3663
+    },
+    {
+     "w": "मेरा",
+     "start": 122.087,
+     "end": 122.675,
+     "lang": "hi",
+     "start_frame": 3663,
+     "end_frame": 3680
+    },
+    {
+     "w": "Visit",
+     "start": 122.675,
+     "end": 122.857,
+     "lang": "en",
+     "start_frame": 3680,
+     "end_frame": 3686
+    },
+    {
+     "w": "था.",
+     "start": 122.857,
+     "end": 123.04,
+     "lang": "hi",
+     "start_frame": 3686,
+     "end_frame": 3691
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "अज",
+     "fixed": "आज"
+    }
+   ],
+   "note": "THE REVEAL LINE. Slow delivery: \"आज ... मेरा ... Visit था\" (words 0.5 s apart).",
+   "start_frame": 3649,
+   "end_frame": 3691
+  },
+  {
+   "id": "L70",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 123.28,
+   "end": 124.24,
+   "text": "मैंने धीरे से पूछा,",
+   "words": [
+    {
+     "w": "मैंने",
+     "start": 123.28,
+     "end": 123.54,
+     "lang": "hi",
+     "start_frame": 3698,
+     "end_frame": 3706
+    },
+    {
+     "w": "धीरे",
+     "start": 123.54,
+     "end": 123.94,
+     "lang": "hi",
+     "start_frame": 3706,
+     "end_frame": 3718
+    },
+    {
+     "w": "से",
+     "start": 123.94,
+     "end": 124.04,
+     "lang": "hi",
+     "start_frame": 3718,
+     "end_frame": 3721
+    },
+    {
+     "w": "पूछा,",
+     "start": 124.04,
+     "end": 124.24,
+     "lang": "hi",
+     "start_frame": 3721,
+     "end_frame": 3727
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "दीरे से पुचा",
+     "fixed": "धीरे से पूछा"
+    }
+   ],
+   "note": "",
+   "start_frame": 3698,
+   "end_frame": 3727
+  },
+  {
+   "id": "L71",
+   "speaker": "NARRATOR_SPOKEN",
+   "confidence": "high",
+   "start": 124.68,
+   "end": 125.86,
+   "text": "तुमने मुझे क्यों बताया?",
+   "words": [
+    {
+     "w": "तुमने",
+     "start": 124.68,
+     "end": 125.0,
+     "lang": "hi",
+     "start_frame": 3740,
+     "end_frame": 3750
+    },
+    {
+     "w": "मुझे",
+     "start": 125.0,
+     "end": 125.22,
+     "lang": "hi",
+     "start_frame": 3750,
+     "end_frame": 3757
+    },
+    {
+     "w": "क्यों",
+     "start": 125.22,
+     "end": 125.6,
+     "lang": "hi",
+     "start_frame": 3757,
+     "end_frame": 3768
+    },
+    {
+     "w": "बताया?",
+     "start": 125.6,
+     "end": 125.86,
+     "lang": "hi",
+     "start_frame": 3768,
+     "end_frame": 3776
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "क्यो",
+     "fixed": "क्यों"
+    }
+   ],
+   "note": "The narrator (spoken aloud) to Lily.",
+   "start_frame": 3740,
+   "end_frame": 3776
+  },
+  {
+   "id": "L72",
+   "speaker": "NARRATOR_SPOKEN",
+   "confidence": "high",
+   "start": 126.34,
+   "end": 127.74,
+   "text": "अब मैं ग़ायब हो जाऊँगा.",
+   "words": [
+    {
+     "w": "अब",
+     "start": 126.34,
+     "end": 126.48,
+     "lang": "hi",
+     "start_frame": 3790,
+     "end_frame": 3794
+    },
+    {
+     "w": "मैं",
+     "start": 126.48,
+     "end": 126.8,
+     "lang": "hi",
+     "start_frame": 3794,
+     "end_frame": 3804
+    },
+    {
+     "w": "ग़ायब",
+     "start": 126.8,
+     "end": 127.14,
+     "lang": "hi",
+     "start_frame": 3804,
+     "end_frame": 3814
+    },
+    {
+     "w": "हो",
+     "start": 127.14,
+     "end": 127.28,
+     "lang": "hi",
+     "start_frame": 3814,
+     "end_frame": 3818
+    },
+    {
+     "w": "जाऊँगा.",
+     "start": 127.28,
+     "end": 127.74,
+     "lang": "hi",
+     "start_frame": 3818,
+     "end_frame": 3832
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "याईब हुजाँँँँँँँँँँ",
+     "fixed": "ग़ायब हो जाऊँगा"
+    },
+    {
+     "asr": "(ASR glitch repeated \"ँ\" characters)",
+     "fixed": "removed"
+    }
+   ],
+   "note": "The narrator to Lily. Hard-coded: the ASR text had a run of junk chandrabindu characters.",
+   "start_frame": 3790,
+   "end_frame": 3832
+  },
+  {
+   "id": "L73",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 127.86,
+   "end": 129.3,
+   "text": "Lily ने अपने gloves से नाक साफ़ की",
+   "words": [
+    {
+     "w": "Lily",
+     "start": 127.86,
+     "end": 128.04,
+     "lang": "en",
+     "start_frame": 3836,
+     "end_frame": 3841
+    },
+    {
+     "w": "ने",
+     "start": 128.04,
+     "end": 128.18,
+     "lang": "hi",
+     "start_frame": 3841,
+     "end_frame": 3845
+    },
+    {
+     "w": "अपने",
+     "start": 128.18,
+     "end": 128.34,
+     "lang": "hi",
+     "start_frame": 3845,
+     "end_frame": 3850
+    },
+    {
+     "w": "gloves",
+     "start": 128.34,
+     "end": 128.62,
+     "lang": "en",
+     "start_frame": 3850,
+     "end_frame": 3859
+    },
+    {
+     "w": "से",
+     "start": 128.62,
+     "end": 128.72,
+     "lang": "hi",
+     "start_frame": 3859,
+     "end_frame": 3862
+    },
+    {
+     "w": "नाक",
+     "start": 128.72,
+     "end": 128.96,
+     "lang": "hi",
+     "start_frame": 3862,
+     "end_frame": 3869
+    },
+    {
+     "w": "साफ़",
+     "start": 128.96,
+     "end": 129.16,
+     "lang": "hi",
+     "start_frame": 3869,
+     "end_frame": 3875
+    },
+    {
+     "w": "की",
+     "start": 129.16,
+     "end": 129.3,
+     "lang": "hi",
+     "start_frame": 3875,
+     "end_frame": 3879
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "लिली में",
+     "fixed": "Lily ने"
+    },
+    {
+     "asr": "गलव्स",
+     "fixed": "gloves"
+    }
+   ],
+   "note": "Lily wipes her nose with her glove (physical beat).",
+   "start_frame": 3836,
+   "end_frame": 3879
+  },
+  {
+   "id": "L74",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 129.4,
+   "end": 129.98,
+   "text": "और कहा,",
+   "words": [
+    {
+     "w": "और",
+     "start": 129.4,
+     "end": 129.54,
+     "lang": "hi",
+     "start_frame": 3882,
+     "end_frame": 3886
+    },
+    {
+     "w": "कहा,",
+     "start": 129.54,
+     "end": 129.98,
+     "lang": "hi",
+     "start_frame": 3886,
+     "end_frame": 3899
+    }
+   ],
+   "asr_fixes": [],
+   "note": "",
+   "start_frame": 3882,
+   "end_frame": 3899
+  },
+  {
+   "id": "L75",
+   "speaker": "LILY",
+   "confidence": "high",
+   "start": 130.16,
+   "end": 131.5,
+   "text": "वैसे भी sunset होने वाला है.",
+   "words": [
+    {
+     "w": "वैसे",
+     "start": 130.16,
+     "end": 130.424,
+     "lang": "hi",
+     "start_frame": 3905,
+     "end_frame": 3913
+    },
+    {
+     "w": "भी",
+     "start": 130.424,
+     "end": 130.586,
+     "lang": "hi",
+     "start_frame": 3913,
+     "end_frame": 3918
+    },
+    {
+     "w": "sunset",
+     "start": 130.586,
+     "end": 131.033,
+     "lang": "en",
+     "start_frame": 3918,
+     "end_frame": 3931
+    },
+    {
+     "w": "होने",
+     "start": 131.033,
+     "end": 131.256,
+     "lang": "hi",
+     "start_frame": 3931,
+     "end_frame": 3938
+    },
+    {
+     "w": "वाला",
+     "start": 131.256,
+     "end": 131.419,
+     "lang": "hi",
+     "start_frame": 3938,
+     "end_frame": 3943
+    },
+    {
+     "w": "है.",
+     "start": 131.419,
+     "end": 131.5,
+     "lang": "hi",
+     "start_frame": 3943,
+     "end_frame": 3945
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "संसेट हुने",
+     "fixed": "sunset होने"
+    }
+   ],
+   "note": "LILY.",
+   "start_frame": 3905,
+   "end_frame": 3945
+  },
+  {
+   "id": "L76",
+   "speaker": "LILY",
+   "confidence": "medium",
+   "start": 131.84,
+   "end": 134.12,
+   "text": "और मुझे तुम्हें Thank you कहने का कभी मौक़ा ही नहीं मिला.",
+   "words": [
+    {
+     "w": "और",
+     "start": 131.84,
+     "end": 131.94,
+     "lang": "hi",
+     "start_frame": 3955,
+     "end_frame": 3958
+    },
+    {
+     "w": "मुझे",
+     "start": 131.94,
+     "end": 132.14,
+     "lang": "hi",
+     "start_frame": 3958,
+     "end_frame": 3964
+    },
+    {
+     "w": "तुम्हें",
+     "start": 132.14,
+     "end": 132.66,
+     "lang": "hi",
+     "start_frame": 3964,
+     "end_frame": 3980
+    },
+    {
+     "w": "Thank",
+     "start": 132.66,
+     "end": 132.84,
+     "lang": "en",
+     "start_frame": 3980,
+     "end_frame": 3985
+    },
+    {
+     "w": "you",
+     "start": 132.84,
+     "end": 133.0,
+     "lang": "en",
+     "start_frame": 3985,
+     "end_frame": 3990
+    },
+    {
+     "w": "कहने",
+     "start": 133.0,
+     "end": 133.22,
+     "lang": "hi",
+     "start_frame": 3990,
+     "end_frame": 3997
+    },
+    {
+     "w": "का",
+     "start": 133.22,
+     "end": 133.32,
+     "lang": "hi",
+     "start_frame": 3997,
+     "end_frame": 4000
+    },
+    {
+     "w": "कभी",
+     "start": 133.32,
+     "end": 133.48,
+     "lang": "hi",
+     "start_frame": 4000,
+     "end_frame": 4004
+    },
+    {
+     "w": "मौक़ा",
+     "start": 133.48,
+     "end": 133.78,
+     "lang": "hi",
+     "start_frame": 4004,
+     "end_frame": 4013
+    },
+    {
+     "w": "ही",
+     "start": 133.78,
+     "end": 133.86,
+     "lang": "hi",
+     "start_frame": 4013,
+     "end_frame": 4016
+    },
+    {
+     "w": "नहीं",
+     "start": 133.86,
+     "end": 133.94,
+     "lang": "hi",
+     "start_frame": 4016,
+     "end_frame": 4018
+    },
+    {
+     "w": "मिला.",
+     "start": 133.94,
+     "end": 134.12,
+     "lang": "hi",
+     "start_frame": 4018,
+     "end_frame": 4024
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "आईईईईउ",
+     "fixed": "Thank you (NOT \"I love you\")"
+    },
+    {
+     "asr": "मुझा ही नाई मँझा",
+     "fixed": "मौक़ा ही नहीं मिला"
+    }
+   ],
+   "note": "LILY. IMPORTANT: briefing guessed \"I love you\"; whisper-medium decodes \"थाइंक्यू\" = \"Thank you\" (and the line is \"never got to say Thank you\" = thanks for saving her). The small ASR token \"आईईईईउ\" is 0.24 s long, medium token 0.34 s. MEDIUM CONFIDENCE: confirm by ear.",
+   "start_frame": 3955,
+   "end_frame": 4024
+  },
+  {
+   "id": "L77",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 134.3,
+   "end": 137.2,
+   "text": "मैंने उसे जितनी ज़ोर से गले लगा सकता था, लगा लिया.",
+   "words": [
+    {
+     "w": "मैंने",
+     "start": 134.3,
+     "end": 134.7,
+     "lang": "hi",
+     "start_frame": 4029,
+     "end_frame": 4041
+    },
+    {
+     "w": "उसे",
+     "start": 134.7,
+     "end": 134.88,
+     "lang": "hi",
+     "start_frame": 4041,
+     "end_frame": 4046
+    },
+    {
+     "w": "जितनी",
+     "start": 134.88,
+     "end": 135.3,
+     "lang": "hi",
+     "start_frame": 4046,
+     "end_frame": 4059
+    },
+    {
+     "w": "ज़ोर",
+     "start": 135.3,
+     "end": 135.66,
+     "lang": "hi",
+     "start_frame": 4059,
+     "end_frame": 4070
+    },
+    {
+     "w": "से",
+     "start": 135.66,
+     "end": 135.78,
+     "lang": "hi",
+     "start_frame": 4070,
+     "end_frame": 4073
+    },
+    {
+     "w": "गले",
+     "start": 135.78,
+     "end": 135.98,
+     "lang": "hi",
+     "start_frame": 4073,
+     "end_frame": 4079
+    },
+    {
+     "w": "लगा",
+     "start": 135.98,
+     "end": 136.22,
+     "lang": "hi",
+     "start_frame": 4079,
+     "end_frame": 4087
+    },
+    {
+     "w": "सकता",
+     "start": 136.22,
+     "end": 136.52,
+     "lang": "hi",
+     "start_frame": 4087,
+     "end_frame": 4096
+    },
+    {
+     "w": "था,",
+     "start": 136.52,
+     "end": 136.8,
+     "lang": "hi",
+     "start_frame": 4096,
+     "end_frame": 4104
+    },
+    {
+     "w": "लगा",
+     "start": 136.8,
+     "end": 137.0,
+     "lang": "hi",
+     "start_frame": 4104,
+     "end_frame": 4110
+    },
+    {
+     "w": "लिया.",
+     "start": 137.0,
+     "end": 137.2,
+     "lang": "hi",
+     "start_frame": 4110,
+     "end_frame": 4116
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "जिझनी सोर से गब लगा सकटा लगा लिज़",
+     "fixed": "जितनी ज़ोर से गले लगा सकता था, लगा लिया"
+    }
+   ],
+   "note": "THE HUG. Loudest stretch of the file (short-term -12.3 LUFS at 133-136 s; -10.0 at 135.8).",
+   "start_frame": 4029,
+   "end_frame": 4116
+  },
+  {
+   "id": "L78",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 137.5,
+   "end": 137.78,
+   "text": "मैंने कहा,",
+   "words": [
+    {
+     "w": "मैंने",
+     "start": 137.5,
+     "end": 137.662,
+     "lang": "hi",
+     "start_frame": 4125,
+     "end_frame": 4130
+    },
+    {
+     "w": "कहा,",
+     "start": 137.662,
+     "end": 137.78,
+     "lang": "hi",
+     "start_frame": 4130,
+     "end_frame": 4133
+    }
+   ],
+   "asr_fixes": [],
+   "note": "",
+   "start_frame": 4125,
+   "end_frame": 4133
+  },
+  {
+   "id": "L79",
+   "speaker": "NARRATOR_SPOKEN",
+   "confidence": "high",
+   "start": 137.9,
+   "end": 140.12,
+   "text": "अब कभी भी बर्फ़ पर अकेले मत जाना,",
+   "words": [
+    {
+     "w": "अब",
+     "start": 137.9,
+     "end": 138.3,
+     "lang": "hi",
+     "start_frame": 4137,
+     "end_frame": 4149
+    },
+    {
+     "w": "कभी",
+     "start": 138.34,
+     "end": 138.68,
+     "lang": "hi",
+     "start_frame": 4150,
+     "end_frame": 4160
+    },
+    {
+     "w": "भी",
+     "start": 138.68,
+     "end": 138.8,
+     "lang": "hi",
+     "start_frame": 4160,
+     "end_frame": 4164
+    },
+    {
+     "w": "बर्फ़",
+     "start": 138.86,
+     "end": 139.24,
+     "lang": "hi",
+     "start_frame": 4166,
+     "end_frame": 4177
+    },
+    {
+     "w": "पर",
+     "start": 139.24,
+     "end": 139.38,
+     "lang": "hi",
+     "start_frame": 4177,
+     "end_frame": 4181
+    },
+    {
+     "w": "अकेले",
+     "start": 139.38,
+     "end": 139.66,
+     "lang": "hi",
+     "start_frame": 4181,
+     "end_frame": 4190
+    },
+    {
+     "w": "मत",
+     "start": 139.66,
+     "end": 139.82,
+     "lang": "hi",
+     "start_frame": 4190,
+     "end_frame": 4195
+    },
+    {
+     "w": "जाना,",
+     "start": 139.82,
+     "end": 140.12,
+     "lang": "hi",
+     "start_frame": 4195,
+     "end_frame": 4204
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "भिब ही बरष्पर अगेले मजजगाना",
+     "fixed": "कभी भी बर्फ़ पर अकेले मत जाना"
+    }
+   ],
+   "note": "The narrator to Lily.",
+   "start_frame": 4137,
+   "end_frame": 4204
+  },
+  {
+   "id": "L80",
+   "speaker": "NARRATOR_SPOKEN",
+   "confidence": "medium",
+   "start": 140.28,
+   "end": 141.26,
+   "text": "हमेशा के लिए.",
+   "words": [
+    {
+     "w": "हमेशा",
+     "start": 140.28,
+     "end": 140.76,
+     "lang": "hi",
+     "start_frame": 4208,
+     "end_frame": 4223
+    },
+    {
+     "w": "के",
+     "start": 140.76,
+     "end": 140.84,
+     "lang": "hi",
+     "start_frame": 4223,
+     "end_frame": 4225
+    },
+    {
+     "w": "लिए.",
+     "start": 140.84,
+     "end": 141.26,
+     "lang": "hi",
+     "start_frame": 4225,
+     "end_frame": 4238
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "हम एशा किलिट",
+     "fixed": "हमेशा के लिए"
+    }
+   ],
+   "note": "MEDIUM CONFIDENCE (whisper-small \"हम एशा किलिट\" = \"हमेशा के लिए\" by sound; medium agrees). Confirm by ear.",
+   "start_frame": 4208,
+   "end_frame": 4238
+  },
+  {
+   "id": "L81",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 141.26,
+   "end": 143.66,
+   "text": "वो एक ही वक़्त में हँस भी रही थी और रो भी रही थी.",
+   "words": [
+    {
+     "w": "वो",
+     "start": 141.26,
+     "end": 141.4,
+     "lang": "hi",
+     "start_frame": 4238,
+     "end_frame": 4242
+    },
+    {
+     "w": "एक",
+     "start": 141.4,
+     "end": 141.56,
+     "lang": "hi",
+     "start_frame": 4242,
+     "end_frame": 4247
+    },
+    {
+     "w": "ही",
+     "start": 141.56,
+     "end": 141.72,
+     "lang": "hi",
+     "start_frame": 4247,
+     "end_frame": 4252
+    },
+    {
+     "w": "वक़्त",
+     "start": 141.72,
+     "end": 141.94,
+     "lang": "hi",
+     "start_frame": 4252,
+     "end_frame": 4258
+    },
+    {
+     "w": "में",
+     "start": 141.94,
+     "end": 142.14,
+     "lang": "hi",
+     "start_frame": 4258,
+     "end_frame": 4264
+    },
+    {
+     "w": "हँस",
+     "start": 142.14,
+     "end": 142.34,
+     "lang": "hi",
+     "start_frame": 4264,
+     "end_frame": 4270
+    },
+    {
+     "w": "भी",
+     "start": 142.34,
+     "end": 142.44,
+     "lang": "hi",
+     "start_frame": 4270,
+     "end_frame": 4273
+    },
+    {
+     "w": "रही",
+     "start": 142.44,
+     "end": 142.62,
+     "lang": "hi",
+     "start_frame": 4273,
+     "end_frame": 4279
+    },
+    {
+     "w": "थी",
+     "start": 142.62,
+     "end": 142.76,
+     "lang": "hi",
+     "start_frame": 4279,
+     "end_frame": 4283
+    },
+    {
+     "w": "और",
+     "start": 142.76,
+     "end": 143.12,
+     "lang": "hi",
+     "start_frame": 4283,
+     "end_frame": 4294
+    },
+    {
+     "w": "रो",
+     "start": 143.12,
+     "end": 143.26,
+     "lang": "hi",
+     "start_frame": 4294,
+     "end_frame": 4298
+    },
+    {
+     "w": "भी",
+     "start": 143.26,
+     "end": 143.36,
+     "lang": "hi",
+     "start_frame": 4298,
+     "end_frame": 4301
+    },
+    {
+     "w": "रही",
+     "start": 143.36,
+     "end": 143.54,
+     "lang": "hi",
+     "start_frame": 4301,
+     "end_frame": 4306
+    },
+    {
+     "w": "थी.",
+     "start": 143.54,
+     "end": 143.66,
+     "lang": "hi",
+     "start_frame": 4306,
+     "end_frame": 4310
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "येखी वक्त",
+     "fixed": "वो एक ही वक़्त"
+    }
+   ],
+   "note": "Lily laughs and cries (shot of the face).",
+   "start_frame": 4238,
+   "end_frame": 4310
+  },
+  {
+   "id": "L82",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 144.14,
+   "end": 146.42,
+   "text": "फिर धीरे धीरे सूरज डूब गया,",
+   "words": [
+    {
+     "w": "फिर",
+     "start": 144.14,
+     "end": 144.62,
+     "lang": "hi",
+     "start_frame": 4324,
+     "end_frame": 4339
+    },
+    {
+     "w": "धीरे",
+     "start": 144.62,
+     "end": 144.98,
+     "lang": "hi",
+     "start_frame": 4339,
+     "end_frame": 4349
+    },
+    {
+     "w": "धीरे",
+     "start": 144.98,
+     "end": 145.44,
+     "lang": "hi",
+     "start_frame": 4349,
+     "end_frame": 4363
+    },
+    {
+     "w": "सूरज",
+     "start": 145.44,
+     "end": 145.82,
+     "lang": "hi",
+     "start_frame": 4363,
+     "end_frame": 4375
+    },
+    {
+     "w": "डूब",
+     "start": 145.82,
+     "end": 146.04,
+     "lang": "hi",
+     "start_frame": 4375,
+     "end_frame": 4381
+    },
+    {
+     "w": "गया,",
+     "start": 146.04,
+     "end": 146.42,
+     "lang": "hi",
+     "start_frame": 4381,
+     "end_frame": 4393
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "तिर दिरे दिरे सूरज तूब कै",
+     "fixed": "फिर धीरे धीरे सूरज डूब गया"
+    }
+   ],
+   "note": "SUNSET.",
+   "start_frame": 4324,
+   "end_frame": 4393
+  },
+  {
+   "id": "L83",
+   "speaker": "NARRATOR",
+   "confidence": "high",
+   "start": 146.54,
+   "end": 148.16,
+   "text": "और Lily वहाँ से चली गई,",
+   "words": [
+    {
+     "w": "और",
+     "start": 146.54,
+     "end": 146.7,
+     "lang": "hi",
+     "start_frame": 4396,
+     "end_frame": 4401
+    },
+    {
+     "w": "Lily",
+     "start": 146.7,
+     "end": 147.1,
+     "lang": "en",
+     "start_frame": 4401,
+     "end_frame": 4413
+    },
+    {
+     "w": "वहाँ",
+     "start": 147.1,
+     "end": 147.46,
+     "lang": "hi",
+     "start_frame": 4413,
+     "end_frame": 4424
+    },
+    {
+     "w": "से",
+     "start": 147.46,
+     "end": 147.56,
+     "lang": "hi",
+     "start_frame": 4424,
+     "end_frame": 4427
+    },
+    {
+     "w": "चली",
+     "start": 147.56,
+     "end": 147.8,
+     "lang": "hi",
+     "start_frame": 4427,
+     "end_frame": 4434
+    },
+    {
+     "w": "गई,",
+     "start": 147.8,
+     "end": 148.16,
+     "lang": "hi",
+     "start_frame": 4434,
+     "end_frame": 4445
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "चली गे",
+     "fixed": "चली गई"
+    }
+   ],
+   "note": "",
+   "start_frame": 4396,
+   "end_frame": 4445
+  },
+  {
+   "id": "L84",
+   "speaker": "NARRATOR",
+   "confidence": "medium",
+   "start": 148.3,
+   "end": 150.95,
+   "text": "बर्फ़ पर अपने छोटे छोटे footprints छोड़ते हुए.",
+   "words": [
+    {
+     "w": "बर्फ़",
+     "start": 148.3,
+     "end": 148.6,
+     "lang": "hi",
+     "start_frame": 4449,
+     "end_frame": 4458
+    },
+    {
+     "w": "पर",
+     "start": 148.6,
+     "end": 148.84,
+     "lang": "hi",
+     "start_frame": 4458,
+     "end_frame": 4465
+    },
+    {
+     "w": "अपने",
+     "start": 148.84,
+     "end": 149.12,
+     "lang": "hi",
+     "start_frame": 4465,
+     "end_frame": 4474
+    },
+    {
+     "w": "छोटे",
+     "start": 149.12,
+     "end": 149.5,
+     "lang": "hi",
+     "start_frame": 4474,
+     "end_frame": 4485
+    },
+    {
+     "w": "छोटे",
+     "start": 149.5,
+     "end": 149.76,
+     "lang": "hi",
+     "start_frame": 4485,
+     "end_frame": 4493
+    },
+    {
+     "w": "footprints",
+     "start": 149.76,
+     "end": 150.2,
+     "lang": "en",
+     "start_frame": 4493,
+     "end_frame": 4506
+    },
+    {
+     "w": "छोड़ते",
+     "start": 150.2,
+     "end": 150.58,
+     "lang": "hi",
+     "start_frame": 4506,
+     "end_frame": 4517
+    },
+    {
+     "w": "हुए.",
+     "start": 150.58,
+     "end": 150.95,
+     "lang": "hi",
+     "start_frame": 4517,
+     "end_frame": 4528
+    }
+   ],
+   "asr_fixes": [
+    {
+     "asr": "चोडे चोटे फुट्प्रेंस चोडे",
+     "fixed": "छोटे-छोटे footprints छोड़ते हुए"
+    }
+   ],
+   "note": "MEDIUM CONFIDENCE on the last two words (\"छोड़ते हुए\"; ASR variants: चोडे / चोटे हैं / जोता है). End of speech ~150.9; loudness is already fading (-18 LUFS at 150.2). Music-only after.",
+   "start_frame": 4449,
+   "end_frame": 4528
+  }
+ ],
+ "gaps": [
+  {
+   "after": "L02",
+   "before": "L03",
+   "start": 3.1,
+   "end": 3.56,
+   "dur": 0.46,
+   "start_frame": 93,
+   "end_frame": 107
+  },
+  {
+   "after": "L03",
+   "before": "L04",
+   "start": 4.76,
+   "end": 5.26,
+   "dur": 0.5,
+   "start_frame": 143,
+   "end_frame": 158
+  },
+  {
+   "after": "L05",
+   "before": "L06",
+   "start": 8.02,
+   "end": 8.46,
+   "dur": 0.44,
+   "start_frame": 241,
+   "end_frame": 254
+  },
+  {
+   "after": "L08",
+   "before": "L09",
+   "start": 12.28,
+   "end": 12.7,
+   "dur": 0.42,
+   "start_frame": 368,
+   "end_frame": 381
+  },
+  {
+   "after": "L09",
+   "before": "L10",
+   "start": 14.56,
+   "end": 14.88,
+   "dur": 0.32,
+   "start_frame": 437,
+   "end_frame": 446
+  },
+  {
+   "after": "L10",
+   "before": "L11",
+   "start": 16.92,
+   "end": 17.28,
+   "dur": 0.36,
+   "start_frame": 508,
+   "end_frame": 518
+  },
+  {
+   "after": "L11",
+   "before": "L12",
+   "start": 19.64,
+   "end": 20.1,
+   "dur": 0.46,
+   "start_frame": 589,
+   "end_frame": 603
+  },
+  {
+   "after": "L12",
+   "before": "L13",
+   "start": 20.62,
+   "end": 21.14,
+   "dur": 0.52,
+   "start_frame": 619,
+   "end_frame": 634
+  },
+  {
+   "after": "L13",
+   "before": "L14",
+   "start": 23.6,
+   "end": 23.96,
+   "dur": 0.36,
+   "start_frame": 708,
+   "end_frame": 719
+  },
+  {
+   "after": "L14",
+   "before": "L15",
+   "start": 26.52,
+   "end": 26.84,
+   "dur": 0.32,
+   "start_frame": 796,
+   "end_frame": 805
+  },
+  {
+   "after": "L15",
+   "before": "L16",
+   "start": 27.64,
+   "end": 28.08,
+   "dur": 0.44,
+   "start_frame": 829,
+   "end_frame": 842
+  },
+  {
+   "after": "L16",
+   "before": "L17",
+   "start": 30.92,
+   "end": 31.24,
+   "dur": 0.32,
+   "start_frame": 928,
+   "end_frame": 937
+  },
+  {
+   "after": "L18",
+   "before": "L19",
+   "start": 34.48,
+   "end": 35.0,
+   "dur": 0.52,
+   "start_frame": 1034,
+   "end_frame": 1050
+  },
+  {
+   "after": "L20",
+   "before": "L21",
+   "start": 37.96,
+   "end": 38.36,
+   "dur": 0.4,
+   "start_frame": 1139,
+   "end_frame": 1151
+  },
+  {
+   "after": "L22",
+   "before": "L23",
+   "start": 40.66,
+   "end": 41.06,
+   "dur": 0.4,
+   "start_frame": 1220,
+   "end_frame": 1232
+  },
+  {
+   "after": "L23",
+   "before": "L24",
+   "start": 43.48,
+   "end": 43.86,
+   "dur": 0.38,
+   "start_frame": 1304,
+   "end_frame": 1316
+  },
+  {
+   "after": "L24",
+   "before": "L25",
+   "start": 45.12,
+   "end": 45.48,
+   "dur": 0.36,
+   "start_frame": 1354,
+   "end_frame": 1364
+  },
+  {
+   "after": "L25",
+   "before": "L26",
+   "start": 47.04,
+   "end": 47.4,
+   "dur": 0.36,
+   "start_frame": 1411,
+   "end_frame": 1422
+  },
+  {
+   "after": "L26",
+   "before": "L27",
+   "start": 50.28,
+   "end": 50.88,
+   "dur": 0.6,
+   "start_frame": 1508,
+   "end_frame": 1526
+  },
+  {
+   "after": "L27",
+   "before": "L28",
+   "start": 51.68,
+   "end": 52.06,
+   "dur": 0.38,
+   "start_frame": 1550,
+   "end_frame": 1562
+  },
+  {
+   "after": "L28",
+   "before": "L29",
+   "start": 53.24,
+   "end": 53.64,
+   "dur": 0.4,
+   "start_frame": 1597,
+   "end_frame": 1609
+  },
+  {
+   "after": "L29",
+   "before": "L30",
+   "start": 56.18,
+   "end": 56.64,
+   "dur": 0.46,
+   "start_frame": 1685,
+   "end_frame": 1699
+  },
+  {
+   "after": "L30",
+   "before": "L31",
+   "start": 57.64,
+   "end": 57.98,
+   "dur": 0.34,
+   "start_frame": 1729,
+   "end_frame": 1739
+  },
+  {
+   "after": "L31",
+   "before": "L32",
+   "start": 58.86,
+   "end": 59.24,
+   "dur": 0.38,
+   "start_frame": 1766,
+   "end_frame": 1777
+  },
+  {
+   "after": "L34",
+   "before": "L35",
+   "start": 62.46,
+   "end": 63.02,
+   "dur": 0.56,
+   "start_frame": 1874,
+   "end_frame": 1891
+  },
+  {
+   "after": "L35",
+   "before": "L36",
+   "start": 64.5,
+   "end": 64.9,
+   "dur": 0.4,
+   "start_frame": 1935,
+   "end_frame": 1947
+  },
+  {
+   "after": "L36",
+   "before": "L37",
+   "start": 67.2,
+   "end": 67.58,
+   "dur": 0.38,
+   "start_frame": 2016,
+   "end_frame": 2027
+  },
+  {
+   "after": "L37",
+   "before": "L38",
+   "start": 68.3,
+   "end": 68.76,
+   "dur": 0.46,
+   "start_frame": 2049,
+   "end_frame": 2063
+  },
+  {
+   "after": "L38",
+   "before": "L39",
+   "start": 70.54,
+   "end": 70.92,
+   "dur": 0.38,
+   "start_frame": 2116,
+   "end_frame": 2128
+  },
+  {
+   "after": "L39",
+   "before": "L40",
+   "start": 72.96,
+   "end": 73.32,
+   "dur": 0.36,
+   "start_frame": 2189,
+   "end_frame": 2200
+  },
+  {
+   "after": "L41",
+   "before": "L42",
+   "start": 77.34,
+   "end": 77.8,
+   "dur": 0.46,
+   "start_frame": 2320,
+   "end_frame": 2334
+  },
+  {
+   "after": "L42",
+   "before": "L43",
+   "start": 80.02,
+   "end": 80.34,
+   "dur": 0.32,
+   "start_frame": 2401,
+   "end_frame": 2410
+  },
+  {
+   "after": "L43",
+   "before": "L44",
+   "start": 81.86,
+   "end": 82.28,
+   "dur": 0.42,
+   "start_frame": 2456,
+   "end_frame": 2468
+  },
+  {
+   "after": "L45",
+   "before": "L46",
+   "start": 85.4,
+   "end": 85.84,
+   "dur": 0.44,
+   "start_frame": 2562,
+   "end_frame": 2575
+  },
+  {
+   "after": "L47",
+   "before": "L48",
+   "start": 88.24,
+   "end": 88.72,
+   "dur": 0.48,
+   "start_frame": 2647,
+   "end_frame": 2662
+  },
+  {
+   "after": "L48",
+   "before": "L49",
+   "start": 89.38,
+   "end": 89.92,
+   "dur": 0.54,
+   "start_frame": 2681,
+   "end_frame": 2698
+  },
+  {
+   "after": "L49",
+   "before": "L50",
+   "start": 91.18,
+   "end": 91.6,
+   "dur": 0.42,
+   "start_frame": 2735,
+   "end_frame": 2748
+  },
+  {
+   "after": "L50",
+   "before": "L51",
+   "start": 92.54,
+   "end": 92.96,
+   "dur": 0.42,
+   "start_frame": 2776,
+   "end_frame": 2789
+  },
+  {
+   "after": "L51",
+   "before": "L52",
+   "start": 93.42,
+   "end": 93.74,
+   "dur": 0.32,
+   "start_frame": 2803,
+   "end_frame": 2812
+  },
+  {
+   "after": "L52",
+   "before": "L53",
+   "start": 95.12,
+   "end": 95.52,
+   "dur": 0.4,
+   "start_frame": 2854,
+   "end_frame": 2866
+  },
+  {
+   "after": "L53",
+   "before": "L54",
+   "start": 97.08,
+   "end": 97.48,
+   "dur": 0.4,
+   "start_frame": 2912,
+   "end_frame": 2924
+  },
+  {
+   "after": "L54",
+   "before": "L55",
+   "start": 99.18,
+   "end": 99.64,
+   "dur": 0.46,
+   "start_frame": 2975,
+   "end_frame": 2989
+  },
+  {
+   "after": "L55",
+   "before": "L56",
+   "start": 101.08,
+   "end": 101.48,
+   "dur": 0.4,
+   "start_frame": 3032,
+   "end_frame": 3044
+  },
+  {
+   "after": "L56",
+   "before": "L57",
+   "start": 102.66,
+   "end": 103.04,
+   "dur": 0.38,
+   "start_frame": 3080,
+   "end_frame": 3091
+  },
+  {
+   "after": "L57",
+   "before": "L58",
+   "start": 103.66,
+   "end": 104.1,
+   "dur": 0.44,
+   "start_frame": 3110,
+   "end_frame": 3123
+  },
+  {
+   "after": "L58",
+   "before": "L59",
+   "start": 104.96,
+   "end": 105.36,
+   "dur": 0.4,
+   "start_frame": 3149,
+   "end_frame": 3161
+  },
+  {
+   "after": "L59",
+   "before": "L60",
+   "start": 105.84,
+   "end": 106.28,
+   "dur": 0.44,
+   "start_frame": 3175,
+   "end_frame": 3188
+  },
+  {
+   "after": "L60",
+   "before": "L61",
+   "start": 107.22,
+   "end": 107.54,
+   "dur": 0.32,
+   "start_frame": 3217,
+   "end_frame": 3226
+  },
+  {
+   "after": "L61",
+   "before": "L62",
+   "start": 109.34,
+   "end": 109.68,
+   "dur": 0.34,
+   "start_frame": 3280,
+   "end_frame": 3290
+  },
+  {
+   "after": "L62",
+   "before": "L63",
+   "start": 110.42,
+   "end": 110.84,
+   "dur": 0.42,
+   "start_frame": 3313,
+   "end_frame": 3325
+  },
+  {
+   "after": "L63",
+   "before": "L64",
+   "start": 112.38,
+   "end": 112.72,
+   "dur": 0.34,
+   "start_frame": 3371,
+   "end_frame": 3382
+  },
+  {
+   "after": "L64",
+   "before": "L65",
+   "start": 114.3,
+   "end": 114.78,
+   "dur": 0.48,
+   "start_frame": 3429,
+   "end_frame": 3443
+  },
+  {
+   "after": "L67",
+   "before": "L68",
+   "start": 119.9,
+   "end": 120.28,
+   "dur": 0.38,
+   "start_frame": 3597,
+   "end_frame": 3608
+  },
+  {
+   "after": "L70",
+   "before": "L71",
+   "start": 124.24,
+   "end": 124.68,
+   "dur": 0.44,
+   "start_frame": 3727,
+   "end_frame": 3740
+  },
+  {
+   "after": "L71",
+   "before": "L72",
+   "start": 125.86,
+   "end": 126.34,
+   "dur": 0.48,
+   "start_frame": 3776,
+   "end_frame": 3790
+  },
+  {
+   "after": "L75",
+   "before": "L76",
+   "start": 131.5,
+   "end": 131.84,
+   "dur": 0.34,
+   "start_frame": 3945,
+   "end_frame": 3955
+  },
+  {
+   "after": "L77",
+   "before": "L78",
+   "start": 137.2,
+   "end": 137.5,
+   "dur": 0.3,
+   "start_frame": 4116,
+   "end_frame": 4125
+  },
+  {
+   "after": "L81",
+   "before": "L82",
+   "start": 143.66,
+   "end": 144.14,
+   "dur": 0.48,
+   "start_frame": 4310,
+   "end_frame": 4324
+  },
+  {
+   "after": "L84",
+   "before": null,
+   "start": 150.95,
+   "end": 155.413,
+   "dur": 4.46,
+   "start_frame": 4528,
+   "end_frame": 4663,
+   "note": "final music-only tail (outro); music fades from -18 to -43 LUFS"
+  }
+ ]
+}
