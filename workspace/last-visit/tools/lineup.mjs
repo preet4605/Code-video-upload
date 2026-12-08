@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import { createCanvas } from '../lib/canvas.mjs';
+import { makeCamera } from '../lib/kit2/camera3d.mjs';
+import { drawActor } from '../lib/actor.mjs';
+const ids = (process.argv[2] || 'boy,lily,mom,dad,visitor,x_c1,x_e1').split(','), yaw = +(process.argv[3] || 15), out = process.argv[4] || '/tmp/claude-0/s/927632603014/scratchpad/lineup.png';
+const W = 1080, H = 700, c = createCanvas(W, H), ctx = c.getContext('2d');
+ctx.fillStyle = '#DCE8F5'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#EAF3FB'; ctx.fillRect(0, H * 0.78, W, H * 0.22);
+const cam = makeCamera({ pos: [0, 0.9, 7.5], target: [0, 0.85, 0], lens: 35, W, H });
+ids.forEach((id, i) => { const R = { ctx, cam, W, H, t: 1.0, light: { L: [-0.7, -0.5], key: '#FFE0B0', rim: '#FFD08A', shadow: '#2a3a7a' } };
+  drawActor(R, id, () => ({ at: [(i - (ids.length - 1) / 2) * 1.2, 0, 0], yaw, face: { mouth: 'smile' }, visit: id === 'visitor' ? 1 : 0 })); });
+fs.writeFileSync(out, c.toBuffer('image/png')); console.log(out);
