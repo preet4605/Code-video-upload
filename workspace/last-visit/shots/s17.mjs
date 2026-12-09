@@ -5,7 +5,7 @@ import { chip } from '../lib/chips.mjs';
 import * as P from '../lib/poses.mjs';
 import { step, bump, fidget, lerp } from './_helpers_a.mjs';
 export const meta = { framing: [{ f0: 0, type: 'cu', main: 'boy' }], hour: () => 7.75 };
-const path = withHandheld(keyPath([{ t: 0, pos: [0.52, 1.22, -0.55], target: [0.52, 1.2, -1.9], lens: 50 }, { t: 1.07, pos: [0.52, 1.22, -0.75], target: [0.52, 1.2, -1.9], lens: 50, ease: 'inOut' }]), { amp: 0.003 });
+const path = withHandheld(keyPath([{ t: 0, pos: [0.52, 1.22, -0.9], target: [0.52, 1.2, -1.9], lens: 50 }, { t: 1.07, pos: [0.52, 1.22, -1.05], target: [0.52, 1.2, -1.9], lens: 50, ease: 'inOut' }]), { amp: 0.003 });
 export function render(R) {
   R.useCam(path); R.setLight({ L: [0.8, -0.3] });
   const t = R.t, SU = 0.66, SV = 0.55;
