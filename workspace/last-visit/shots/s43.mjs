@@ -3,12 +3,13 @@ import { keyPath, withHandheld } from '../lib/kit2/camera3d.mjs';
 import { footprints, walkPrints } from '../lib/footprints.mjs';
 import { snowfall, plane, paper } from '../lib/world.mjs';
 import { laneSide, kidRun, snowKick, bloom, snowTufts, withBlur, BOY } from './_helpers_b.mjs';
-export const meta = { framing: [{ f0: 0, type: 'ms', main: 'boy' }], hour: () => 16.2 };
+import { gateFn } from './_helpers_b.mjs';
+export const meta = { framing: [{ f0: 0, type: 'ms', main: 'boy' }], hour: () => 16.2, get locomotion() { return [{ id: 'boy', fn: gateFn(run, V), t0: 0.2, t1: 1.5, speed: V }]; } };
 const V = 3.7, X0 = 14.5, pts = [[X0, 0.1], [X0 + 40, 0.1]];
 const run = kidRun(BOY, pts, { t0: 0, speed: V, ramp: 0.01, startD: 0.3, yawBias: -32 });
 const boyP = walkPrints(pts, { t0: 0, speed: V, who: 'boy', step: 1.1 }).map((p) => ({ ...p, yaw: 90 }));
 const lilyP = walkPrints([[X0 - 8, -0.55], [X0 + 40, -0.55]], { t0: -8 / 3.5, speed: 3.5, who: 'lily', step: 0.95 }).map((p) => ({ ...p, yaw: 90 }));
-const path = withHandheld((t) => { const x = X0 + 0.3 + V * t; return { pos: [x - 0.2, 1.0, 2.9], target: [x + 0.4, 0.78, 0], lens: 35 }; }, { amp: 0.01, rotDeg: 0.4 });
+const path = withHandheld((t) => { const x = X0 + 0.3 + V * t; return { pos: [x - 0.2, 0.9, 2.05], target: [x + 0.4, 0.78, 0], lens: 35 }; }, { amp: 0.01, rotDeg: 0.4 });
 export function render(R) {
   R.useCam(path); R.setLight({ L: [-0.6, -0.3], rimA: 1 });
   laneSide(R, { pondX: X0 + 40, treeX: X0 + 12 });

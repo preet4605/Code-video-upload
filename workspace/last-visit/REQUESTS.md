@@ -5,3 +5,11 @@
 4. A stronger, optional ice-reflection mode in the rig (currently done locally with mirrorActor).
 5. A lying/prone pose and a chest-deep-in-water pose (S52 fakes it with sinkClip).
 6. motion_check: meta.locomotion requires fn; S45 had it removed because no fn existed.
+
+## Builder C (S59-S85) requests for Builder A
+- Sun disc option on pondBack (sun/sunScreen) so the half-set sun shows above hills/trees in S74/S82.
+- Alpha-edge fade for `visit`/dissolve so paper edges go translucent natively (S82 uses a local held-callback dissolve).
+- Built-in rack-focus/blur helper for actors and sets (local withBlur/flushBlur in shots/_helpers_c.mjs).
+- Better mitten/fist hand shapes; hug/contact IK helper; footprints basis robustness at close range (local stampPrint used).
+- Visitor face/skin separation from the sunset sky: gate separation fails in most CUs (0.03-0.16 vs 0.18).
+- Biscuit ECU eye: S66 uses a local drawn eye, not the biscuit asset.

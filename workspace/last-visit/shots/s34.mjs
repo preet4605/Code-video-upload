@@ -8,7 +8,7 @@ export const meta = { framing: [{ f0: 0, type: 'wide', main: 'boy' }], hour: () 
 const V = 1.15, pts = [[0.0, 3.0], [0.0, -8.0]];
 const pw = pairWalk({ pts, speed: V, side: 1, gap: 0.3, behind: 0.3, y: 0.52, hops: true });
 const trail = walkPrints([[-0.3, 8.0], [-0.3, -8.0]], { t0: -5 / V, speed: V, who: 'lily', step: 0.42 }).map((p) => ({ ...p, yaw: 180 }));
-const path = withHandheld((t) => { const u = t / 1.23; return { pos: [0.15, 1.35, 11.2 - 0.34 * u], target: [0.0, 1.0, -6], lens: 80 }; }, { amp: 0.002 });
+const path = withHandheld((t) => { const u = t / 1.23; return { pos: [0.15, 1.35, 10.3 - 0.34 * u], target: [0.0, 1.0, -6], lens: 80 }; }, { amp: 0.002 });
 export function render(R) {
   R.useCam(path); R.setLight({ L: [0.1, -0.5], minUp: 0.2 });
   streetScene(R, { lit: 0.7 });

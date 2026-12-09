@@ -2,13 +2,14 @@
 import { keyPath, withHandheld } from '../lib/kit2/camera3d.mjs';
 import { footprints, walkPrints } from '../lib/footprints.mjs';
 import { laneSide, pairWalk, kidRun, snowKick, bloom, snowTufts, step, smooth, bump, lerp } from './_helpers_b.mjs';
+import { gateFn } from './_helpers_b.mjs';
 import { snowfall } from '../lib/world.mjs';
 import { LILY, BOY } from './_helpers_b.mjs';
-export const meta = { framing: [{ f0: 0, type: 'cu' }, { f0: 34, type: 'wide', main: 'lily' }], hour: () => 16.08 };
+export const meta = { framing: [{ f0: 0, type: 'cu' }, { f0: 34, type: 'wide', main: 'lily' }], hour: () => 16.08, get locomotion() { return [{ id: 'lily', fn: gateFn(run, 3.6), t0: 0.9, t1: 1.45, speed: 3.6 }]; } };
 const X0 = 20;
 const run = kidRun(LILY, [[X0 + 0.0, 0.42], [X0 + 30, 0.42]], { t0: 0.66, speed: 3.6, ramp: 0.25, extra: () => ({ headYaw: 12 }) });
 const trail = walkPrints([[X0, 0.42], [X0 + 30, 0.42]], { t0: 0.66, speed: 3.6, who: 'lily', step: 0.62 }).map((p) => ({ ...p, yaw: 90 }));
-const key = keyPath([{ t: 0, pos: [X0 - 3.1, 0.62, 0.21], target: [X0 + 0.1, 0.55, 0.21], lens: 50 }, { t: 0.6, pos: [X0 - 3.05, 0.64, 0.21], target: [X0 + 0.15, 0.58, 0.21], lens: 50, ease: 'out' }, { t: 0.95, pos: [X0 - 2.6, 0.85, 0.6], target: [X0 + 1.8, 1.0, 0.3], lens: 38, ease: 'inOut' }, { t: 1.47, pos: [X0 - 1.8, 1.0, 1.0], target: [X0 + 4.2, 0.85, 0.35], lens: 32, ease: 'inOut' }]);
+const key = keyPath([{ t: 0, pos: [X0 - 3.1, 0.62, 0.21], target: [X0 + 0.1, 0.55, 0.21], lens: 62 }, { t: 0.6, pos: [X0 - 3.05, 0.64, 0.21], target: [X0 + 0.15, 0.58, 0.21], lens: 62, ease: 'out' }, { t: 0.95, pos: [X0 - 2.6, 0.85, 0.6], target: [X0 + 1.8, 1.0, 0.3], lens: 38, ease: 'inOut' }, { t: 1.47, pos: [X0 + 0.2, 0.9, 1.5], target: [X0 + 3.4, 0.6, 0.4], lens: 52, ease: 'inOut' }]);
 const path = withHandheld(key, { amp: 0.004 });
 export function render(R) {
   R.useCam(path); R.setLight({ L: [-0.7, -0.35], rimA: 1 });

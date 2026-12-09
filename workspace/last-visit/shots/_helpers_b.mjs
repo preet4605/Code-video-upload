@@ -55,13 +55,18 @@ export function pairWalk({ pts, speed = 1.15, t0 = 0, side = 1, gap = 0.42, behi
 }
 
 /** kid run along a polyline: view-aware run cycle (kind 'run'), snow-kick tilt, arms pump. returns state fn */
+// upright kid sprint legs: stance leg almost straight (hip stays high, no squat), high cadence so planted feet do not skate; replaces lib/gait leg angles (hip ratio >= 0.92)
+const runLc = (V) => 0.245 * V + 0.1, TC = 0.35, RD = 0.36, cosE2 = (u) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, u)));
+export function runLeg(p) { if (p < RD) { const u = p / RD; return { a: lerp(TC, -TC, u), k: 0.02 + 0.05 * Math.sin(Math.PI * u), f: lerp(0, 0.5, Math.max(0, (u - 0.6) / 0.4)), lift: 0 }; } const u = (p - RD) / (1 - RD), e = cosE2(u); return { a: lerp(-TC, TC, e) + 0.3 * Math.sin(Math.PI * u), k: 1.9 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.1)), 0.9), f: lerp(0.5, -0.1, u), lift: 0 }; }
+/** locomotion-gate wrapper: character-frame state (forward travel on z, yaw 0) for motion_check */
+export const gateFn = (fn, V) => (t) => ({ ...fn(t), at: [0, 0, V * t], yaw: 0, worldYaw: 0 });
 export function kidRun(spec, pts, { t0 = 0, speed = 3.0, ramp = 0.2, extra = () => ({}), startD = 0, yawBias = 0 } = {}) {
   const pa = alongPath(pts);
   return (t) => {
     const tt = t - t0, d = startD + clamp(tt, 0, 99) * speed, o = pa.at(d);
-    const k = clamp(tt / ramp), ph = gaitPhase(spec, 'run', speed, Math.max(0, tt));
-    const w = walkPose(spec, ph, speed, 'run');
-    return { ...w, ...extra(t), at: [o.x, 0, o.z], worldYaw: o.yaw + yawBias, moving: true, lean: (w.lean || 0) * smooth(k) + 0.03 };
+    const k = clamp(tt / ramp), ph = (speed * Math.max(0, tt)) / runLc(speed);
+    const w = walkPose(spec, ph, speed, 'run'), pp = ((ph % 1) + 1) % 1;
+    return { ...w, legL: runLeg(pp), legR: runLeg((pp + 0.5) % 1), ...extra(t), at: [o.x, 0, o.z], worldYaw: o.yaw + yawBias, moving: true, lean: (w.lean || 0) * smooth(k) + 0.03 };
   };
 }
 
@@ -216,3 +221,6 @@ export function memoryFlash(R, kind, a = 1) {
   if (kind === 'water') { ctx.fillStyle = '#080B16'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = 'rgba(160,190,230,0.5)'; ctx.lineWidth = 2; for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.ellipse(W / 2, H * 0.5, W * 0.1 * i, W * 0.04 * i, 0, 0, 7); ctx.stroke(); } }
   ctx.restore();
 }
+
+/** darker/cooler (or warm) plane BEHIND the actors for value separation: call after the backdrop, before R.actor/flush */
+export function coolBehind(R, { col = 'rgba(34,46,104,0.4)' } = {}) { const { ctx, W, H } = R; ctx.save(); ctx.fillStyle = col; ctx.fillRect(0, 0, W, H); ctx.restore(); }

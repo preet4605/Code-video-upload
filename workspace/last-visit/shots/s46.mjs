@@ -8,7 +8,7 @@ const path = withHandheld((t) => ({ pos: [0.04, 0.88, bz(t) - 1.55 + 0.0], targe
 export function render(R) {
   const { ctx, W, H, f } = R;
   // camera is AHEAD of her (z smaller), looking back (+z) at her running toward us: build the path with the camera looking +z
-  R.useCam((t) => ({ pos: [0.03, 0.9, 14.5 - V * t - 1.7], target: [0.0, 0.84, 14.5 - V * t + 1.0], lens: 85 }));
+  R.useCam((t) => ({ pos: [0.03, 0.9, 14.5 - V * t - 1.5], target: [0.0, 0.84, 14.5 - V * t + 1.0], lens: 85 }));
   R.setLight({ L: [0.5, -0.6], rimA: 1 });
   bokehBG(R, { sun: [0.5, 0.3], seed: 7 });
   R.actor('lily', (tt) => ({ ...run(tt), at: [0.0, 0, 14.5 - V * tt], worldYaw: 180 + 6 * Math.sin(tt * 9), headPitch: 0.04, face: { mouth: 'bigO', open: 0.5 + 0.4 * Math.sin(tt * 14), brow: 0.6 + 0.4 * step(tt, 0.5, 1.2), browUp: 0.5, blush: 0.9, wide: 0.5 } })); R.flush();

@@ -59,7 +59,7 @@ export function drawActor(R, id, stFn, opts = {}) {
   const x0 = Math.max(0, Math.floor(p.x - wpx * 0.65)), x1 = Math.min(W, Math.ceil(p.x + wpx * 0.65)), y0 = Math.max(0, Math.floor(p.y - hpx * 1.22 - (st.air || 0) * s)), y1 = Math.min(H, Math.ceil(p.y + hpx * 0.12));
   if (x1 <= x0 || y1 <= y0) return null;
   const bb = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-  const lay = getLayer('lay', W, H), tmp = getLayer('tmp', W, H);
+  const lay = getLayer('lay' + id, W, H), tmp = getLayer('tmp', W, H);
   lay.ctx.clearRect(bb.x, bb.y, bb.w, bb.h);
   // ground shadow first (on the main canvas), pointing away from the key light
   if (!st.noShadow) contactShadow(ctx, cam, [at[0], at[1], at[2]], { radius: 0.5 * (spec.shadowR || 1), heightM: spec.h, opacity: R.light.shadowA ?? 0.5, lift: st.air || 0, aspect: 0.55, color: R.light.shadowRGB || '40,50,110' });
@@ -150,7 +150,7 @@ function visitGlow(lay, tmp, bb, k, W, L, id, t) {
 export function drawDog(R, stFn, opts = {}) {
   const { ctx, W, H, t, cam } = R, st = stFn(t), at = st.at || [0, 0, 0], p = cam.project(at[0], at[1], at[2]); if (!p.visible) return null;
   const s = p.scale * (st.scale || 1), bb0 = { x: Math.max(0, Math.floor(p.x - 0.8 * s)), y: Math.max(0, Math.floor(p.y - 0.75 * s)), w: 0, h: 0 }; const x1 = Math.min(W, Math.ceil(p.x + 0.8 * s)), y1 = Math.min(H, Math.ceil(p.y + 0.12 * s)); if (x1 <= bb0.x || y1 <= bb0.y) return null; const bb = { ...bb0, w: x1 - bb0.x, h: y1 - bb0.y };
-  const lay = getLayer('lay', W, H), tmp = getLayer('tmp', W, H); lay.ctx.clearRect(bb.x, bb.y, bb.w, bb.h);
+  const lay = getLayer('lay' + id, W, H), tmp = getLayer('tmp', W, H); lay.ctx.clearRect(bb.x, bb.y, bb.w, bb.h);
   contactShadow(ctx, cam, [at[0], at[1], at[2]], { radius: 0.3 * (st.scale || 1), heightM: 0.45, opacity: R.light.shadowA ?? 0.5, aspect: 0.55, color: R.light.shadowRGB || '40,50,110' });
   lay.ctx.save(); lay.ctx.beginPath(); lay.ctx.rect(bb.x, bb.y, bb.w, bb.h); lay.ctx.clip();
   const breath = Math.sin((t / 2.6) * Math.PI * 2); drawBiscuit(lay.ctx, { ...st, x: p.x, y: p.y - 0.004 * s * breath, s, t, blink: st.blink ?? blinkAt('biscuit', t) }); lay.ctx.restore();
