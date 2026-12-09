@@ -1,10 +1,11 @@
 // S82 - WIDE vanish (LB3 f4324-4396): the sun slips below the roofs; the pair stand in silhouette in the hug; the last sliver goes at local f57 (f4381); the boy's silhouette lifts into embers from the shoulders up and drifts away; Lily's arms close on air; soft 6f white bloom, no impact. Slow pull-back 10%.
-import { framed, pond, pondFg, step, smooth, snowfall, sunSky, sunDisc, rimSilhouette, hugStates, emberMotes, lbCurve, glowPx, PZ, silhouetteHeld, dissolveHeld, bodyBox, bloom, bump, hash } from './_helpers_c.mjs';
+import { framed, pond, pondFg, step, smooth, snowfall, sunSky, sunDisc, rimSilhouette, hugStates, emberMotes, lbCurve, glowPx, PZ, silhouetteHeld, dissolveHeld, bodyBox, bloom, bump, hash , liveActors } from './_helpers_c.mjs';
 export const meta = { framing: [{ f0: 0, type: 'wide', main: 'lily' }], hour: (t) => 17.26 + 0.36 * smooth(t / 2.4), letterbox: lbCurve(0, 8, 999, 1000) };
 const C = [0, 0, PZ];
 const path = framed({ at: C, heightM: 1.3, from: 0, heightFrac: 0.48, lens: 35, azimuthDeg: 104, camHeight: 0.45, screenX: 0.5, screenY: 0.7 }, { at: C, heightM: 1.3, from: 0, heightFrac: 0.44, lens: 35, azimuthDeg: 104, camHeight: 0.47, screenX: 0.5, screenY: 0.7 }, { dur: 2.4, ease: 'inOut' });
 const D = { d: 0 };
 export function render(R) {
+  liveActors(R);
   const f = R.f, V = step(f, 55, 68);          // vanish progress after the last sliver
   R.useCam(path); R.setLight({ L: [0, -1], rimA: 1, keyA: 0, shadowA: 0.15 });
   sunSky(R, 1.4 - 2.6 * smooth(f / 62), 102); pond(R, {}); sunDisc(R, { x: 0.68, y: 0.5 + 0.17 * smooth(f / 58), r: 0.15, clipY: 0.64, k: 1 - step(f, 57, 62) }); snowfall(R, { n: 40, depth: [1, 14], seed: 111 });

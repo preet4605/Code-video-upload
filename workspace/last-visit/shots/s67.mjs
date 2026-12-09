@@ -1,11 +1,12 @@
 // S67 - CU boy, ember hand. pupils contract, slow breath; hand lifts into the low sun, fingertips go amber-translucent, motes lift; wonder then grief.
-import { framed, emberMotes, jointPx, glowPx, pond, pondFg, step, snowfall, sunSky, dissolveHeld, bodyBox, withBlur } from './_helpers_c.mjs';
+import { framed, emberMotes, jointPx, glowPx, pond, pondFg, step, snowfall, sunSky, dissolveHeld, bodyBox, withBlur , liveActors } from './_helpers_c.mjs';
 import * as P from '../lib/poses.mjs';
 export const meta = { framing: [{ f0: 0, type: 'cu', main: 'boy' }], hour: () => 17.08 };
 const AT = [0.1, 0, -1.6];
 const path = framed({ at: AT, heightM: 0.75, from: 0.85, heightFrac: 0.86, lens: 85, azimuthDeg: 102, camHeight: 1.3, screenX: 0.46, screenY: 0.5 }, { at: AT, heightM: 0.75, from: 0.85, heightFrac: 0.94, lens: 85, azimuthDeg: 98, camHeight: 1.31, screenX: 0.48, screenY: 0.5 }, { dur: 1.6 });
 const D = { d: 0 };
 export function render(R) {
+  liveActors(R);
   R.useCam(path); R.setLight({ L: [0.78, -0.55], rimA: 1 }); sunSky(R, 3.5, 88);
   pond(R, {}); snowfall(R, { n: 60, depth: [0.5, 10], seed: 5 });
   const lift = step(R.t, 0.5, 1.15), look = step(R.t, 0.9, 1.4), grief = step(R.t, 1.1, 1.6);

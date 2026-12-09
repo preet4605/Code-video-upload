@@ -1,5 +1,5 @@
 // S64 - CU DAD (boy POV): his eyes scan the boy's face feature by feature (forehead, eyes, mouth, ears) as if learning a map; jaw tight; on the hit (f3500 = local 7) his gaze LOCKS on the lens (3 f hit-stop); a tear he refuses. Slow push 6%. Coffee cup bottom-left fg.
-import { framed, step, smooth, bump, glowPx, eyePx, wetEye, tearDrop, hitStopT, lerp } from './_helpers_c.mjs';
+import { framed, step, smooth, bump, glowPx, eyePx, wetEye, tearDrop, hitStopT, lerp , liveActors } from './_helpers_c.mjs';
 import { kitchenBack, kitchenItems, WIN } from '../sets/interior.mjs';
 import * as P from '../lib/poses.mjs';
 import { CHARS } from '../assets/index.mjs';
@@ -9,6 +9,7 @@ const AT = [0.3, 0, -1.2];
 const path = framed({ at: AT, heightM: 0.62, from: 1.28, heightFrac: 0.95, lens: 85, azimuthDeg: 90, camHeight: 1.62, screenX: 0.5, screenY: 0.5 }, { at: AT, heightM: 0.62, from: 1.28, heightFrac: 1.0, lens: 85, azimuthDeg: 90, camHeight: 1.62, screenX: 0.5, screenY: 0.5 }, { dur: 1.17 });
 const SCAN = [[0, -0.7], [-0.35, 0.05], [0.35, 0.05], [0, 0.6], [-0.7, 0.05], [0.7, 0.05]];
 export function render(R) {
+  liveActors(R, { k: 0.3 });
   const t = hitStopT(R.t, 7, 3), f = t * 30; R.t = t;
   R.useCam(path); R.setLight({ L: [-0.6, -0.4], keyA: 0.22 });
   withBlur(R, 5, () => { kitchenBack(R, { lamp: 1 }); R.flush(); });

@@ -1,10 +1,11 @@
 // S69 - THE REVEAL. letterbox in on "आज" (f3649), push 15%, ember glow breathes on "मेरा" (f3662), lens punch + 3f hit-stop + ember burst on "Visit" (f3680 = local 31). Snowflakes pass THROUGH his shoulder.
-import { framed, pond, pondFg, step, smooth, snowfall, sunSky, glowPx, emberMotes, jointPx, lbCurve, lensPunch, lensWarp, hitStopT, bump, settle, hash } from './_helpers_c.mjs';
+import { framed, pond, pondFg, step, smooth, snowfall, sunSky, glowPx, emberMotes, jointPx, lbCurve, lensPunch, lensWarp, hitStopT, bump, settle, hash , liveActors } from './_helpers_c.mjs';
 import * as P from '../lib/poses.mjs';
 export const meta = { framing: [{ f0: 0, type: 'cu', main: 'boy' }], hour: () => 17.1, letterbox: lbCurve(0, 14, 999, 1000) };
 const AT = [0.0, 0, -1.7];
 const path = framed({ at: AT, heightM: 0.75, from: 0.85, heightFrac: 0.8, lens: 85, azimuthDeg: 90, camHeight: 1.3, screenX: 0.5, screenY: 0.5 }, { at: AT, heightM: 0.75, from: 0.85, heightFrac: 0.95, lens: 100, azimuthDeg: 90, camHeight: 1.31, screenX: 0.5, screenY: 0.5 }, { dur: 1.55, ease: 'inOut' });
 export function render(R) {
+  liveActors(R);
   const t = hitStopT(R.t, 31, 3), f = R.f; R.t = t;
   R.useCam(path); R.setLight({ L: [0.2, -0.9], rimA: 1 }); sunSky(R, 3, 90);
   pond(R, {}); snowfall(R, { n: 50, depth: [0.5, 10], seed: 2 });

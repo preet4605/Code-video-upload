@@ -1,10 +1,11 @@
 // S74 - WIDE sun clock: boy and Lily in silhouette at the pond edge against the half-set sun behind the roofs; she looks at it and nods; embers lift. 17:15.
-import { framed, pond, pondFg, step, smooth, snowfall, sunSky, sunDisc, rimSilhouette, emberMotes, silhouetteHeld, bump, glowPx } from './_helpers_c.mjs';
+import { framed, pond, pondFg, step, smooth, snowfall, sunSky, sunDisc, rimSilhouette, emberMotes, silhouetteHeld, bump, glowPx , liveActors } from './_helpers_c.mjs';
 import * as P from '../lib/poses.mjs';
 export const meta = { framing: [{ f0: 0, type: 'wide', main: 'boy' }], hour: () => 17.15 };
 const C = [0, 0, -2.0];
 const path = framed({ at: C, heightM: 1.6, from: 0, heightFrac: 0.4, lens: 35, azimuthDeg: 90, camHeight: 0.5, screenX: 0.5, screenY: 0.66 }, { at: C, heightM: 1.6, from: 0, heightFrac: 0.44, lens: 35, azimuthDeg: 90, camHeight: 0.52, screenX: 0.5, screenY: 0.66 }, { dur: 1.7 });
 export function render(R) {
+  liveActors(R);
   R.useCam(path); R.setLight({ L: [0, -1], rimA: 1, keyA: 0, shadowA: 0.2 }); sunSky(R, 1.6 - 0.25 * R.t / 1.7, 90);
   pond(R, {}); sunDisc(R, { x: 0.5, y: 0.57 + 0.03 * R.t, r: 0.13, clipY: 0.62 }); snowfall(R, { n: 40, depth: [1, 14], seed: 31 });
   const nod = bump(R.t, 1.1, 0.25) + 0.0, look = step(R.t, 0.2, 0.7);

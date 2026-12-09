@@ -1,5 +1,5 @@
 // S72 - hands insert: fingertips dissolve into ember motes; he turns his palms; first speck on the hit (local f4), more on "ग़ायब".
-import { framed, pond, pondFg, step, smooth, snowfall, sunSky, emberMotes, jointPx, dissolveHeld, bodyBox, glowPx, bump } from './_helpers_c.mjs';
+import { framed, pond, pondFg, step, smooth, snowfall, sunSky, emberMotes, jointPx, dissolveHeld, bodyBox, glowPx, bump , liveActors } from './_helpers_c.mjs';
 import * as P from '../lib/poses.mjs';
 export const meta = { framing: [{ f0: 0, type: 'insert', main: 'boy' }], hour: () => 17.14 };
 const AT = [0, 0, -1.6];
@@ -7,6 +7,7 @@ const path = framed({ at: [0, 0.8, -1.1], heightM: 0.34, from: 0, heightFrac: 0.
 const DL = { d: 0 }, DR = { d: 0 };
 const fin = (D, side) => { D.origin = (o, s) => { const A = o.sk.arms[side].A.handPos || o.pr(o.sk.arms[side].wr); return { x: A.x + (A.ux || 0) * s * 0.07, y: A.y + (A.uy || 0) * s * 0.07 }; }; D.radius = (o, s) => s * 0.09; D.bbox = (o, s) => { const w = o.pr(o.sk.arms[side].wr); return { x: w.x - s * 0.15, y: w.y - s * 0.15, w: s * 0.3, h: s * 0.3 }; }; D.spread = 1.15; D.cell = 0.008; D.seed = side > 0 ? 4 : 9; };
 export function render(R) {
+  liveActors(R);
   R.useCam(path); R.setLight({ L: [0.3, -0.9], rimA: 1 }); sunSky(R, 2.5, 90);
   pond(R, {}); snowfall(R, { n: 40, depth: [0.4, 8], seed: 3 });
   const turn = smooth((R.t - 0.5) / 0.7), d = step(R.t, 0.13, 1.5);
