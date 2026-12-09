@@ -8,9 +8,9 @@ export function render(R) {
   // mirrored sky bands + deep glass gradient
   ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = '#FFF2E0'; for (let i = 0; i < 4; i++) ctx.fillRect(0, H * (0.15 + i * 0.12), W, H * 0.012); ctx.restore();
   ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.2; for (let i = 0; i < 14; i++) { ctx.beginPath(); const x = hash(i, 1) * W, y = hash(i, 2) * H; ctx.moveTo(x, y); ctx.lineTo(x + (hash(i, 3) - 0.5) * W * 0.5, y + (hash(i, 4) - 0.5) * H * 0.1); ctx.stroke(); } ctx.restore();
-  const cx = W / 2, cy = H * 0.56, zz = 1 + 0.07 * (f / 12);
+  const cx = W / 2, cy = H * 0.56, zz = 1 + 0.2 * (f / 12);
   // Lily's face reflected in the black ice (blurred, wobbling; the only reflection)
-  ctx.save(); ctx.translate(cx, H * 0.5); ctx.scale(zz, zz); ctx.translate(-cx, -H * 0.5); const wob = (f >= 3 ? 1 : 0) * Math.sin(f * 1.7) * 5; ctx.filter = 'blur(4px)'; ctx.globalAlpha = 0.85; ctx.translate(wob, 0);
+  ctx.save(); ctx.translate(cx, H * 0.5); ctx.scale(zz, zz); ctx.translate(-cx, -H * 0.5); const wob = (f >= 3 ? 1 : 0) * Math.sin(f * 1.7) * 12; ctx.filter = 'blur(4px)'; ctx.globalAlpha = 0.85; ctx.translate(wob, 0);
   ctx.fillStyle = '#16121F'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(cx + sd * W * 0.3, H * 0.52, W * 0.05, H * 0.1, sd * 0.2, 0, 7); ctx.fill(); }
   ctx.fillStyle = '#B81E33'; ctx.beginPath(); ctx.ellipse(cx, H * 0.86, W * 0.46, H * 0.16, 0, 0, 7); ctx.fill();
   ctx.fillStyle = '#F0C2A0'; ctx.beginPath(); ctx.ellipse(cx, H * 0.5, W * 0.29, H * 0.19, 0, 0, 7); ctx.fill();

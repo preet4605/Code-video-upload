@@ -6,7 +6,8 @@ import { footprints, walkPrints } from '../lib/footprints.mjs';
 import { pathWalker } from '../lib/acting.mjs';
 import { villageScene } from '../sets/town.mjs';
 import { CHARS } from '../assets/index.mjs';
-export const meta = { framing: [{ f0: 0, type: 'wide', main: 'lily' }], hour: (t) => 18.1 + 0.2 * t / 2.7 };
+// S84 deliberate: Lily is small on purpose, the footprints are the subject (meta.framing geo)
+export const meta = { framing: [{ f0: 0, type: 'geo', main: '*' }], hour: (t) => 18.1 + 0.2 * t / 2.7 };
 const V = 0.55, PTS = [[0.6, -2.0], [1.4, -9], [0.2, -18], [1.2, -30]];
 const prints = walkPrints(PTS, { t0: 0, speed: V, who: 'lily', step: 0.3 });
 const path = withHandheld(keyPath([{ t: 0, pos: [-0.2, 0.35, 1.3], target: [0.9, 0.9, -8], lens: 28 }, { t: 2.67, pos: [-0.9, 1.9, 3.6], target: [0.9, 0.7, -12], lens: 28, ease: 'inOut' }]), { amp: 0.004 });

@@ -3,7 +3,7 @@ import { keyPath, withHandheld } from '../lib/kit2/camera3d.mjs';
 import { houseExtScene } from '../sets/town.mjs';
 import { snowfall, plane, paper } from '../lib/world.mjs';
 import { dogFront, porchGap, nameChip, snowTufts, bloom, step, bump } from './_helpers_b.mjs';
-export const meta = { framing: [{ f0: 0, type: 'wide' }], hour: () => 15.0 };
+export const meta = { framing: [{ f0: 0, type: 'insert' }], hour: () => 15.0 };
 const path = withHandheld(keyPath([{ t: 0, pos: [0.8, 0.26, 1.7], target: [0.1, 0.26, -1.7], lens: 35 }, { t: 2.17, pos: [0.25, 0.2, 0.1], target: [0.03, 0.26, -1.7], lens: 35, ease: 'inOut' }]), { amp: 0.003 });
 export function render(R) {
   R.useCam(path); R.setLight({ L: [-0.6, -0.4] });

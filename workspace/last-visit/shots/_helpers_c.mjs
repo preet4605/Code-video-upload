@@ -156,3 +156,45 @@ export function stampPrint(R, { x, z, yaw = 90, L = 0.19, foot = 'L', k = 1, amb
   if (amber > 0) { ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(255,170,70,${0.6 * amber})`; sole(0, 0, 1.05); ctx.fill(); }
   ctx.restore();
 }
+
+/** local sun disc (screen space) drawn after the backdrop: clipped by a horizon line so it sits behind the hills. k 0..1 brightness */
+export function sunDisc(R, { x = 0.5, y = 0.5, r = 0.12, clipY = 0.62, k = 1 } = {}) {
+  const { ctx, W, H } = R; if (k <= 0) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H * clipY); ctx.clip();
+  ctx.globalCompositeOperation = 'lighter';
+  let g = ctx.createRadialGradient(W * x, H * y, 0, W * x, H * y, W * r * 5);
+  g.addColorStop(0, `rgba(255,190,110,${0.55 * k})`); g.addColorStop(0.3, `rgba(255,120,80,${0.22 * k})`); g.addColorStop(1, 'rgba(255,90,70,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over';
+  g = ctx.createRadialGradient(W * x, H * y, 0, W * x, H * y, W * r);
+  g.addColorStop(0, `rgba(255,248,214,${k})`); g.addColorStop(0.75, `rgba(255,214,130,${k})`); g.addColorStop(1, `rgba(255,170,90,${k})`);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W * x, H * y, W * r, 0, 7); ctx.fill();
+  ctx.restore();
+}
+/** cool dusk-blue silhouette with a warm sun-side rim (dir +1 = sun on the right, -1 left); held callback for R.actor */
+export function rimSilhouette(dir = 1, { base = 'rgba(48,40,96,0.8)', rim = 'rgba(255,170,90,0.75)' } = {}) {
+  return (c, o, s) => {
+    const w = c.canvas.width, h = c.canvas.height; c.save(); c.globalCompositeOperation = 'source-atop';
+    c.fillStyle = base; c.fillRect(0, 0, w, h);
+    const g = c.createLinearGradient(dir > 0 ? w : 0, 0, dir > 0 ? w * 0.35 : w * 0.65, 0); g.addColorStop(0, rim); g.addColorStop(1, 'rgba(255,170,90,0)');
+    c.fillStyle = g; c.fillRect(0, 0, w, h); c.restore();
+  };
+}
+
+/** wrap R.actor so every state gets slow head sway, brow wobble and breath weight: no face holds still (call at the top of render) */
+export function liveActors(R, { k = 1 } = {}) {
+  if (R._live) return R; R._live = true; const orig = R.actor.bind(R);
+  R.actor = (id, fn, o) => orig(id, (t) => {
+    const s = fn(t), ph = (id.charCodeAt(0) % 7) * 1.1;
+    const face = { ...(s.face || {}) }; face.browUp = (face.browUp || 0) + 0.16 * k * (0.5 + 0.5 * Math.sin(t * 1.9 + ph));
+    if (face.look == null) face.look = [0.12 * k * Math.sin(t * 1.3 + ph), 0.06 * k * Math.sin(t * 0.9)];
+    return { ...s, face, headYaw: (s.headYaw || 0) + 3.2 * k * Math.sin(t * 1.5 + ph), headPitch: (s.headPitch || 0) + 0.05 * k * Math.sin(t * 2.1 + ph), headRoll: (s.headRoll || 0) + 0.035 * k * Math.sin(t * 1.1 + ph), bob: (s.bob || 0) + 0.004 * k * Math.sin(t * 2.4 + ph) };
+  }, o);
+  return R;
+}
+/** cool dusk vignette over the backdrop (call after pond()/sets, before actors) so warm faces separate */
+export function duskVignette(R, { a = 0.6, cy = 0.42 } = {}) {
+  const { ctx, W, H } = R; ctx.save();
+  const g = ctx.createRadialGradient(W * 0.5, H * cy, W * 0.2, W * 0.5, H * cy, H * 0.62);
+  g.addColorStop(0, 'rgba(30,40,100,0)'); g.addColorStop(1, `rgba(28,36,96,${a})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+}

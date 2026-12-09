@@ -6,9 +6,9 @@ import { pondFront } from '../sets/pond.mjs';
 import { walkPose, gaitPhase } from '../lib/gait.mjs';
 import * as P from '../lib/poses.mjs';
 export const meta = { framing: [{ f0: 0, type: 'wide', main: 'lily' }], hour: () => 16.62 };
-const path = withHandheld(keyPath([{ t: 0, pos: [0.6, 2.6, 20.2], target: [0.2, 0.8, 13.6], lens: 28 }, { t: 1.07, pos: [0.0, 1.15, 16.2], target: [-0.05, 0.8, 13.9], lens: 36, ease: 'inOut' }]), { amp: 0.004 });
+const path = withHandheld(keyPath([{ t: 0, pos: [0.6, 2.6, 20.2], target: [0.2, 0.8, 13.6], lens: 28 }, { t: 1.07, pos: [0.05, 1.1, 16.2], target: [0.05, 0.75, 13.9], lens: 42, ease: 'inOut' }]), { amp: 0.004 });
 const lrun = kidRun(LILY, [[0.45, 15.3], [0.45, 13.6]], { t0: 0, speed: 4.0, ramp: 0.01 });
-const brun = kidRun(BOY, [[-1.9, 13.9], [-0.6, 13.9]], { t0: 0, speed: 5.2, ramp: 0.01, yawBias: 0 });
+const brun = kidRun(BOY, [[-1.7, 13.9], [-0.35, 13.9]], { t0: 0, speed: 5.2, ramp: 0.01, yawBias: 0 });
 export function render(R) {
   R.useCam(path); R.setLight({ L: [0.1, -0.5], minUp: 0.2 }); const t = R.t, stopL = 1.2 / 4.0 > 0 ? 5.4 / 4.0 : 0;
   pondScene(R, {});

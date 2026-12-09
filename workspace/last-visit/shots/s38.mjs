@@ -3,7 +3,7 @@ import { keyPath, withHandheld } from '../lib/kit2/camera3d.mjs';
 import { houseExtScene } from '../sets/town.mjs';
 import { plane } from '../lib/world.mjs';
 import { dogFront, withBlur, bloom, step, bump, smooth, lerp } from './_helpers_b.mjs';
-export const meta = { framing: [{ f0: 0, type: 'cu', main: 'dog' }], hour: () => 15.3 };
+export const meta = { framing: [{ f0: 0, type: 'insert', main: 'dog' }], hour: () => 15.3 };
 const path = withHandheld(keyPath([{ t: 0, pos: [0.0, 0.42, 0.15], target: [0.0, 0.44, -1.4], lens: 85 }, { t: 1.3, pos: [0.0, 0.42, 0.0], target: [0.0, 0.45, -1.4], lens: 85, ease: 'out' }]), { amp: 0.0015 });
 export function render(R) {
   R.useCam(path); R.setLight({ L: [-0.6, -0.4] });

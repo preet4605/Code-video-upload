@@ -1,13 +1,14 @@
 // S81 - CU Lily 2.9 s: a laugh breaks (local f25 = f4263), then her mouth crumples into a cry at "रो" (f4294 = local 56), both overlapping; tears, hiccup, wipe; breath fogs. Last gold on her face.
-import { framed, pond, pondFg, step, smooth, snowfall, sunSky, eyePx, wetEye, tearDrop, bump, glowPx, breathPuff, jointPx, emberMotes } from './_helpers_c.mjs';
+import { framed, pond, pondFg, step, smooth, snowfall, sunSky, eyePx, wetEye, tearDrop, bump, glowPx, breathPuff, jointPx, emberMotes, liveActors, duskVignette } from './_helpers_c.mjs';
 import * as P from '../lib/poses.mjs';
 import { CHARS } from '../assets/index.mjs';
 export const meta = { framing: [{ f0: 0, type: 'cu', main: 'lily' }], hour: () => 17.3 };
 const AT = [0, 0, -1.9];
-const path = framed({ at: AT, heightM: 0.62, from: 0.72, heightFrac: 0.88, lens: 85, azimuthDeg: 86, camHeight: 1.0, screenX: 0.5, screenY: 0.5 }, { at: AT, heightM: 0.62, from: 0.72, heightFrac: 0.97, lens: 85, azimuthDeg: 90, camHeight: 1.0, screenX: 0.5, screenY: 0.5 }, { dur: 2.9, ease: 'inOut' });
+const path = framed({ at: AT, heightM: 0.62, from: 0.72, heightFrac: 0.82, lens: 85, azimuthDeg: 86, camHeight: 1.0, screenX: 0.5, screenY: 0.37 }, { at: AT, heightM: 0.62, from: 0.72, heightFrac: 0.90, lens: 85, azimuthDeg: 90, camHeight: 1.0, screenX: 0.5, screenY: 0.37 }, { dur: 2.9, ease: 'inOut' });
 export function render(R) {
+  liveActors(R);
   R.useCam(path); R.setLight({ L: [0.55, -0.5], keyA: 0.2 }); sunSky(R, 0.3, 92);
-  pond(R, {}); snowfall(R, { n: 40, depth: [0.5, 8], seed: 101 });
+  pond(R, {}); duskVignette(R); snowfall(R, { n: 40, depth: [0.5, 8], seed: 101 });
   const f = R.f, laugh = step(f, 25, 31), cry = step(f, 56, 66), hic = bump(f, 70, 3) + bump(f, 78, 3), shake = Math.sin(R.t * 26) * (laugh * (1 - cry) * 0.7 + cry * 0.5), wipe = step(f, 74, 80) * (1 - step(f, 82, 86));
   R.actor('lily', (t) => ({ at: AT, worldYaw: 4, ...P.standArms(), armR: wipe > 0.01 ? { ikWorld: [0.03, 1.0 - 0.06 * (1 - wipe), -1.75], pole: [0.8, -0.6, 0.2] } : { a: 0.2, b: 0.1, e: 0.5 }, hand: { R: 'flat' }, headPitch: -0.06 * laugh + 0.1 * cry + 0.04 * hic, headRoll: 0.06 * Math.sin(t * 5) * laugh, bob: 0.007 * shake + 0.004 * hic, face: { mouth: cry > 0.5 ? 'whimper' : laugh > 0.3 ? 'grin' : 'smile', brow: 0.9 * cry + 0.1, browUp: 0.2 * laugh * (1 - cry), blush: 0.9, blink: laugh > 0.3 ? 0.85 : undefined, look: [0, -0.1] } }), { ice: 0 });
   R.flush();

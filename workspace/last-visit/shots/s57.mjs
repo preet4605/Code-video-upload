@@ -4,7 +4,7 @@ import { bokehBG, fgBlob, bloom, step, smooth, lerp, settle, bump, withBlur } fr
 export const meta = { framing: [{ f0: 0, type: 'mcu', main: 'boy' }], hour: () => 16.85 };
 export function render(R) {
   const { ctx, W, H, t } = R;
-  R.useCam(withHandheld((tt) => ({ pos: [0.05, 1.2, 12.1 + 3.0 - 0.15 * tt], target: [0.0, 1.12, 12.1], lens: 70 }), { amp: 0.005, rotDeg: 0.3 }));
+  R.useCam(withHandheld((tt) => ({ pos: [0.05, 1.2, 12.1 + 3.0 - 0.5 * tt], target: [0.0, 1.12, 12.1], lens: 70 }), { amp: 0.008, rotDeg: 0.5 }));
   R.setLight({ L: [0.45, -0.5], rimA: 1 });
   const rack = step(t, 0.55, 1.0);
   withBlur(R, 3 + 5 * rack, () => { bokehBG(R, { sun: [0.3, 0.3], seed: 13, floor: 0.7, trees: false }); ctx.fillStyle = 'rgba(70,60,100,0.7)'; ctx.fillRect(0, H * 0.7 - 2, W, 5); for (let i = 0; i < 12; i++) { ctx.fillStyle = 'rgba(70,60,100,0.6)'; ctx.fillRect(W * (0.05 + i * 0.083), H * 0.66, 4, H * 0.045); } }, 'bg2');

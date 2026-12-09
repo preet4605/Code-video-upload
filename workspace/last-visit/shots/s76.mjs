@@ -1,13 +1,14 @@
 // S76 - CU boy reaction to "Thank you": crumples, lip trembles, one tear leaves an ember trail down his cheek, nods. Her shoulder soft fg. Gold backlight.
-import { framed, pond, pondFg, step, smooth, snowfall, sunSky, eyePx, wetEye, tearDrop, bump, glowPx, emberMotes, lilyOTS, jointPx } from './_helpers_c.mjs';
+import { framed, pond, pondFg, step, smooth, snowfall, sunSky, eyePx, wetEye, tearDrop, bump, glowPx, emberMotes, lilyOTS, jointPx, liveActors, duskVignette } from './_helpers_c.mjs';
 import * as P from '../lib/poses.mjs';
 import { CHARS } from '../assets/index.mjs';
 export const meta = { framing: [{ f0: 0, type: 'cu', main: 'boy' }], hour: () => 17.22 };
 const AT = [0, 0, -2.0];
-const path = framed({ at: AT, heightM: 0.75, from: 0.85, heightFrac: 0.9, lens: 85, azimuthDeg: 92, camHeight: 1.3, screenX: 0.5, screenY: 0.5 }, { at: AT, heightM: 0.75, from: 0.85, heightFrac: 0.93, lens: 85, azimuthDeg: 90, camHeight: 1.3, screenX: 0.5, screenY: 0.5 }, { dur: 1.3 });
+const path = framed({ at: AT, heightM: 0.75, from: 0.85, heightFrac: 0.84, lens: 85, azimuthDeg: 92, camHeight: 1.3, screenX: 0.5, screenY: 0.41 }, { at: AT, heightM: 0.75, from: 0.85, heightFrac: 0.86, lens: 85, azimuthDeg: 90, camHeight: 1.3, screenX: 0.5, screenY: 0.41 }, { dur: 1.3 });
 export function render(R) {
+  liveActors(R);
   R.useCam(path); R.setLight({ L: [0.0, -0.95], rimA: 1 }); sunSky(R, 2.2, 90);
-  pond(R, {}); snowfall(R, { n: 40, depth: [0.5, 8], seed: 51 });
+  pond(R, {}); duskVignette(R); snowfall(R, { n: 40, depth: [0.5, 8], seed: 51 });
   const cr = step(R.t, 0.2, 0.7), nod = bump(R.t, 0.95, 0.18) + bump(R.t, 1.2, 0.12);
   R.actor('boy', (t) => ({ at: AT, worldYaw: 0, ...P.standArms(), headPitch: 0.1 * cr + 0.14 * nod, headRoll: 0.04 * Math.sin(t * 9) * cr, visit: 0.9, bob: 0.003 * Math.sin(t * 24) * cr, face: { mouth: 'tremble', brow: 0.5 + 0.5 * cr, blush: 0.5, look: [0.1, 0.15] }, noShadow: true }));
   R.flush();
