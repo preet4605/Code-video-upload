@@ -2,13 +2,14 @@
 import { framed, pond, pondFg, step, smooth, snowfall, sunSky, eyePx, wetEye, tearDrop, bump, glowPx, breathPuff, jointPx, emberMotes, liveActors, duskVignette } from './_helpers_c.mjs';
 import * as P from '../lib/poses.mjs';
 import { CHARS } from '../assets/index.mjs';
+import { bgFocus } from '../lib/world.mjs';
 export const meta = { framing: [{ f0: 0, type: 'cu', main: 'lily' }], hour: () => 17.27 };
 const AT = [0, 0, -1.9];
 const path = framed({ at: AT, heightM: 0.62, from: 0.72, heightFrac: 0.84, lens: 85, azimuthDeg: 84, camHeight: 1.0, screenX: 0.5, screenY: 0.37 }, { at: AT, heightM: 0.62, from: 0.72, heightFrac: 0.87, lens: 85, azimuthDeg: 88, camHeight: 1.0, screenX: 0.5, screenY: 0.37 }, { dur: 1.0 });
 export function render(R) {
   liveActors(R);
   R.useCam(path); R.setLight({ L: [0.7, -0.5] }); sunSky(R, 0.5, 92);
-  pond(R, {}); duskVignette(R); snowfall(R, { n: 40, depth: [0.5, 8], seed: 91 });
+  pond(R, {}); bgFocus(R, { blur: 3, dim: 0.45, tint: '#FFF3DC' }); snowfall(R, { n: 40, depth: [0.5, 8], seed: 91 });
   const nod = Math.sin(R.t * 12) * (1 - step(R.t, 0.7, 1.0)) * 0.5 + 0.5;
   R.actor('lily', (t) => ({ at: AT, worldYaw: 6, ...P.standArms(), headPitch: 0.2 * (nod - 0.5) + 0.12, headYaw: 3, bob: 0.008 * (nod - 0.5), face: { mouth: 'grin', brow: 0.7, blush: 0.9, blink: 1 } }), { ice: 0 });
   R.flush();

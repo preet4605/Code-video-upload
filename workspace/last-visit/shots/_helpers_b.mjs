@@ -55,18 +55,18 @@ export function pairWalk({ pts, speed = 1.15, t0 = 0, side = 1, gap = 0.42, behi
 }
 
 /** kid run along a polyline: view-aware run cycle (kind 'run'), snow-kick tilt, arms pump. returns state fn */
-// upright kid sprint legs: stance leg almost straight (hip stays high, no squat), high cadence so planted feet do not skate; replaces lib/gait leg angles (hip ratio >= 0.92)
+// the Boy (12 y, h>=1.4) is not a 'kid' to lib/gait.mjs yet: same upright-stance sprint as lib kidRunLeg, applied locally (REQUESTS.md #7)
 const runLc = (V) => 0.245 * V + 0.1, TC = 0.35, RD = 0.36, cosE2 = (u) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, u)));
-export function runLeg(p) { if (p < RD) { const u = p / RD; return { a: lerp(TC, -TC, u), k: 0.02 + 0.05 * Math.sin(Math.PI * u), f: lerp(0, 0.5, Math.max(0, (u - 0.6) / 0.4)), lift: 0 }; } const u = (p - RD) / (1 - RD), e = cosE2(u); return { a: lerp(-TC, TC, e) + 0.3 * Math.sin(Math.PI * u), k: 1.9 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.1)), 0.9), f: lerp(0.5, -0.1, u), lift: 0 }; }
+function runLeg(p) { if (p < RD) { const u = p / RD; return { a: lerp(TC, -TC, u), k: 0.02 + 0.05 * Math.sin(Math.PI * u), f: lerp(0, 0.5, Math.max(0, (u - 0.6) / 0.4)), lift: 0 }; } const u = (p - RD) / (1 - RD), e = cosE2(u); return { a: lerp(-TC, TC, e) + 0.3 * Math.sin(Math.PI * u), k: 1.9 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.1)), 0.9), f: lerp(0.5, -0.1, u), lift: 0 }; }
 /** locomotion-gate wrapper: character-frame state (forward travel on z, yaw 0) for motion_check */
 export const gateFn = (fn, V) => (t) => ({ ...fn(t), at: [0, 0, V * t], yaw: 0, worldYaw: 0 });
 export function kidRun(spec, pts, { t0 = 0, speed = 3.0, ramp = 0.2, extra = () => ({}), startD = 0, yawBias = 0 } = {}) {
   const pa = alongPath(pts);
   return (t) => {
     const tt = t - t0, d = startD + clamp(tt, 0, 99) * speed, o = pa.at(d);
-    const k = clamp(tt / ramp), ph = (speed * Math.max(0, tt)) / runLc(speed);
+    const k = clamp(tt / ramp), big = spec.h >= 1.4, ph = big ? (speed * Math.max(0, tt)) / runLc(speed) : gaitPhase(spec, 'run', speed, Math.max(0, tt));
     const w = walkPose(spec, ph, speed, 'run'), pp = ((ph % 1) + 1) % 1;
-    return { ...w, legL: runLeg(pp), legR: runLeg((pp + 0.5) % 1), ...extra(t), at: [o.x, 0, o.z], worldYaw: o.yaw + yawBias, moving: true, lean: (w.lean || 0) * smooth(k) + 0.03 };
+    return { ...w, ...(big ? { legL: runLeg(pp), legR: runLeg((pp + 0.5) % 1) } : {}), ...extra(t), at: [o.x, 0, o.z], worldYaw: o.yaw + yawBias, moving: true, lean: (w.lean || 0) * smooth(k) + 0.03 };
   };
 }
 
@@ -224,3 +224,6 @@ export function memoryFlash(R, kind, a = 1) {
 
 /** darker/cooler (or warm) plane BEHIND the actors for value separation: call after the backdrop, before R.actor/flush */
 export function coolBehind(R, { col = 'rgba(34,46,104,0.4)' } = {}) { const { ctx, W, H } = R; ctx.save(); ctx.fillStyle = col; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+
+/** soft dark pool behind Biscuit (the shadow under the porch) so his tan body separates from the wall/snow */
+export function dogShade(R, x, y, z, r = 0.75, a = 0.8) { const p = R.cam.project(x, y, z); if (!p.visible) return; const c = R.ctx; c.save(); const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.scale * r); g.addColorStop(0, `rgba(22,14,28,${a})`); g.addColorStop(0.7, `rgba(22,14,28,${a * 0.8})`); g.addColorStop(1, 'rgba(22,14,28,0)'); c.fillStyle = g; c.fillRect(0, 0, R.W, R.H); c.restore(); }

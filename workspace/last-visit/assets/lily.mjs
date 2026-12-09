@@ -1,5 +1,5 @@
 // LILY (7): cherry-red A-line puffer, cream pom-pom beanie, black sideways braids with red ribbons, wine mittens. Big head, short legs, round cheeks.
-import { shade, paintEdge } from '../lib/rig.mjs';
+import { shade, paintEdge, drawBackHead } from '../lib/rig.mjs';
 import { hang, seams, ringBox } from './_parts.mjs';
 const RED = '#D7263D', CREAM = '#F2E6CF', WINE = '#7A2B3A';
 export const lily = {
@@ -16,7 +16,7 @@ export const lily = {
   },
   drawNeckWear(ctx, { sk, pr, s, phase, pose }) { if (phase !== 'back') return; const nb = pr(sk.neckBase), f = Math.abs(Math.cos(sk.yaw)); ctx.beginPath(); ctx.ellipse(nb.x, nb.y + s * 0.01, s * (0.075 + 0.04 * f), s * 0.04, 0, 0, 7); paintEdge(ctx, CREAM, s, shade(CREAM, 0.75)); },
   drawHairBack({ ctx, rx, ry, s, sec, cs, sn }) {
-    ctx.beginPath(); ctx.ellipse(0, -ry * 0.05, rx * 1.03, ry * 1.0, 0, 0, 7); ctx.fillStyle = '#181012'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, -ry * 0.05, rx * 1.03, ry * 1.0, 0, 0, 7); ctx.fillStyle = '#2C1F1B'; ctx.fill();
     const sw = (sec.lx || 0) * 1.2, wide = Math.abs(cs);
     for (const sd of [-1, 1]) { // braids stick out sideways then hang, swinging; red ribbon at the end
       const x = sd * rx * (0.92 * wide + 0.15), y = ry * 0.1; ctx.save(); ctx.translate(x, y); ctx.rotate(sd * 0.32 + sw);
@@ -24,7 +24,7 @@ export const lily = {
       ctx.beginPath(); ctx.ellipse(0, ry * 1.28, rx * 0.2, ry * 0.1, 0, 0, 7); ctx.fillStyle = RED; ctx.fill(); ctx.restore();
     }
   },
-  drawHairFront({ ctx, rx, ry, cs, sn, back }) { if (back) { ctx.beginPath(); ctx.ellipse(0, -ry * 0.05, rx * 1.0, ry * 0.98, 0, 0, 7); ctx.fillStyle = '#181012'; ctx.fill(); return; } ctx.beginPath(); ctx.moveTo(-rx * 0.98, -ry * 0.2); ctx.quadraticCurveTo(-rx * 0.3 + sn * rx * 0.3, -ry * 0.55, rx * 0.1 + sn * rx * 0.3, -ry * 0.2); ctx.quadraticCurveTo(rx * 0.5 + sn * rx * 0.3, -ry * 0.5, rx * 0.98, -ry * 0.2); ctx.lineTo(rx, -ry * 0.6); ctx.lineTo(-rx, -ry * 0.6); ctx.closePath(); ctx.fillStyle = '#181012'; ctx.fill(); },
+  drawHairFront({ ctx, rx, ry, cs, sn, back }) { if (back) { drawBackHead(ctx, { rx, ry, s: ry * 4, col: '#3A2A24', skin: '#E0AE88' }); return; } ctx.beginPath(); ctx.moveTo(-rx * 0.98, -ry * 0.2); ctx.quadraticCurveTo(-rx * 0.3 + sn * rx * 0.3, -ry * 0.55, rx * 0.1 + sn * rx * 0.3, -ry * 0.2); ctx.quadraticCurveTo(rx * 0.5 + sn * rx * 0.3, -ry * 0.5, rx * 0.98, -ry * 0.2); ctx.lineTo(rx, -ry * 0.6); ctx.lineTo(-rx, -ry * 0.6); ctx.closePath(); ctx.fillStyle = '#181012'; ctx.fill(); },
   drawHat({ ctx, rx, ry, s, sec }) {
     ctx.beginPath(); ctx.ellipse(0, -ry * 0.45, rx * 1.05, ry * 0.68, 0, Math.PI, 0); ctx.lineTo(rx * 1.05, -ry * 0.3); ctx.lineTo(-rx * 1.05, -ry * 0.3); ctx.closePath(); paintEdge(ctx, CREAM, s, shade(CREAM, 0.78));
     ctx.beginPath(); ctx.roundRect(-rx * 1.07, -ry * 0.43, rx * 2.14, ry * 0.2, ry * 0.1); paintEdge(ctx, shade(CREAM, 0.94), s, shade(CREAM, 0.7));

@@ -1,7 +1,7 @@
 // THE BOY (narrator, 12): deep teal-ink parka, long mustard scarf, grey ear-flap hat. Fingerless teal gloves. No reflection on ice (the clue).
-import { shade, paintEdge } from '../lib/rig.mjs';
+import { shade, paintEdge, drawBackHead } from '../lib/rig.mjs';
 import { hang, seams, ringBox } from './_parts.mjs';
-const TEAL = '#1F5F6B', MUST = '#E3A21A', HAT = '#9AA3A8';
+const SKIN_B = '#D9A57F', TEAL = '#1F5F6B', MUST = '#E3A21A', HAT = '#B4623A', HAIR = '#4A382B';
 export const boy = {
   id: 'boy', h: 1.5, reflects: false, age: 12,
   prop: { ankle: 0.05, legLen: 0.56, torso: 0.45, neck: 0.03, headH: 0.31, headW: 0.95, shHalf: 0.2, hipHalf: 0.1, upperArm: 0.27, foreArm: 0.26, armR: 0.05, legR: 0.072, handR: 0.048, footLen: 0.2 },
@@ -44,23 +44,30 @@ export const boy = {
       ctx.restore();
     }
   },
-  drawHairBack({ ctx, rx, ry, s, back, cs }) { ctx.beginPath(); ctx.ellipse(0, -ry * 0.05, rx * 1.02, ry * 1.0, 0, 0, 7); ctx.fillStyle = '#1c1412'; ctx.fill(); },
+  drawHairBack({ ctx, rx, ry, s, back, cs }) { ctx.beginPath(); ctx.ellipse(0, -ry * 0.05, rx * 1.02, ry * 1.0, 0, 0, 7); ctx.fillStyle = '#34261c'; ctx.fill(); },
   drawHairFront({ ctx, rx, ry, s, cs, sn, back }) {
-    if (back) { ctx.beginPath(); ctx.ellipse(0, -ry * 0.05, rx * 1.0, ry * 0.98, 0, 0, 7); ctx.fillStyle = '#1c1412'; ctx.fill(); return; }
+    if (back) { drawBackHead(ctx, { rx, ry, s, col: HAIR, skin: SKIN_B }); return; }
     ctx.beginPath(); ctx.moveTo(-rx * 0.95, -ry * 0.25); ctx.quadraticCurveTo(-rx * 0.4 + sn * rx * 0.2, -ry * 0.45, 0 + sn * rx * 0.3, -ry * 0.28); ctx.quadraticCurveTo(rx * 0.45 + sn * rx * 0.2, -ry * 0.5, rx * 0.95, -ry * 0.25); ctx.lineTo(rx * 0.95, -ry * 0.55); ctx.lineTo(-rx * 0.95, -ry * 0.55); ctx.closePath(); ctx.fillStyle = '#1c1412'; ctx.fill();
   },
   drawHat({ ctx, rx, ry, s, cs, sn, sec, back }) {
-    // grey wool ear-flap hat: dome + band + flaps that swing
-    ctx.beginPath(); ctx.ellipse(0, -ry * 0.42, rx * 1.1, ry * 0.7, 0, Math.PI, 0); ctx.lineTo(rx * 1.1, -ry * 0.3); ctx.lineTo(-rx * 1.1, -ry * 0.3); ctx.closePath(); paintEdge(ctx, HAT, s, shade(HAT, 0.72));
-    ctx.beginPath(); ctx.roundRect(-rx * 1.12, -ry * 0.42, rx * 2.24, ry * 0.2, ry * 0.08); paintEdge(ctx, shade(HAT, 0.85), s, shade(HAT, 0.6));
-    ctx.beginPath(); ctx.arc(0, -ry * 1.13, rx * 0.12, 0, 7); ctx.fillStyle = shade(HAT, 1.12); ctx.fill();
-    const flapA = (sec.lx || 0) * 1.1, wide = Math.abs(cs);
+    // knitted wool earflap hat (rust): soft dome with rib lines, a folded rib band (no hard rim), a fluffy pom, soft flaps with braided ties
+    const D = shade(HAT, 0.74), L = shade(HAT, 1.22);
+    ctx.beginPath(); ctx.ellipse(0, -ry * 0.42, rx * 1.1, ry * 0.72, 0, Math.PI, 0); ctx.lineTo(rx * 1.1, -ry * 0.3); ctx.lineTo(-rx * 1.1, -ry * 0.3); ctx.closePath(); paintEdge(ctx, HAT, s, D);
+    ctx.save(); ctx.clip(); ctx.strokeStyle = D; ctx.globalAlpha = 0.45; ctx.lineWidth = Math.max(1, s * 0.0045); for (let i = -5; i <= 5; i++) { ctx.beginPath(); ctx.moveTo(i * rx * 0.22 * Math.abs(cs) - sn * rx * 0.1, -ry * 1.15); ctx.quadraticCurveTo(i * rx * 0.3, -ry * 0.7, i * rx * 0.2 * Math.abs(cs) + i * rx * 0.07, -ry * 0.3); ctx.stroke(); } ctx.globalAlpha = 0.5; ctx.strokeStyle = L; ctx.lineWidth = Math.max(1.4, s * 0.008); ctx.beginPath(); ctx.arc(-rx * 0.15, -ry * 0.3, rx * 0.8, Math.PI * 1.18, Math.PI * 1.5); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.roundRect(-rx * 1.14, -ry * 0.46, rx * 2.28, ry * 0.26, ry * 0.13); paintEdge(ctx, shade(HAT, 0.94), s, D); // folded rib band, rounded
+    ctx.save(); ctx.beginPath(); ctx.roundRect(-rx * 1.14, -ry * 0.46, rx * 2.28, ry * 0.26, ry * 0.13); ctx.clip(); ctx.strokeStyle = D; ctx.globalAlpha = 0.5; ctx.lineWidth = Math.max(1, s * 0.004); for (let i = -9; i <= 9; i++) { const x = i * rx * 0.12; ctx.beginPath(); ctx.moveTo(x, -ry * 0.46); ctx.lineTo(x, -ry * 0.2); ctx.stroke(); } ctx.restore();
+    // soft pom: a cluster of fluffy dots
+    for (let i = 0; i < 9; i++) { const a = i * 0.7, r = rx * 0.17; ctx.beginPath(); ctx.arc(Math.cos(a) * r * 0.7, -ry * 1.2 + Math.sin(a) * r * 0.7, r * 0.8, 0, 7); ctx.fillStyle = shade(HAT, i % 2 ? 1.18 : 1.05); ctx.fill(); }
+    ctx.beginPath(); ctx.arc(0, -ry * 1.2, rx * 0.14, 0, 7); ctx.fillStyle = shade(HAT, 1.3); ctx.fill();
+    const flapA = (sec.lx || 0) * 1.1, wide = Math.abs(cs), face = sn > 0 ? 1 : -1, out = sec.flapOut || 0;
     for (const sd of [-1, 1]) {
-      const face = sn > 0 ? 1 : -1, out = sec.flapOut || 0; // the flap on the FACE side hides behind the head once he turns (it used to hang over the eye/nose in profile); sec.flapOut 0..1 swings the near flap outward
-      if (sd === face && Math.abs(sn) > 0.45) continue;
-      const x = sd * rx * (0.95 * wide + 0.1) - (sd === -face ? sd * rx * 0.1 * Math.abs(sn) * -1 : 0) + sd * rx * 0.22 * out;
-      hang(ctx, x, -ry * 0.25, ry * 1.05, rx * 0.5, sd * 0.07 + flapA + sd * 0.55 * out, shade(HAT, 0.92), s, 0.75);
-      ctx.beginPath(); ctx.arc(x + Math.sin(flapA + sd * 0.55 * out) * ry * 1.0, -ry * 0.25 + ry * 1.0, rx * 0.12, 0, 7); ctx.fillStyle = shade(HAT, 0.8); ctx.fill();
+      if (sd === face && Math.abs(sn) > 0.45) continue; // the face-side flap hides behind the head in profile
+      const x = sd * rx * (0.95 * wide + 0.1) + (sd === -face ? sd * rx * 0.1 * Math.abs(sn) : 0) + sd * rx * 0.22 * out, ang = sd * 0.07 + flapA + sd * 0.55 * out;
+      ctx.save(); ctx.translate(x, -ry * 0.25); ctx.rotate(ang); const w = rx * 0.5, len = ry * 0.95;
+      ctx.beginPath(); ctx.moveTo(-w / 2, 0); ctx.lineTo(w / 2, 0); ctx.quadraticCurveTo(w * 0.52, len * 0.75, 0, len * 0.98); ctx.quadraticCurveTo(-w * 0.52, len * 0.75, -w / 2, 0); ctx.closePath(); paintEdge(ctx, shade(HAT, 0.96), s, D);
+      ctx.save(); ctx.clip(); ctx.strokeStyle = D; ctx.globalAlpha = 0.45; ctx.lineWidth = Math.max(1, s * 0.004); for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(i * w * 0.18, 0); ctx.lineTo(i * w * 0.14, len); ctx.stroke(); } ctx.restore();
+      // braided tie hanging from the tip, ending in a small knot
+      ctx.strokeStyle = shade(HAT, 0.8); ctx.lineWidth = Math.max(1.6, s * 0.009); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, len * 0.95); ctx.quadraticCurveTo(w * 0.1, len * 1.15, 0, len * 1.3); ctx.stroke(); ctx.beginPath(); ctx.arc(0, len * 1.33, rx * 0.07, 0, 7); ctx.fillStyle = shade(HAT, 1.1); ctx.fill(); ctx.restore();
     }
   },
 };

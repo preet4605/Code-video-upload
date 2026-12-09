@@ -27,3 +27,9 @@
 - **Footprints**: prints are enlarged to at least `minPx` (default 15 px at 540 wide) and get a dark outline when far, so S33/S34/S58 read at distance (`footprints(R, list, {minPx})`).
 - **Biscuit**: `R.dog(stateFn)` is the final, registered asset (id `biscuit`, measured by the gate); swap `dogFront` for it (front view: `headTurn: 1`, `eyeReflect` for S39). The Biscuit ECU eye (S66) is not a separate asset yet.
 - **Not done**: prone/lying pose and chest-deep-in-water pose (use sinkClip), rack-focus helper (use `bgFocus`), alpha-edge fade for `visit` (the visit edge is already crumbling/translucent), stronger ice reflection mode, hug/contact IK helper, Visitor face separation from sunset skies (use `bgFocus(R,{tint:'#FFF3DC', dim:0.45})` to brighten the backdrop: it took my CUs from 0.05-0.17 to 0.2-0.33).
+
+## Back-of-head and boy hat (Builder A)
+- lib/rig.mjs: new exported `drawBackHead(ctx,{rx,ry,s,col,skin})` (mid-dark hair gradient, strands, highlight arc, ears, nape). No more flat black disks.
+- assets/lily.mjs: back view uses it (hair #3A2A24); assets/boy.mjs: back view uses it (hair #4A382B).
+- assets/boy.mjs hat: knitted rust (#B4623A) earflap hat, rib lines, soft pom, rounded folded band, soft flaps with braided ties; no hard rim. Face-side flap hidden in profile; `sec.flapOut`/`sec.lx` still work. APIs unchanged.
+- Head view already follows the body: back view only when yaw+headYaw points away (cos < -0.15). S20 body and head are both back views (kids walk away from camera).

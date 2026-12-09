@@ -2,13 +2,14 @@
 import { framed, pond, pondFg, step, smooth, snowfall, sunSky, emberMotes, jointPx, eyePx, wetEye, tearDrop, flushBlur, bump, glowPx, lilyOTS, liveActors, duskVignette } from './_helpers_c.mjs';
 import * as P from '../lib/poses.mjs';
 import { CHARS } from '../assets/index.mjs';
+import { bgFocus } from '../lib/world.mjs';
 export const meta = { framing: [{ f0: 0, type: 'cu', main: 'boy' }], hour: () => 17.13 };
 const AT = [0.1, 0, -2.2];
 const path = framed({ at: AT, heightM: 0.75, from: 0.85, heightFrac: 0.80, lens: 50, azimuthDeg: 118, camHeight: 1.12, screenX: 0.64, screenY: 0.41 }, { at: AT, heightM: 0.75, from: 0.85, heightFrac: 0.88, lens: 50, azimuthDeg: 114, camHeight: 1.12, screenX: 0.64, screenY: 0.41 }, { dur: 1.7 });
 export function render(R) {
   liveActors(R);
   R.useCam(path); R.setLight({ L: [0.7, -0.6] }); sunSky(R, 3, 88);
-  pond(R, {}); duskVignette(R); snowfall(R, { n: 50, depth: [0.5, 8], seed: 11 });
+  pond(R, {}); bgFocus(R, { blur: 3, dim: 0.45, tint: '#FFF3DC' }); snowfall(R, { n: 50, depth: [0.5, 8], seed: 11 });
   const cr = step(R.t, 0.45, 1.5), sp = bump(R.t, 0.9, 0.5) + bump(R.t, 1.3, 0.2);
   // foreground Lily from behind (canonical), soft
   const cam = R.cam, LP = [cam.pos[0] + cam.fwd[0] * 1.0 - cam.right[0] * 0.13, 0.3, cam.pos[2] + cam.fwd[2] * 1.0 - cam.right[2] * 0.15];

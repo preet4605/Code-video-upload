@@ -188,7 +188,7 @@ export function liveActors(R, { k = 1 } = {}) {
     const s = fn(t), ph = (id.charCodeAt(0) % 7) * 1.1;
     const face = { ...(s.face || {}) }; face.browUp = (face.browUp || 0) + 0.16 * k * (0.5 + 0.5 * Math.sin(t * 1.9 + ph));
     if (face.look == null) face.look = [0.12 * k * Math.sin(t * 1.3 + ph), 0.06 * k * Math.sin(t * 0.9)];
-    return { ...s, face, headYaw: (s.headYaw || 0) + 3.2 * k * Math.sin(t * 1.5 + ph), headPitch: (s.headPitch || 0) + 0.05 * k * Math.sin(t * 2.1 + ph), headRoll: (s.headRoll || 0) + 0.035 * k * Math.sin(t * 1.1 + ph), bob: (s.bob || 0) + 0.004 * k * Math.sin(t * 2.4 + ph) };
+    return { ...s, face, headYaw: (s.headYaw || 0) + 3.2 * k * Math.sin(t * 1.5 + ph), headPitch: (s.headPitch || 0) + 0.05 * k * Math.sin(t * 2.1 + ph), headRoll: (s.headRoll || 0) + 0.035 * k * Math.sin(t * 1.1 + ph), bob: (s.bob || 0) + 0.004 * k * Math.sin(t * 2.4 + ph), lean: (s.lean || 0) + 0.1 * k * Math.sin(t * 1.7 + ph), sideLean: (s.sideLean || 0) + 0.18 * k * Math.sin(t * 1.3 + ph) };
   }, o);
   return R;
 }

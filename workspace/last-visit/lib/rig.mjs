@@ -317,3 +317,14 @@ export function drawFace(g, F) {
   } else { ctx.strokeStyle = lip; ctx.lineWidth = Math.max(1.3, s * 0.0068); ctx.beginPath(); ctx.moveTo(mx - mw, cy0); ctx.quadraticCurveTo(mx, ymid, mx + mw, cy0); ctx.stroke(); if (sm > 0.3 && !profile) for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(mx + sd * (mw + er * 0.1), cy0 - er * 0.1, er * 0.2, sd > 0 ? -1.2 : Math.PI - 0.2, sd > 0 ? 0.2 : Math.PI + 1.2); ctx.stroke(); } }
   if (F.tear) { const tt = F.tear; for (const sd of [-1, 1]) { const tx = fx + sd * eyeSep * 1.05, ty = fy + er * 1.2 + tt * er * 5; ctx.beginPath(); ctx.ellipse(tx, ty, er * 0.3, er * 0.5, 0, 0, 7); ctx.fillStyle = 'rgba(190,225,255,0.92)'; ctx.fill(); ctx.beginPath(); ctx.arc(tx - er * 0.08, ty - er * 0.15, er * 0.1, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); } }
 }
+
+/** back of the head: mid-dark hair with a lighter highlight, crown swirl strands, ears at the sides and a nape line (never a flat black disk). col = hair mid colour. */
+export function drawBackHead(ctx, { rx, ry, s, col, skin, hi = null }) {
+  const ear = shade(skin, 0.95); for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * rx * 0.98, ry * 0.08, rx * 0.13, ry * 0.2, 0, 0, 7); paintEdge(ctx, ear, s, shade(skin, 0.75)); }
+  const g = ctx.createRadialGradient(-rx * 0.3, -ry * 0.45, rx * 0.1, 0, 0, rx * 1.15); g.addColorStop(0, hi || shade(col, 1.55)); g.addColorStop(0.55, col); g.addColorStop(1, shade(col, 0.72));
+  ctx.beginPath(); ctx.ellipse(0, -ry * 0.05, rx * 1.0, ry * 0.98, 0, 0, 7); ctx.fillStyle = g; ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, -ry * 0.05, rx * 1.0, ry * 0.98, 0, 0, 7); ctx.clip(); ctx.strokeStyle = shade(col, 0.6); ctx.lineWidth = Math.max(1, s * 0.005); ctx.lineCap = 'round';
+  for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(i * rx * 0.05, -ry * 0.55); ctx.quadraticCurveTo(i * rx * 0.3, -ry * 0.1, i * rx * 0.34, ry * 0.7); ctx.stroke(); }
+  ctx.strokeStyle = shade(col, 1.7); ctx.globalAlpha = 0.6; ctx.lineWidth = Math.max(1.4, s * 0.008); ctx.beginPath(); ctx.arc(-rx * 0.1, -ry * 0.1, rx * 0.72, Math.PI * 1.15, Math.PI * 1.55); ctx.stroke();
+  ctx.globalAlpha = 1; ctx.fillStyle = shade(skin, 0.9); ctx.beginPath(); ctx.ellipse(0, ry * 0.98, rx * 0.5, ry * 0.12, 0, 0, 7); ctx.fill(); ctx.restore(); // nape skin
+}
