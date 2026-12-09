@@ -7,7 +7,7 @@ export const meta = { framing: [{ f0: 0, type: 'ms', main: 'lily' }], hour: () =
 const path = withHandheld(keyPath([{ t: 0, pos: [0.2, 1.0, 15.7], target: [0.0, 0.62, 13.4], lens: 55 }, { t: 1.2, pos: [0.15, 0.8, 15.3], target: [0.0, 0.3, 13.4], lens: 55, ease: 'inOut' }]), { amp: 0.003 });
 export function render(R) {
   R.useCam(path); R.setLight({ L: [0.1, -0.5], minUp: 0.2 }); const t = R.t, { ctx, W, H } = R;
-  pondScene(R, { memorial: false }); R.flash = 0.55; coolBehind(R, { col: 'rgba(36,44,104,0.42)' });
+  pondScene(R, { memorial: false }); R.flash = 0.55; coolBehind(R, { col: 'rgba(12,18,56,0.72)' });
   const d = step(t, 0.2, 0.85), turn = step(t, 0.0, 0.3);
   R.actor('lily', (tt) => ({ at: [0.0, 0, 13.4], worldYaw: lerp(150, 25, smooth(step(tt, 0, 0.35))), ...P.standArms(), armL: { a: 0.35, b: 0.3, e: 0.5 }, armR: { a: 0.35, b: 0.3, e: 0.5 }, hand: { L: 'open', R: 'open' }, headYaw: 0, headPitch: 0.05, dissolve: d, hidden: d >= 0.995, face: { mouth: 'smallO', brow: 0.8, wide: 0.5 } }), { ice: 0 }); R.flush();
   if (d > 0.02 && d < 0.999) emberBurst(R, W * 0.5, H * 0.58, d, { n: 40, spread: 0.1, rise: 0.3, seed: 5 });

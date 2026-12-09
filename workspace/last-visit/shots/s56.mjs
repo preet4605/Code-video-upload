@@ -10,7 +10,7 @@ const LL = (tt) => ({ at: [-0.2, 0, 10.9], worldYaw: 3, ...P.standArms(), armL: 
 const BB = (tt) => ({ at: [0.7, 0, 10.9], worldYaw: 0, ...P.standArms(), sideLean: 0.03 * Math.sin(tt * 1.5) + 0.05 * bump(tt, 0.7, 0.3), legL: { a: 0.0, k: 0.0 }, legR: { a: 0.0, k: 0.0 }, headYaw: 18 * Math.sin(tt * 1.9), bob: 0.008 * Math.sin(tt * 4), armL: { a: 0.1 + 0.25 * Math.sin(tt * 2.2), b: 0.12, e: 0.2 }, face: { mouth: 'closed', brow: 0.3 } });
 export function render(R) {
   R.useCam(path); R.setLight({ L: [0.1, -0.5], minUp: 0.2 }); const { t } = R;
-  pondScene(R, { bank: false }); coolBehind(R, { col: 'rgba(30,40,96,0.38)' });
+  pondScene(R, { bank: false }); coolBehind(R, { col: 'rgba(12,18,56,0.7)' });
   mirrorActor(R, 'lily', LL, { lag: 4, alpha: 0.75 });
   R.actor('lily', LL); R.actor('boy', BB); R.flush();
   bloom(R, { x: 0.5, y: 0.3, r: 1.0, a: 0.25 });
