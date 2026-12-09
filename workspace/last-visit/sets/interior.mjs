@@ -40,7 +40,7 @@ export function kitchenBack(R, o = {}) {
     ctx.save(); ctx.beginPath(); ctx.moveTo(gl[0].x, gl[0].y); gl.forEach((p) => ctx.lineTo(p.x, p.y)); ctx.closePath(); ctx.fillStyle = g; ctx.fill(); ctx.clip();
     const fog = o.fog ?? 0.0; if (fog > 0) { ctx.fillStyle = `rgba(240,246,252,${fog})`; ctx.fillRect(Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)); }
     // wiped circles reveal what is outside (o.outside(ctx, rectPx) paints it)
-    for (const w of o.wipes || []) { const q = cam.project(WIN.x0 + w.u, WIN.y0 + w.v, wz); ctx.beginPath(); ctx.arc(q.x, q.y, q.scale * w.r, 0, 7); ctx.fillStyle = w.fill || R.sky.snowLit; ctx.fill(); if (w.paint) w.paint(ctx, q); }
+    for (const w of o.wipes || []) { const q = cam.project(WIN.x0 + w.u, WIN.y0 + w.v, wz); ctx.save(); ctx.beginPath(); ctx.arc(q.x, q.y, q.scale * w.r, 0, 7); ctx.clip(); ctx.fillStyle = w.fill || R.sky.snowLit; ctx.fillRect(q.x - q.scale * w.r, q.y - q.scale * w.r, q.scale * w.r * 2, q.scale * w.r * 2); if (w.paint) w.paint(ctx, { ...q, r: q.scale * w.r }); ctx.restore(); }
     ctx.restore();
     for (const m of [(WIN.x0 + WIN.x1) / 2]) rectOn(R, [0, 0, wz], [1, 0, 0], [0, 1, 0], m - 0.025, WIN.y0, m + 0.025, WIN.y1, C.wood, {});
     rectOn(R, [0, 0, wz], [1, 0, 0], [0, 1, 0], WIN.x0, (WIN.y0 + WIN.y1) / 2 - 0.02, WIN.x1, (WIN.y0 + WIN.y1) / 2 + 0.02, C.wood, {});

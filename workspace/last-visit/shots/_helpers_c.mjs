@@ -1,11 +1,11 @@
 // _helpers_c.mjs - Builder C local helpers (S59-S85). Local fallbacks only; never edits lib/, assets/, sets/.
 import { frameSubject } from '../lib/framing.mjs';
-import { keyPath, withHandheld, withSpring } from '../lib/kit2/camera3d.mjs';
+import { keyPath, withHandheld, withSpring, orbitPath, cranePath, dollyPath } from '../lib/kit2/camera3d.mjs';
 import { pondBack, pondFront } from '../sets/pond.mjs';
 import { snowfall, glowAt, rgbaH } from '../lib/world.mjs';
 import { hash } from '../lib/kit2/util.mjs';
 import { step, smooth, lerp, bump, settle, clamp } from '../lib/acting.mjs';
-export { step, smooth, lerp, bump, settle, clamp, frameSubject, keyPath, withHandheld, withSpring, hash, snowfall, glowAt, rgbaH };
+export { orbitPath, cranePath, dollyPath, step, smooth, lerp, bump, settle, clamp, frameSubject, keyPath, withHandheld, withSpring, hash, snowfall, glowAt, rgbaH };
 export const FPS = 30;
 /** camera path from two framing solves (a -> b over [0,dur] s), with light handheld. fs = frameSubject opts */
 export function framed(a, b = null, { dur = 1.5, ease = 'inOut', amp = 0.004, rot = 0.1, seed = 7, W = 540, H = 960 } = {}) {
@@ -90,3 +90,69 @@ export const bodyBox = (out, s, pad = 1.2) => { const pts = []; const { sk, pr }
 // ───────────────────────── time effects ─────────────────────────
 /** hit-stop: freeze shot time for `n` frames after frame f0 (local frames). returns remapped t (s) */
 export const hitStopT = (t, f0, n) => { const f = t * FPS; return f < f0 ? t : f < f0 + n ? f0 / FPS : (f - n) / FPS; };
+
+// ───────────────────────── pond pair staging ─────────────────────────
+export const BX = -0.32, LX = 0.32, PZ = -1.9; // boy / Lily at the pond edge (facing each other along x)
+export const sunSky = (R, el, az = 96) => { R.sky = { ...R.sky, el, az }; };
+/** kneeling boy (both knees) facing +x at position at */
+export const kneel = (k = 1) => ({ legL: { a: 0, k: 1.5 * k, b: 0.04 }, legR: { a: 0, k: 1.5 * k, b: 0.04 }, pelvisY: 0.34 + 0.42 * (1 - k) });
+/** hug pair states. u 0..1 embrace; returns {boy, lily} state fns. gap = chest distance */
+export function hugStates({ cx = 0, z = PZ, u = (t) => 1, shake = (t) => 0, boyFace = () => ({}), lilyFace = () => ({}), boyVisit = () => 0.8, boyExtra = () => ({}) } = {}) {
+  const boy = (t) => { const e = u(t), g = 0.36 - 0.14 * e, bx = cx - g / 2, lx = cx + g / 2, sh = shake(t);
+    return { at: [bx, 0, z], worldYaw: 62, ...kneel(1), lean: 0.1 + 0.14 * e, headPitch: 0.35 * e, headYaw: -10 * e, visit: boyVisit(t), bob: 0.004 * sh,
+      armL: { ikWorld: [lx + 0.1, 0.8 - 0.02 * sh, z + 0.12], pole: [0, -1, 0.6] }, armR: { ikWorld: [lx + 0.1, 0.64, z - 0.12], pole: [0, -1, -0.6] }, hand: { L: 'hold', R: 'hold' }, face: { mouth: 'closed', brow: 0.6, blush: 0.3, blink: 0.9, ...boyFace(t) }, ...boyExtra(t) }; };
+  const lily = (t) => { const e = u(t), g = 0.36 - 0.14 * e, lx = cx + g / 2, bx = cx - g / 2, sh = shake(t);
+    return { at: [lx, 0, z], worldYaw: -62, lean: 0.26 * e, headPitch: 0.3 * e, headYaw: 10 * e, bob: 0.004 * sh,
+      armL: { ikWorld: [bx - 0.04, 0.82, z - 0.2], pole: [0, -1, -0.6] }, armR: { ikWorld: [bx - 0.05, 0.68, z + 0.2], pole: [0, -1, 0.6] }, hand: { L: 'fist', R: 'fist' }, face: { mouth: 'tremble', brow: 1, blush: 0.8, blink: 0.9, ...lilyFace(t) } }; };
+  return { boy, lily };
+}
+/** put the sun on screen: glow + disc at world direction (az, el) is handled by R.sky override; here a warm bloom on top of the frame */
+export function bloom(R, a, col = '#FFF0D0') { if (a <= 0) return; const { ctx, W, H } = R; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(W * 0.5, H * 0.45, 0, W * 0.5, H * 0.45, H * 0.7); g.addColorStop(0, rgbaH(col, 0.8 * a)); g.addColorStop(1, rgbaH(col, 0.15 * a)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+/** barrel/zoom lens punch applied to the canvas after drawing */
+import { lensPunch, applyLensWarp } from '../lib/kit2/camera3d.mjs';
+import { createCanvas } from '../lib/canvas.mjs';
+let _tmp = null;
+export function lensWarp(R, e, { barrelK = 0.3, zoomK = 0.1 } = {}) { if (e <= 0.01) return; const { ctx, W, H } = R; if (!_tmp || _tmp.width !== W) _tmp = createCanvas(W, H); const x = _tmp.getContext('2d'); x.clearRect(0, 0, W, H); x.drawImage(ctx.canvas, 0, 0); applyLensWarp(ctx, _tmp, { barrel: e * barrelK, zoom: 1 + e * zoomK }); }
+export { lensPunch };
+export const lbCurve = (a0, a1, b0, b1, mx = 1.5) => (t) => { const f = t * FPS; return f < a0 ? 0 : f < a1 ? mx * smooth((f - a0) / (a1 - a0)) : f < b0 ? mx : f < b1 ? mx * (1 - smooth((f - b0) / (b1 - b0))) : 0; };
+
+/** foreground OTS Lily (back of head, beanie + pom-pom, braid with red ribbon, red puffer shoulder), drawn flat in screen space, soft. side -1 left / 1 right. size ~ head width as fraction of W */
+export function lilyOTS(R, { side = -1, size = 0.5, y = 0.72, blur = 5, sway = 0, rim = '#FFB347' } = {}) {
+  const { ctx, W, H } = R, hw = W * size, cx = side < 0 ? W * 0.02 : W * 0.98, cy = H * y, t = R.t;
+  ctx.save(); ctx.filter = `blur(${(blur * W / 540).toFixed(1)}px)`;
+  // shoulder / puffer
+  ctx.fillStyle = '#C21F36'; ctx.beginPath(); ctx.ellipse(cx + side * hw * 0.1, cy + hw * 1.1, hw * 1.35, hw * 0.75, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#8F1426'; ctx.lineWidth = W * 0.004; for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.ellipse(cx + side * hw * 0.1, cy + hw * (0.75 + i * 0.28), hw * 1.25, hw * 0.1, 0, 0, Math.PI); ctx.stroke(); }
+  // cream collar
+  ctx.fillStyle = '#F2E6CF'; ctx.beginPath(); ctx.ellipse(cx, cy + hw * 0.62, hw * 0.55, hw * 0.2, 0, 0, 7); ctx.fill();
+  // hair + head
+  ctx.fillStyle = '#181012'; ctx.beginPath(); ctx.ellipse(cx, cy, hw * 0.62, hw * 0.66, 0, 0, 7); ctx.fill();
+  // braid
+  const bx = cx - side * hw * 0.55, sw = Math.sin(t * 1.7) * hw * 0.04 + sway * hw; ctx.fillStyle = '#201418';
+  for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(bx + sw * i * 0.3, cy + hw * (0.1 + i * 0.22), hw * 0.13, hw * 0.13, 0, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#D7263D'; ctx.beginPath(); ctx.ellipse(bx + sw * 1.4, cy + hw * 1.22, hw * 0.14, hw * 0.07, 0, 0, 7); ctx.fill();
+  // beanie + pom
+  ctx.fillStyle = '#F2E6CF'; ctx.beginPath(); ctx.ellipse(cx, cy - hw * 0.28, hw * 0.64, hw * 0.46, 0, Math.PI, 0); ctx.fill(); ctx.fillRect(cx - hw * 0.64, cy - hw * 0.3, hw * 1.28, hw * 0.14);
+  ctx.beginPath(); ctx.arc(cx + sway * hw, cy - hw * 0.78, hw * 0.2, 0, 7); ctx.fill();
+  // warm rim on the sun side
+  ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = rgbaH(rim, 0.55); ctx.lineWidth = W * 0.01; ctx.beginPath(); ctx.ellipse(cx, cy, hw * 0.63, hw * 0.67, 0, -Math.PI * 0.9, -Math.PI * 0.1); ctx.stroke();
+  ctx.filter = 'none'; ctx.restore();
+}
+
+/** robust ground print (no behind-camera basis): kind 'lily' star tread (stays) or 'boy' (big, glassy; k = melt 0..1 remaining). L = length m; yaw deg (0 = toward +z, 90 = toward +x). */
+export function stampPrint(R, { x, z, yaw = 90, L = 0.19, foot = 'L', k = 1, amber = 0, kind = 'lily', detail = 1 }) {
+  const { ctx, cam } = R; if (k <= 0.02) return; const e = 0.12 * L + 0.02;
+  const O = cam.project(x, 0.004, z); if (!O.visible || O.x < -300 || O.x > R.W + 300 || O.y < -200 || O.y > R.H + 300) return;
+  const yr = yaw * Math.PI / 180, fx = Math.sin(yr), fz = Math.cos(yr), sx = Math.cos(yr), sz = -Math.sin(yr);
+  const F = cam.project(x + fx * e, 0.004, z + fz * e), S = cam.project(x + sx * e, 0.004, z + sz * e); if (!F.visible || !S.visible) return;
+  const a = [(F.x - O.x) / e, (F.y - O.y) / e], b = [(S.x - O.x) / e, (S.y - O.y) / e], sg = foot === 'L' ? -1 : 1;
+  ctx.save(); ctx.setTransform(a[0], a[1], b[0], b[1], O.x, O.y); ctx.scale(L * k, L * k);
+  const sole = (dx, dy, s = 1) => { ctx.beginPath(); ctx.ellipse(-0.3 * s + dx, dy, 0.2 * s, 0.17 * s, 0, 0, 7); ctx.ellipse(0.22 * s + dx, dy + 0.01 * sg, 0.3 * s, 0.2 * s, 0, 0, 7); };
+  ctx.fillStyle = 'rgba(40,60,130,0.28)'; sole(0.05, 0.05, 1.12); ctx.fill();                       // pressed-in shadow rim
+  ctx.fillStyle = kind === 'boy' ? '#B4CBE8' : '#9DB6DA'; sole(0, 0); ctx.fill();               // bowl
+  ctx.fillStyle = 'rgba(255,255,255,0.55)'; sole(0.03, -0.045, 0.96); ctx.fill();                  // lit lip
+  ctx.fillStyle = kind === 'boy' ? '#AFC6E4' : '#8FA8D0'; sole(-0.015, 0.02, 0.9); ctx.fill();
+  if (kind === 'lily' && detail) { ctx.strokeStyle = 'rgba(60,80,150,0.65)'; ctx.lineWidth = 0.035; ctx.lineCap = 'round'; for (const cx of [-0.3, 0.26]) for (let i = 0; i < 5; i++) { const an = (i / 5) * Math.PI * 2, r1 = 0.04, r2 = 0.13; ctx.beginPath(); ctx.moveTo(cx + Math.cos(an) * r1, Math.sin(an) * r1 * 0.9); ctx.lineTo(cx + Math.cos(an) * r2, Math.sin(an) * r2 * 0.9); ctx.stroke(); } ctx.fillStyle = 'rgba(255,255,255,0.5)'; for (let i = 0; i < 8; i++) { ctx.fillRect(-0.45 + i * 0.12, -0.2 + ((i * 37) % 5) * 0.08, 0.03, 0.03); } }
+  if (amber > 0) { ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(255,170,70,${0.6 * amber})`; sole(0, 0, 1.05); ctx.fill(); }
+  ctx.restore();
+}

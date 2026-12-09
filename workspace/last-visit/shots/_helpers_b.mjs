@@ -55,13 +55,13 @@ export function pairWalk({ pts, speed = 1.15, t0 = 0, side = 1, gap = 0.42, behi
 }
 
 /** kid run along a polyline: view-aware run cycle (kind 'run'), snow-kick tilt, arms pump. returns state fn */
-export function kidRun(spec, pts, { t0 = 0, speed = 3.0, ramp = 0.2, extra = () => ({}), startD = 0 } = {}) {
+export function kidRun(spec, pts, { t0 = 0, speed = 3.0, ramp = 0.2, extra = () => ({}), startD = 0, yawBias = 0 } = {}) {
   const pa = alongPath(pts);
   return (t) => {
     const tt = t - t0, d = startD + clamp(tt, 0, 99) * speed, o = pa.at(d);
     const k = clamp(tt / ramp), ph = gaitPhase(spec, 'run', speed, Math.max(0, tt));
     const w = walkPose(spec, ph, speed, 'run');
-    return { ...w, ...extra(t), at: [o.x, 0, o.z], worldYaw: o.yaw, moving: true, lean: (w.lean || 0) * smooth(k) + 0.03 };
+    return { ...w, ...extra(t), at: [o.x, 0, o.z], worldYaw: o.yaw + yawBias, moving: true, lean: (w.lean || 0) * smooth(k) + 0.03 };
   };
 }
 
@@ -98,7 +98,7 @@ export function dogFront(R, x, y, z, o = {}) {
       c.fillStyle = '#241510'; c.beginPath(); c.ellipse(ex + lx * 0.012, ey + ly * 0.012, 0.018, 0.022, 0, 0, 7); c.fill();
       c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(ex + lx * 0.012 - 0.007, ey + ly * 0.012 + 0.008, 0.007, 0, 7); c.fill();
       // brow lift (worry)
-      c.strokeStyle = shade(TAN, 0.6); c.lineWidth = 0.006; c.beginPath(); c.moveTo(ex - sd * 0.03, ey + 0.05 + 0.012 * (o.brow || 0)); c.lineTo(ex + sd * 0.03, ey + 0.05 + 0.03 * (o.brow || 0)); c.stroke();
+      c.strokeStyle = shade(TAN, 0.6); c.lineWidth = 0.006; c.beginPath(); c.moveTo(ex - sd * 0.03, ey + 0.05 + 0.03 * (o.brow || 0)); c.lineTo(ex + sd * 0.03, ey + 0.05 + 0.005 * (o.brow || 0)); c.stroke();
     }
     c.fillStyle = '#1B1210'; c.beginPath(); c.ellipse(0, 0.395, 0.032, 0.022, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,0.7)'; c.beginPath(); c.ellipse(-0.01, 0.402, 0.008, 0.004, 0, 0, 7); c.fill();
     if (eyeOnly < 1) { // mouth: small quivering line under the nose
@@ -172,3 +172,47 @@ export function emberBurst(R, cx, cy, k, { n = 26, spread = 0.12, rise = 0.25, s
 }
 /** foreground soft occluder: out-of-focus dark-ish shapes along an edge (blurred) */
 export function fgBlob(R, { x, y, w, h, col = '#2A2438', a = 0.85, blur = 8, shape = 'ellipse', rot = 0 }) { const { ctx } = R; ctx.save(); ctx.filter = `blur(${blur}px)`; ctx.globalAlpha = a; ctx.fillStyle = col; ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); if (shape === 'ellipse') ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, 7); else ctx.roundRect(-w / 2, -h / 2, w, h, Math.min(w, h) * 0.3); ctx.fill(); ctx.restore(); }
+
+/** dark opening in the lattice skirt (Biscuit's hiding gap) drawn over houseExtScene's skirt at its world position (HX porchZ -2.6 => lattice plane z=-1.68) */
+export function porchGap(R, { x0 = -0.55, x1 = 0.55, y1 = 0.47, z = -1.675 } = {}) {
+  rectOn(R, [0, 0, z], [1, 0, 0], [0, 1, 0], x0, 0.0, x1, y1, '#0E0C18', {});
+  const p0 = R.cam.project(x0, 0, z), p1 = R.cam.project(x1, y1, z); if (!p0.visible) return;
+  const c = R.ctx, g = c.createLinearGradient(0, p1.y, 0, p0.y); g.addColorStop(0, 'rgba(60,50,80,0.5)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(p0.x, p1.y, p1.x - p0.x, p0.y - p1.y);
+}
+/** hand-cut name chip that pops in (scale settle) above a world point */
+export function nameChip(R, text, x, y, z, t0, { size = 0.2 } = {}) {
+  const k = settle(R.t, t0, { freq: 3.6, zeta: 0.42 }); if (R.t < t0) return;
+  plane(R, x, y, z, (c) => { c.scale(k, k); c.font = `bold ${size}px "LV Latin", "LV Devanagari"`; const w = c.measureText(text).width; c.beginPath(); c.roundRect(-w / 2 - 0.08, -size * 0.25, w + 0.16, size * 1.1, 0.06); c.fillStyle = '#FFF1D6'; c.fill(); c.strokeStyle = '#FFB347'; c.lineWidth = 0.022; c.stroke(); c.save(); c.translate(0, 0.0); c.scale(1, -1); c.textAlign = 'center'; c.fillStyle = '#5A3A22'; c.fillText(text, 0, 0); c.restore(); });
+}
+/** doubled snow tufts / clumps along the bottom corners (foreground occluders, soft) */
+export function snowTufts(R, a = 0.95, blur = 5) { fgBlob(R, { x: R.W * 0.06, y: R.H * 1.0, w: R.W * 0.4, h: R.H * 0.1, col: '#F2F8FF', a, blur }); fgBlob(R, { x: R.W * 0.95, y: R.H * 0.99, w: R.W * 0.36, h: R.H * 0.09, col: '#E4EEFA', a, blur }); }
+
+/** snow kicked up at each footfall (prints list {x,z,t0}): tiny white puffs thrown back and up, with gravity. dirX/dirZ = travel direction (puffs fly opposite). */
+export function snowKick(R, list, { dirX = 1, dirZ = 0, life = 0.55, n = 7, size = 0.05, up = 1.1, back = 0.9 } = {}) {
+  const { ctx, cam, t } = R; ctx.save();
+  for (const p of list) { const age = t - p.t0; if (age < 0 || age > life) continue;
+    for (let i = 0; i < n; i++) { const h1 = hash(i, Math.round(p.t0 * 100), 1), h2 = hash(i, Math.round(p.t0 * 100), 2), vx = -dirX * back * (0.4 + h1), vz = -dirZ * back * (0.4 + h1), vy = up * (0.5 + h2);
+      const x = p.x + vx * age + (h2 - 0.5) * 0.2, z = p.z + vz * age + (h1 - 0.5) * 0.12, y = 0.03 + vy * age - 3.2 * age * age; if (y < 0) continue;
+      const q = cam.project(x, y, z); if (!q.visible) continue; const a = (1 - age / life) * 0.9, r = Math.max(1, q.scale * size * (0.6 + h1) * (1 - 0.3 * age / life));
+      ctx.globalAlpha = a; ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 7); ctx.fill(); ctx.globalAlpha = a * 0.4; ctx.fillStyle = '#BFD4EE'; ctx.beginPath(); ctx.arc(q.x + r * 0.3, q.y + r * 0.3, r * 1.4, 0, 7); ctx.fill(); } }
+  ctx.restore();
+}
+
+/** soft rose-gold bokeh backdrop for CUs (no geometry): sky gradient from R.sky, dark soft pine/tree masses low, snow floor, light discs */
+export function bokehBG(R, { sun = [0.5, 0.25], cold = 0, floor = 0.78, discs = 14, seed = 5, trees = true } = {}) {
+  const { ctx, W, H, sky } = R, k = (c) => (cold ? mixc(c, '#7C93A8', cold * 0.75) : c);
+  const g = ctx.createLinearGradient(0, 0, 0, H * floor); g.addColorStop(0, k(sky.top)); g.addColorStop(0.55, k(sky.mid)); g.addColorStop(1, k(sky.hor)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const sg = ctx.createRadialGradient(W * sun[0], H * sun[1], 0, W * sun[0], H * sun[1], W * 0.8); sg.addColorStop(0, rgbaH(sky.key, 0.7)); sg.addColorStop(1, rgbaH(sky.key, 0)); ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+  if (trees) { ctx.save(); ctx.filter = `blur(${Math.round(W * 0.018)}px)`; ctx.fillStyle = k('#4D4A7A'); for (let i = 0; i < 9; i++) { const x = (i / 8) * W * 1.1 - W * 0.05, h = H * (0.1 + 0.12 * hash(seed, i)); ctx.beginPath(); ctx.moveTo(x - W * 0.08, H * floor); ctx.lineTo(x, H * floor - h); ctx.lineTo(x + W * 0.08, H * floor); ctx.fill(); } ctx.restore(); }
+  const sn = ctx.createLinearGradient(0, H * floor, 0, H); sn.addColorStop(0, k(mixc(sky.snowLit, sky.hor, 0.35))); sn.addColorStop(1, k(sky.snowShade)); ctx.fillStyle = sn; ctx.fillRect(0, H * floor, W, H);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.filter = `blur(${Math.round(W * 0.01)}px)`; for (let i = 0; i < discs; i++) { const x = hash(seed, i, 1) * W, y = hash(seed, i, 2) * H * floor, r = W * (0.025 + 0.04 * hash(seed, i, 3)); ctx.fillStyle = rgbaH(sky.key, 0.1 + 0.12 * hash(seed, i, 4)); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); } ctx.restore();
+}
+/** cold flashback stills (2-frame memory flashes): kind 'crack' | 'hand' | 'water' */
+export function memoryFlash(R, kind, a = 1) {
+  const { ctx, W, H, t } = R; ctx.save(); ctx.globalAlpha = a;
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#9FB4CC'); g.addColorStop(1, '#3E546E'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  if (kind === 'crack') { ctx.strokeStyle = '#E8F2FC'; ctx.lineCap = 'round'; for (let i = 0; i < 26; i++) { let x = W * 0.5, y = H * 0.55, ang = hash(i, 1) * 6.28; ctx.lineWidth = 3 - (i % 3); ctx.beginPath(); ctx.moveTo(x, y); for (let k = 0; k < 6; k++) { ang += (hash(i, k, 2) - 0.5) * 1.1; x += Math.cos(ang) * W * 0.12; y += Math.sin(ang) * W * 0.12; ctx.lineTo(x, y); } ctx.stroke(); } }
+  if (kind === 'hand') { ctx.fillStyle = '#1F5F6B'; ctx.beginPath(); ctx.roundRect(W * 0.1, H * 0.5, W * 0.45, H * 0.14, 30); ctx.fill(); ctx.fillStyle = '#2E7480'; ctx.beginPath(); ctx.ellipse(W * 0.62, H * 0.56, W * 0.12, W * 0.09, 0.1, 0, 7); ctx.fill(); for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.roundRect(W * 0.68 + i * 6, H * 0.5 + i * W * 0.04, W * 0.2, W * 0.035, 12); ctx.fill(); } }
+  if (kind === 'water') { ctx.fillStyle = '#080B16'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = 'rgba(160,190,230,0.5)'; ctx.lineWidth = 2; for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.ellipse(W / 2, H * 0.5, W * 0.1 * i, W * 0.04 * i, 0, 0, 7); ctx.stroke(); } }
+  ctx.restore();
+}

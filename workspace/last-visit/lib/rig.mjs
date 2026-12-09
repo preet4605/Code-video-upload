@@ -295,14 +295,14 @@ export function drawFace(g, F) {
   const bl = (F.blush ?? 0.35);
   if (bl > 0.01 && !profile) for (const sd of [-1, 1]) { const cx = fx + sd * eyeSep * 1.3, cy = fy + er * 2.45, rr = er * 1.25 * Math.max(0.5, wsq); const gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr); gr.addColorStop(0, `rgba(238,104,110,${Math.min(0.75, bl * 0.62)})`); gr.addColorStop(1, 'rgba(238,104,110,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(cx, cy, rr, rr * 0.7, 0, 0, 7); ctx.fill(); }
   // nose
-  const nx = fx + sn * rx * 0.28, ny = fy + er * 1.75;
+  const nx = fx + sn * rx * 0.28, ny = fy + Math.min(er * 1.75, ry * 0.3);
   if (profile) { ctx.beginPath(); ctx.ellipse((sn > 0 ? 1 : -1) * rx * 1.0, ny, rx * 0.13, rx * 0.11, 0, 0, 7); ctx.fillStyle = C.skin; ctx.fill(); ctx.strokeStyle = shade(C.skin, 0.8); ctx.lineWidth = Math.max(0.8, s * 0.004); ctx.stroke(); }
   else { ctx.beginPath(); ctx.ellipse(nx, ny, rx * 0.1 * wsq + 0.7, rx * 0.07, 0, 0, 7); ctx.fillStyle = shade(C.skin, 0.8); ctx.fill(); ctx.beginPath(); ctx.ellipse(nx - rx * 0.02, ny - rx * 0.025, rx * 0.04 * wsq + 0.4, rx * 0.025, 0, 0, 7); ctx.fillStyle = 'rgba(255,240,225,0.55)'; ctx.fill(); }
   // mouth: continuous smile/open parameters
   const M = F.mouth, named = { closed: [0.05, 0, 1], smile: [0.65, 0, 1], grin: [1, 0.62, 1.2], smallO: [-0.05, 0.55, 0.36], bigO: [-0.1, 1, 0.62], frown: [-0.7, 0, 1], tremble: [-0.25, 0.1, 1], whimper: [-0.75, 0.45, 0.95], laugh: [1, 1, 1.15] };
   const nm = Array.isArray(M) ? (M[2] < 0.5 ? M[0] : M[1]) : M, nv = named[nm] || named.closed;
   const sm = F.smile ?? nv[0], op = F.open ?? nv[1], wd = F.mouthW ?? nv[2];
-  const mx = profile ? (sn > 0 ? 1 : -1) * rx * 0.55 : fx + sn * rx * 0.25, my = fy + er * 3.55, mw = rx * 0.27 * (profile ? 0.5 : wsq * 0.5 + 0.5) * wd;
+  const mx = profile ? (sn > 0 ? 1 : -1) * rx * 0.55 : fx + sn * rx * 0.25, my = fy + Math.min(er * 3.55, ry * 0.6), mw = rx * 0.27 * (profile ? 0.5 : wsq * 0.5 + 0.5) * wd;
   const lip = '#A8454E', inside = '#6E1E2C';
   const cy0 = my - sm * er * 0.55, ymid = cy0 + Math.max(0, sm) * er * 1.25 - Math.min(0, sm) * er * 0.9;
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';

@@ -93,3 +93,17 @@ export function pondFront(R, o = {}) {
     for (const [dx, a] of [[0, 0.75], [0.012, 0.35]]) plane(R, x + dx, 0, z + (i % 4) * 0.12, (c) => { c.globalAlpha = a; c.strokeStyle = shade('#7A6E58', 0.9 + 0.2 * hash(8, i)); c.lineWidth = 0.011; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(bend * 0.25 + sway, h * 0.6, bend + sway * 2, h); c.stroke(); c.strokeStyle = '#EEF5FB'; c.lineWidth = 0.006; c.beginPath(); c.moveTo(bend * 0.6 + sway, h * 0.78); c.quadraticCurveTo(bend * 0.8 + sway, h * 0.9, bend + sway * 2, h); c.stroke(); c.globalAlpha = 1; });
   }
 }
+
+/** miniature Mirror Pond painted inside a window wipe (S10): q = {x,y,r(px radius),scale}. Sky band, far shore + village lights, ice with reflection, memorial stake with a candle, falling snow. */
+export function windowPond(ctx, q, t = 0) {
+  const r = q.r, x0 = q.x - r, y0 = q.y - r, hz = q.y - r * 0.1;
+  const g = ctx.createLinearGradient(0, y0, 0, hz); g.addColorStop(0, '#6A7CB8'); g.addColorStop(0.6, '#E8928A'); g.addColorStop(1, '#FFC7A0'); ctx.fillStyle = g; ctx.fillRect(x0, y0, r * 2, hz - y0);
+  ctx.fillStyle = '#7A74B4'; ctx.beginPath(); ctx.moveTo(x0, hz); ctx.lineTo(x0, hz - r * 0.22); ctx.quadraticCurveTo(q.x - r * 0.3, hz - r * 0.42, q.x + r * 0.1, hz - r * 0.2); ctx.quadraticCurveTo(q.x + r * 0.6, hz - r * 0.38, x0 + r * 2, hz - r * 0.15); ctx.lineTo(x0 + r * 2, hz); ctx.fill();
+  for (let i = 0; i < 7; i++) { ctx.fillStyle = '#FFC878'; ctx.fillRect(q.x - r * 0.8 + i * r * 0.25, hz - r * 0.12 - (i % 3) * r * 0.05, r * 0.05, r * 0.05); }
+  const ig = ctx.createLinearGradient(0, hz, 0, q.y + r); ig.addColorStop(0, '#F4B6A0'); ig.addColorStop(0.5, '#8F8CC4'); ig.addColorStop(1, '#5B6FA6'); ctx.fillStyle = ig; ctx.fillRect(x0, hz, r * 2, q.y + r - hz);
+  ctx.fillStyle = '#2D4F63'; for (const [dx, h] of [[-0.55, 0.5], [-0.35, 0.35], [0.6, 0.45]]) { ctx.beginPath(); ctx.moveTo(q.x + dx * r - r * 0.1, hz); ctx.lineTo(q.x + dx * r, hz - r * h); ctx.lineTo(q.x + dx * r + r * 0.1, hz); ctx.fill(); ctx.globalAlpha = 0.3; ctx.beginPath(); ctx.moveTo(q.x + dx * r - r * 0.1, hz); ctx.lineTo(q.x + dx * r, hz + r * h * 0.8); ctx.lineTo(q.x + dx * r + r * 0.1, hz); ctx.fill(); ctx.globalAlpha = 1; }
+  // memorial stake, scarf, candle glow
+  const mx = q.x - r * 0.15, my = hz + r * 0.02; ctx.fillStyle = '#6A4A38'; ctx.fillRect(mx - r * 0.015, my - r * 0.3, r * 0.03, r * 0.3); ctx.fillStyle = '#E3A21A'; ctx.fillRect(mx - r * 0.05, my - r * 0.24, r * 0.1, r * 0.04); ctx.fillRect(mx + r * 0.02, my - r * 0.22, r * 0.03, r * 0.12);
+  const gl = ctx.createRadialGradient(mx + r * 0.08, my - r * 0.03, 0, mx + r * 0.08, my - r * 0.03, r * 0.22); gl.addColorStop(0, 'rgba(255,190,90,0.95)'); gl.addColorStop(1, 'rgba(255,190,90,0)'); ctx.fillStyle = gl; ctx.fillRect(mx - r * 0.2, my - r * 0.3, r * 0.6, r * 0.5);
+  ctx.fillStyle = '#fff'; for (let i = 0; i < 12; i++) { ctx.globalAlpha = 0.8; ctx.fillRect(x0 + ((i * 53 + t * 40) % (r * 2)), y0 + ((i * 37 + t * 70) % (r * 2)), 2, 2); } ctx.globalAlpha = 1;
+}

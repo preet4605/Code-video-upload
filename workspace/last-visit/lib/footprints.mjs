@@ -7,29 +7,36 @@
  * walkPrints(pts, {t0, speed, who, step}) -> list of prints along a polyline (alternating feet, one per step).
  */
 import { shade } from './rig.mjs';
-const SIZE = { boy: 0.27, visitor: 0.3, lily: 0.19 };
-export function footprints(R, list, { y = 0, ghost = 0, now = R.t, snow = R.sky.snowShade, lit = R.sky.snowLit } = {}) {
+const SIZE = { boy: 0.34, visitor: 0.38, lily: 0.24 };
+export function footprints(R, list, { y = 0, ghost = 0, now = R.t, snow = R.sky.snowShade, lit = R.sky.snowLit, life = 0.9, scale = 1 } = {}) {
+  // Each print is a pressed-in sole: blue-shadowed core (gradient), light lip on the lit side, crisp tread. Melting prints (boy/visitor): form with a sparkle,
+  // glass over, then SOFTEN and FILL (core fades and shrinks, lip flattens to snow colour, steam) over `life` seconds. Lily's prints stay.
   const { ctx, cam } = R;
   for (const p of list) {
     const age = now - p.t0; if (age < 0) continue;
-    const L = SIZE[p.who] || 0.25, melts = p.who !== 'lily';
-    let k = 1, glass = 0, sparkle = 0, steam = 0;
-    if (melts) { if (age > 0.5 && !ghost) continue; k = age < 0.18 ? 1 : Math.max(0, 1 - (age - 0.18) / 0.32); glass = Math.min(1, age / 0.18); sparkle = age < 0.14 ? 1 - age / 0.14 : 0; steam = age > 0.15 && age < 0.5 ? 1 - Math.abs(age - 0.32) / 0.17 : 0; if (ghost) { k = 1; } }
+    const L = (SIZE[p.who] || 0.25) * scale, melts = p.who !== 'lily';
+    let fill = 1, glass = 0, sparkle = 0, steam = 0, soft = 0;
+    if (melts) { if (age > life && !ghost) continue; const u = Math.max(0, (age - life * 0.3) / (life * 0.7)); fill = ghost ? 1 : 1 - u; soft = Math.min(1, u); glass = Math.min(1, age / 0.2); sparkle = age < 0.16 ? 1 - age / 0.16 : 0; steam = age > 0.18 && age < life ? Math.sin(Math.PI * Math.min(1, (age - 0.18) / (life - 0.18))) : 0; }
     const yawR = (p.yaw || 0) * Math.PI / 180, s = Math.sin(yawR), c = Math.cos(yawR);
-    const O = cam.project(p.x, y + 0.005, p.z); if (!O.visible || O.x < -80 || O.x > R.W + 80 || O.y < -40 || O.y > R.H + 80) continue;
-    const A = cam.project(p.x + s, y + 0.005, p.z + c), B = cam.project(p.x + c, y + 0.005, p.z - s);
-    ctx.save(); ctx.setTransform(A.x - O.x, A.y - O.y, B.x - O.x, B.y - O.y, O.x, O.y);
-    const sign = p.foot === 'L' ? -1 : 1, kk = melts ? Math.max(0.05, k) : 1, a = ghost ? 0.55 : 1;
-    ctx.scale(L * kk, L * kk);
-    // sole: heel + ball blobs, pressed-in (shadow side) with a lit lower lip
-    const sole = (dx, dy) => { ctx.beginPath(); ctx.ellipse(-0.28 + dx, sign * 0.0 + dy, 0.2, 0.15, 0, 0, 7); ctx.ellipse(0.28 + dx, sign * 0.02 + dy, 0.28, 0.18, 0, 0, 7); };
-    ctx.globalAlpha = 0.85 * a; sole(0.0, 0.0); ctx.fillStyle = ghost ? 'rgba(255,170,70,0.5)' : shade('#8FA8D0', 0.9 + glass * 0.1); ctx.fill();
-    ctx.globalAlpha = 0.7 * a; sole(0.03, -0.035); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fill(); sole(-0.02, 0.035); ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = 'rgba(60,80,150,0.18)'; ctx.fill();
-    if (p.who === 'lily') { ctx.strokeStyle = 'rgba(70,90,150,0.5)'; ctx.lineWidth = 0.035; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(0.28, 0.02); ctx.lineTo(0.28 + Math.cos(i * 2.09) * 0.14, 0.02 + Math.sin(i * 2.09) * 0.1); ctx.stroke(); } }
-    if (glass > 0.6 && melts) { ctx.globalAlpha = 0.5 * glass * k; sole(0, 0); ctx.fillStyle = 'rgba(210,235,255,0.7)'; ctx.fill(); }
+    const O = cam.project(p.x, y + 0.004, p.z); if (!O.visible || O.x < -120 || O.x > R.W + 120 || O.y < -60 || O.y > R.H + 120) continue;
+    const A = cam.project(p.x + s, y + 0.004, p.z + c), B = cam.project(p.x + c, y + 0.004, p.z - s);
+    const sign = p.foot === 'L' ? -1 : 1, a = ghost ? 0.6 : 1, grow = Math.min(1, 0.55 + age / 0.12 * 0.45);
+    ctx.save(); ctx.setTransform(A.x - O.x, A.y - O.y, B.x - O.x, B.y - O.y, O.x, O.y); ctx.scale(L * grow, L * grow);
+    const sole = (dx, dy, k = 1) => { ctx.beginPath(); ctx.ellipse(-0.3 + dx, sign * 0.0 + dy, 0.2 * k, 0.16 * k, 0, 0, 7); ctx.ellipse(0.26 + dx, sign * 0.02 + dy, 0.3 * k, 0.2 * k, 0, 0, 7); ctx.rect(-0.3 + dx, -0.1 * k + dy, 0.56, 0.2 * k); };
+    // 1. lit lip on the sun side (snow pushed up) and soft outer shadow
+    ctx.globalAlpha = (0.9 - 0.7 * soft) * a; sole(0.035, -0.045, 1.12); ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.fill();
+    ctx.globalAlpha = (0.75 * fill + 0.1) * a; sole(0, 0, 1.08); ctx.fillStyle = ghost ? 'rgba(255,170,70,0.55)' : 'rgba(86,112,176,0.55)'; ctx.fill();
+    // 2. deep blue core (the pressed depression) - shrinks as it fills
+    const kk = Math.max(0.15, 1 - 0.55 * soft); ctx.globalAlpha = Math.min(1, fill * 1.15) * a; sole(0, 0.0, kk);
+    const gr = ctx.createLinearGradient(0, -0.25, 0, 0.25); gr.addColorStop(0, ghost ? 'rgba(255,190,90,0.9)' : '#3F5E9E'); gr.addColorStop(1, ghost ? 'rgba(255,150,60,0.9)' : '#6F8FCB'); ctx.fillStyle = gr; ctx.fill();
+    // 3. tread / heel line so it reads as a boot print
+    if (fill > 0.4) { ctx.globalAlpha = 0.55 * fill * a; ctx.strokeStyle = 'rgba(210,230,255,0.9)'; ctx.lineWidth = 0.025; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(0.1 + i * 0.07, -0.12); ctx.lineTo(0.1 + i * 0.07, 0.12); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(-0.42, 0); ctx.lineTo(-0.2, 0); ctx.stroke(); }
+    // 4. glass sheen as it melts
+    if (melts && glass > 0.5) { ctx.globalAlpha = 0.45 * glass * fill * a; sole(-0.02, -0.02, 0.9); ctx.fillStyle = 'rgba(225,242,255,0.8)'; ctx.fill(); }
+    if (p.who === 'lily') { ctx.globalAlpha = 0.55; ctx.strokeStyle = 'rgba(40,60,130,0.6)'; ctx.lineWidth = 0.035; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(0.28, 0.02); ctx.lineTo(0.28 + Math.cos(i * 2.09) * 0.14, 0.02 + Math.sin(i * 2.09) * 0.1); ctx.stroke(); } }
     ctx.restore();
-    if (sparkle > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const r = Math.max(2, O.scale * 0.09) * (0.6 + sparkle); ctx.fillStyle = `rgba(255,250,235,${sparkle})`; ctx.fillRect(O.x - r, O.y - r * 0.18, r * 2, r * 0.36); ctx.fillRect(O.x - r * 0.18, O.y - r, r * 0.36, r * 2); ctx.restore(); }
-    if (steam > 0) { ctx.save(); const g = ctx.createRadialGradient(O.x, O.y - O.scale * 0.1, 0, O.x, O.y - O.scale * 0.1, O.scale * 0.25); g.addColorStop(0, `rgba(255,255,255,${0.35 * steam})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(O.x - O.scale * 0.3, O.y - O.scale * 0.4, O.scale * 0.6, O.scale * 0.5); ctx.restore(); }
+    if (sparkle > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const r = Math.max(3, Math.min(O.scale * 0.05, 26)) * (0.6 + sparkle); ctx.fillStyle = `rgba(255,250,235,${sparkle})`; ctx.fillRect(O.x - r, O.y - r * 0.14, r * 2, r * 0.28); ctx.fillRect(O.x - r * 0.14, O.y - r, r * 0.28, r * 2); ctx.restore(); }
+    if (steam > 0) { ctx.save(); const rr = O.scale * 0.3, cy = O.y - O.scale * 0.12 - steam * O.scale * 0.1; const g = ctx.createRadialGradient(O.x, cy, 0, O.x, cy, rr); g.addColorStop(0, `rgba(255,255,255,${0.5 * steam})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(O.x - rr, cy - rr, rr * 2, rr * 2); ctx.restore(); }
   }
 }
 export function walkPrints(pts, { t0 = 0, speed = 1, who = 'boy', step = 0.5 } = {}) {

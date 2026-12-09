@@ -3,10 +3,10 @@
 import fs from 'node:fs';
 import { createCanvas } from '../lib/canvas.mjs';
 import { createCompositor } from '../lib/compositor.mjs';
-import { loadShots } from '../shots/index.mjs';
+import { TABLE, shotFile } from '../shots/index.mjs';
 const a = process.argv.slice(2); const get = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 const id = a[0], W = +get('--W', 360), H = Math.round(W * 16 / 9), cols = +get('--cols', 5);
-const all = await loadShots(); const shot = all.find((s) => s.meta.id === id);
+const row = TABLE.find((r) => r.id === id), mod = await import(shotFile(id)); const shot = { meta: { ...row, start: row.start_frame, end: row.end_frame, frames: row.frames, ...(mod.meta || {}) }, render: mod.render }; const all = [shot];
 const frames = (a[1] && !a[1].startsWith('--') ? a[1] : '0').split(',').map(Number).map((f) => Math.min(f, shot.meta.frames - 1));
 const comp = createCompositor({ shots: all, W: 540, H: 960, draft: true });
 const rows = Math.ceil(frames.length / cols), sheet = createCanvas(cols * W, rows * H), sx = sheet.getContext('2d');

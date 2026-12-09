@@ -72,7 +72,7 @@ export function streetScene(R, o = {}) {
   drawSky(ctx, W, H, hy, sky, cam, { seed: 7 });
   const hz = (c, z) => mixc(c, mixc(sky.hor, sky.mid, 0.3), haze(R, z));
   plane(R, 0, 0, -120, (c) => { paper(c, [[-250, 0], [-250, 22], [-140, 36], [-40, 24], [60, 44], [170, 28], [250, 34], [250, 0]], hz('#7A74B4', -120), { shadow: 0, edge: false }); });
-  groundSnow(R, { y: 0, zNear: 8, zFar: -110, lit: sky.snowLit, shd: sky.snowShade, drifts: 30, seed: 8, area: [-9, 9, -50, 6], glints: 50 });
+  groundSnow(R, { y: 0, zNear: 60, zFar: -110, lit: sky.snowLit, shd: sky.snowShade, drifts: 30, seed: 8, area: [-9, 9, -50, 6], glints: 50 });
   // ruts
   for (const dx of [-0.9, 0.9]) { const a = cam.project(dx, 0.01, 6), b = cam.project(dx, 0.01, -60); ctx.strokeStyle = rgbaH(sky.snowShade, 0.55); ctx.lineWidth = Math.max(1, a.scale * 0.1); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
   // houses left and right (far first)

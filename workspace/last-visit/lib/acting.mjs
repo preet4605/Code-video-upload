@@ -43,3 +43,12 @@ export function pathWalker(spec, pts, { t0 = 0, speed = 1.2, kind = 'walk', y = 
 }
 /** head turn toward world point from a character at `at` facing `worldYaw`: returns headYaw degrees (clamped) */
 export function lookYaw(at, worldYaw, target, max = 70) { const d = Math.atan2(target[0] - at[0], target[1] - at[2]) * 180 / Math.PI; let r = d - worldYaw; r = ((r + 540) % 360) - 180; return clamp(r, -max, max); }
+
+/** idle acting so nobody is a mannequin: weight shift, head turns/tilts, small arm gestures (period ~1.7 s so every 1 s window changes). seed de-syncs characters.
+ *  fidget(t, seed, { arms: true, k: 1 }) -> pose fields; spread FIRST so shot-specific poses override. arms:false leaves the arms to the shot (IK, table). */
+export function fidget(t, seed = 0, { arms = true, k = 1, head = 1 } = {}) {
+  const w = (f, p) => Math.sin(t * f + seed * 2.3 + p);
+  const o = { lean: 0.035 * k * w(2.4, 0), sideLean: 0.03 * k * w(1.9, 1), headYaw: 13 * head * k * w(2.0, 0.5), headRoll: 0.07 * head * k * w(2.7, 2), headPitch: 0.07 * head * k * w(1.7, 1.2) };
+  if (arms) { o.armL = { a: 0.05 + 0.32 * k * (0.5 + 0.5 * w(2.2, 0)), b: 0.12 + 0.12 * k * w(1.8, 1), e: 0.2 + 0.4 * k * (0.5 + 0.5 * w(2.2, 0.8)) }; o.armR = { a: 0.05 + 0.32 * k * (0.5 + 0.5 * w(2.0, 2.4)), b: 0.12 + 0.12 * k * w(1.6, 0), e: 0.2 + 0.4 * k * (0.5 + 0.5 * w(2.0, 3)) }; }
+  return o;
+}

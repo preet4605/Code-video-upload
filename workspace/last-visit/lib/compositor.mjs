@@ -8,7 +8,8 @@
 import { createCanvas } from './canvas.mjs';
 import { makeCamera } from './kit2/camera3d.mjs';
 import { skyAt, clockAt, lightScreenDir } from './sky.mjs';
-import { drawActor } from './actor.mjs';
+import { drawActor, drawDog } from './actor.mjs';
+
 import { drawCaption } from './captions.mjs';
 import { hash } from './kit2/util.mjs';
 import { hex2rgb } from './rig.mjs';
@@ -30,7 +31,8 @@ export function createCompositor({ W, H, shots, draft }) {
     R.useCam = (path, o = {}) => { const k = path(R.t); R.cam = makeCamera({ pos: k.pos, target: k.target, lens: k.lens, roll: k.roll || 0, W, H, focus: o.focus }); R.camKey = k; R.setLight(); return R.cam; };
     R.setLight = (o = {}) => { const S = R.sky; R.light = { L: lightScreenDir(R.cam, S, o.minUp ?? 0.3), key: S.key, rim: S.rim, shadow: S.shadow, shadowA: 0.5, shadowRGB: '48,58,120', keyA: 0.14, shadowA2: 0.3, ...(m.light || {}), ...o }; };
     R.item = (pos, fn) => { const d = R.cam.project(pos[0], pos[1], pos[2]).depth; R.items.push({ d, fn }); };
-    R.actor = (id, st, opts = {}) => { const s0 = st(R.t); if (s0.hidden) return; const at = s0.at || [0, 0, 0]; R.item(at, () => { const r = drawActor(R, id, st, opts); if (r) R.lastActor = r; }); };
+    R.actor = (id, st, opts = {}) => { const s0 = st(R.t); if (s0.hidden) return; const at = s0.at || [0, 0, 0]; R.item(at, () => { const r = drawActor(R, id, st, opts); if (r) { R.lastActor = r; (R.actorLog ||= {})[id] = r; } }); };
+    R.dog = (st, opts = {}) => { const s0 = st(R.t); if (s0.hidden) return; R.item(s0.at || [0, 0, 0], () => { drawDog(R, st, opts); }); };
     R.flush = () => { R.items.sort((a, b) => b.d - a.d); for (const it of R.items) it.fn(); R.items.length = 0; };
     if (capture) R.capture = (id, layer, bb) => { let e = subjCanvases.get(id); if (!e) { const c = createCanvas(270, 480); e = { canvas: c, ctx: c.getContext('2d'), key: -1 }; subjCanvases.set(id, e); } if (e.key !== gf) { e.ctx.clearRect(0, 0, 270, 480); e.key = gf; } e.ctx.drawImage(layer, bb.x, bb.y, bb.w, bb.h, (bb.x * 270) / W, (bb.y * 480) / H, (bb.w * 270) / W, (bb.h * 480) / H); };
     shot.render(R);

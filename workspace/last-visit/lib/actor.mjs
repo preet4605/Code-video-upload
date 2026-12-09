@@ -10,6 +10,7 @@ import { shadeLayer } from './paperlight.mjs';
 import { contactShadow } from './kit2/grounding.mjs';
 import { hash } from './kit2/util.mjs';
 import { CHARS } from '../assets/index.mjs';
+import { drawBiscuit } from '../assets/biscuit.mjs';
 
 const pool = new Map();
 function getLayer(key, W, H) { let e = pool.get(key); if (!e || e.canvas.width !== W || e.canvas.height !== H) { const canvas = createCanvas(W, H); e = { canvas, ctx: canvas.getContext('2d') }; pool.set(key, e); } return e; }
@@ -71,7 +72,7 @@ export function drawActor(R, id, stFn, opts = {}) {
   const LL = R.lightDirFor ? R.lightDirFor(at) : R.light.L;
   const visit = st.visit || opts.visit || 0;
   shadeLayer(lay, tmp, bb, { ...R.light, L: LL, rim: visit ? '#FFB347' : R.light.rim }, Math.max(1.5, W * 0.0048));
-  if (visit) amberRim(lay, tmp, bb, visit, W);
+  if (visit) { visitGlow(lay, tmp, bb, visit, W, LL, id, t); amberRim(lay, tmp, bb, visit, W); }
   // dissolve (ember): erase a noisy front moving up from the feet/hands, spawn embers along it
   const diss = st.dissolve || 0;
   if (diss > 0) dissolve(lay, bb, diss, id, t, W);
@@ -84,8 +85,10 @@ export function drawActor(R, id, stFn, opts = {}) {
     rf.ctx.globalCompositeOperation = 'destination-out'; const g = rf.ctx.createLinearGradient(0, baseY, 0, baseY + bh); g.addColorStop(0, 'rgba(0,0,0,0.45)'); g.addColorStop(1, 'rgba(0,0,0,1)'); rf.ctx.fillStyle = g; rf.ctx.fillRect(0, baseY, W, bh + 2); rf.ctx.globalCompositeOperation = 'source-over';
     ctx.save(); ctx.globalAlpha = (R.light.reflA ?? 0.55) * (st.alpha ?? 1); ctx.beginPath(); ctx.rect(0, baseY, W, bh); ctx.clip(); ctx.drawImage(rf.canvas, 0, 0); ctx.restore();
   }
-  ctx.save(); ctx.globalAlpha = (st.alpha ?? 1) * (1 - 0.0 * visit);
-  if (visit) { ctx.shadowColor = 'rgba(255,170,60,0.9)'; ctx.shadowBlur = Math.max(6, W * 0.028) * visit; }
+  // paper drop shadow: every figure is a paper layer lying on the background; a soft dark halo (offset away from the light) separates it in value
+  if (opts.paperShadow !== false) { ctx.save(); ctx.globalAlpha = (st.alpha ?? 1) * 0.9; const cl = hex2rgb(spec.col.cloth), lum = (0.2126 * cl[0] + 0.7152 * cl[1] + 0.0722 * cl[2]) / 255; ctx.shadowColor = lum < 0.42 ? `rgba(255,238,205,${R.light.paperGlowA ?? 0.8})` : `rgba(24,20,48,${R.light.paperShadowA ?? 0.55})`; ctx.shadowBlur = Math.max(5, W * 0.024); ctx.shadowOffsetX = lum < 0.42 ? 0 : -LL[0] * W * 0.007; ctx.shadowOffsetY = lum < 0.42 ? 0 : -LL[1] * W * 0.007; ctx.drawImage(lay.canvas, bb.x, bb.y, bb.w, bb.h, bb.x, bb.y, bb.w, bb.h); ctx.restore(); }
+  ctx.save(); ctx.globalAlpha = (st.alpha ?? 1) * (1 - 0.1 * visit);
+  if (visit) { ctx.shadowColor = 'rgba(255,160,50,0.95)'; ctx.shadowBlur = Math.max(8, W * 0.04) * visit; }
   ctx.drawImage(lay.canvas, bb.x, bb.y, bb.w, bb.h, bb.x, bb.y, bb.w, bb.h);
   ctx.restore();
   if (visit || diss) embers(ctx, bb, Math.max(visit, diss ? 1 : 0), diss, id, t, W, st.emberTint);
@@ -94,7 +97,7 @@ export function drawActor(R, id, stFn, opts = {}) {
 }
 
 function amberRim(lay, tmp, bb, k, W) {
-  const { x, y, w, h } = bb, t = tmp.ctx, rw = Math.max(1.5, W * 0.0055);
+  const { x, y, w, h } = bb, t = tmp.ctx, rw = Math.max(2.2, W * 0.0085);
   t.save(); t.clearRect(x, y, w, h); t.drawImage(lay.canvas, x, y, w, h, x, y, w, h);
   t.globalCompositeOperation = 'destination-out'; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) t.drawImage(lay.canvas, x, y, w, h, x + dx * rw, y + dy * rw, w, h);
   t.globalCompositeOperation = 'source-in'; t.fillStyle = `rgba(255,188,80,${0.95 * k})`; t.fillRect(x, y, w, h); t.restore();
@@ -124,4 +127,35 @@ export function embers(ctx, bb, k, diss, id, t, W, tint) {
     ctx.globalAlpha = a * 0.95; ctx.fillStyle = '#FFC85A'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
   }
   ctx.restore();
+}
+
+/** Visit look: warm inner glow on the lit side (value separation), crumbling translucent edge (noise bites along the silhouette edge) */
+function visitGlow(lay, tmp, bb, k, W, L, id, t) {
+  const { x, y, w, h } = bb, c = lay.ctx, cx = x + w / 2, cy = y + h / 2, ext = (Math.abs(L[0]) * w + Math.abs(L[1]) * h) / 2;
+  c.save(); c.globalCompositeOperation = 'source-atop';
+  const g = c.createLinearGradient(cx + L[0] * ext, cy + L[1] * ext, cx - L[0] * ext * 0.2, cy - L[1] * ext * 0.2); g.addColorStop(0, `rgba(255,176,70,${0.28 * k})`); g.addColorStop(1, 'rgba(255,176,70,0)'); c.fillStyle = g; c.fillRect(x, y, w, h);
+  const g2 = c.createLinearGradient(cx - L[0] * ext, cy - L[1] * ext, cx, cy); g2.addColorStop(0, 'rgba(40,28,24,0.28)'); g2.addColorStop(1, 'rgba(40,28,24,0)'); c.fillStyle = g2; c.fillRect(x, y, w, h);
+  c.restore();
+  // translucent crumbling edge: erode the edge band with seeded holes (animated slowly)
+  const rw = Math.max(2.5, W * 0.01), t2 = tmp.ctx; t2.save(); t2.clearRect(x, y, w, h); t2.drawImage(lay.canvas, x, y, w, h, x, y, w, h); t2.globalCompositeOperation = 'destination-out';
+  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) t2.drawImage(lay.canvas, x, y, w, h, x + dx * rw, y + dy * rw, w, h);
+  t2.restore(); // t2 = edge band
+  const cell = Math.max(4, W * 0.012), nx = Math.ceil(w / cell), ny = Math.ceil(h / cell);
+  c.save(); c.globalCompositeOperation = 'destination-out'; c.beginPath();
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { if (hash(i, j, 41 + Math.floor(t * 5)) < 0.3) { c.rect(x + i * cell, y + j * cell, cell * 0.8, cell * 0.8); } }
+  c.clip(); c.globalAlpha = 0.85; c.drawImage(tmp.canvas, x, y, w, h, x, y, w, h); c.restore();
+}
+
+/** BISCUIT: R.dog((t)=>({at:[x,y,z], dir:1|-1, pose, crouch, earFlat, tremble, headTurn, eyeReflect, scale})). Contact shadow + light pass + capture (id 'biscuit'). */
+export function drawDog(R, stFn, opts = {}) {
+  const { ctx, W, H, t, cam } = R, st = stFn(t), at = st.at || [0, 0, 0], p = cam.project(at[0], at[1], at[2]); if (!p.visible) return null;
+  const s = p.scale * (st.scale || 1), bb0 = { x: Math.max(0, Math.floor(p.x - 0.8 * s)), y: Math.max(0, Math.floor(p.y - 0.75 * s)), w: 0, h: 0 }; const x1 = Math.min(W, Math.ceil(p.x + 0.8 * s)), y1 = Math.min(H, Math.ceil(p.y + 0.12 * s)); if (x1 <= bb0.x || y1 <= bb0.y) return null; const bb = { ...bb0, w: x1 - bb0.x, h: y1 - bb0.y };
+  const lay = getLayer('lay', W, H), tmp = getLayer('tmp', W, H); lay.ctx.clearRect(bb.x, bb.y, bb.w, bb.h);
+  contactShadow(ctx, cam, [at[0], at[1], at[2]], { radius: 0.3 * (st.scale || 1), heightM: 0.45, opacity: R.light.shadowA ?? 0.5, aspect: 0.55, color: R.light.shadowRGB || '40,50,110' });
+  lay.ctx.save(); lay.ctx.beginPath(); lay.ctx.rect(bb.x, bb.y, bb.w, bb.h); lay.ctx.clip();
+  const breath = Math.sin((t / 2.6) * Math.PI * 2); drawBiscuit(lay.ctx, { ...st, x: p.x, y: p.y - 0.004 * s * breath, s, t, blink: st.blink ?? blinkAt('biscuit', t) }); lay.ctx.restore();
+  shadeLayer(lay, tmp, bb, { ...R.light, L: R.light.L }, Math.max(1.5, W * 0.004));
+  ctx.save(); ctx.globalAlpha = st.alpha ?? 1; ctx.drawImage(lay.canvas, bb.x, bb.y, bb.w, bb.h, bb.x, bb.y, bb.w, bb.h); ctx.restore();
+  if (R.capture) R.capture('biscuit', lay.canvas, bb);
+  return { bb, foot: p, s };
 }

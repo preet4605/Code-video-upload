@@ -168,3 +168,14 @@ export function glowAt(R, x, y, z, r, col, a = 1) { const p = R.cam.project(x, y
 /** soft-edged contact blob on ground */
 export function groundBlob(R, x, y, z, rx, rz, col = 'rgba(40,50,110,0.3)') { const m = groundEllipse(R.cam, x, y, z, rx, rz); if (!m) return; const c = R.ctx; c.save(); c.setTransform(...m); const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore(); }
 export const horizonY = (cam, y = 0) => { const p = cam.project(cam.pos[0] + cam.fwd[0] * 5000, y, cam.pos[2] + cam.fwd[2] * 5000); return p.y; };
+
+/** shallow depth of field for CU/MCU: call after the set is drawn and BEFORE R.flush() draws the characters. Blurs + dims (+ tints) everything painted so far,
+ *  so the face is brighter and sharper than the soft background (value separation, "real close-up"). o: { blur px@540 (default 3), dim 0..1 (0.3), tint '#2A1E2E' } */
+import { createCanvas } from './canvas.mjs';
+let _bt = null;
+export function bgFocus(R, { blur = 3, dim = 0.3, tint = '#2A1E2E' } = {}) {
+  const { ctx, W, H } = R; if (!_bt || _bt.width !== W || _bt.height !== H) _bt = createCanvas(W, H);
+  const t = _bt.getContext('2d'); t.clearRect(0, 0, W, H); t.drawImage(ctx.canvas, 0, 0);
+  ctx.save(); ctx.filter = `blur(${(blur * W / 540).toFixed(1)}px)`; ctx.drawImage(_bt, 0, 0); ctx.filter = 'none'; ctx.restore();
+  if (dim > 0) { ctx.save(); ctx.globalAlpha = dim; ctx.fillStyle = tint; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+}
