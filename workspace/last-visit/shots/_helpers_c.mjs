@@ -126,16 +126,16 @@ export function lilyOTS(R, { side = -1, size = 0.5, y = 0.72, blur = 5, sway = 0
   // cream collar
   ctx.fillStyle = '#F2E6CF'; ctx.beginPath(); ctx.ellipse(cx, cy + hw * 0.62, hw * 0.55, hw * 0.2, 0, 0, 7); ctx.fill();
   // hair + head
-  ctx.fillStyle = '#181012'; ctx.beginPath(); ctx.ellipse(cx, cy, hw * 0.62, hw * 0.66, 0, 0, 7); ctx.fill();
+  { const hg = ctx.createRadialGradient(cx - side * hw * 0.25, cy - hw * 0.1, hw * 0.05, cx, cy, hw * 0.7); hg.addColorStop(0, '#6B4A3C'); hg.addColorStop(0.5, '#3A2A24'); hg.addColorStop(1, '#2A1D1A'); ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(cx, cy, hw * 0.62, hw * 0.66, 0, 0, 7); ctx.fill(); }
   // braid
-  const bx = cx - side * hw * 0.55, sw = Math.sin(t * 1.7) * hw * 0.04 + sway * hw; ctx.fillStyle = '#201418';
+  const bx = cx - side * hw * 0.55, sw = Math.sin(t * 1.7) * hw * 0.04 + sway * hw; ctx.fillStyle = '#3A2A24';
   for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(bx + sw * i * 0.3, cy + hw * (0.1 + i * 0.22), hw * 0.13, hw * 0.13, 0, 0, 7); ctx.fill(); }
   ctx.fillStyle = '#D7263D'; ctx.beginPath(); ctx.ellipse(bx + sw * 1.4, cy + hw * 1.22, hw * 0.14, hw * 0.07, 0, 0, 7); ctx.fill();
   // beanie + pom
   ctx.fillStyle = '#F2E6CF'; ctx.beginPath(); ctx.ellipse(cx, cy - hw * 0.28, hw * 0.64, hw * 0.46, 0, Math.PI, 0); ctx.fill(); ctx.fillRect(cx - hw * 0.64, cy - hw * 0.3, hw * 1.28, hw * 0.14);
   ctx.beginPath(); ctx.arc(cx + sway * hw, cy - hw * 0.78, hw * 0.2, 0, 7); ctx.fill();
   // warm rim on the sun side
-  ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = rgbaH(rim, 0.55); ctx.lineWidth = W * 0.01; ctx.beginPath(); ctx.ellipse(cx, cy, hw * 0.63, hw * 0.67, 0, -Math.PI * 0.9, -Math.PI * 0.1); ctx.stroke();
+  ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = rgbaH(rim, 0.9); ctx.lineWidth = W * 0.016; ctx.beginPath(); ctx.ellipse(cx, cy, hw * 0.63, hw * 0.67, 0, -Math.PI * 0.9, -Math.PI * 0.1); ctx.stroke();
   ctx.filter = 'none'; ctx.restore();
 }
 
