@@ -5,7 +5,7 @@ import { snowfall } from '../lib/world.mjs';
 import * as P from '../lib/poses.mjs';
 import { dogShade, dogFront, porchGap, snowTufts, bloom, withBlur, step, bump, smooth, lerp } from './_helpers_b.mjs';
 export const meta = { framing: [{ f0: 0, type: 'ms', main: 'boy' }], hour: () => 15.1 };
-const path = withHandheld(keyPath([{ t: 0, pos: [-0.95, 0.55, 0.95], target: [0.3, 0.4, -0.1], lens: 32 }, { t: 2.4, pos: [-0.8, 0.52, 0.8], target: [0.3, 0.38, -0.1], lens: 32, ease: 'inOut' }]), { amp: 0.003 });
+const path = withHandheld(keyPath([{ t: 0, pos: [-0.6, 0.5, 0.6], target: [0.3, 0.38, -0.1], lens: 32 }, { t: 2.4, pos: [-0.5, 0.48, 0.5], target: [0.3, 0.36, -0.1], lens: 32, ease: 'inOut' }]), { amp: 0.003 });
 const squat = { legL: { a: 1.35, k: 2.45, b: 0.2 }, legR: { a: 1.35, k: 2.45, b: 0.2 } };
 export function render(R) {
   R.useCam(path); R.setLight({ L: [-0.7, -0.3] });

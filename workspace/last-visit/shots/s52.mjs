@@ -13,7 +13,7 @@ export function render(R) {
   R.useCam(withHandheld((t) => { const w = warp(t); return { pos: [0.0 + 0.25 * w, 0.6, HZ + 1.3], target: [0.2 + 0.25 * w, 0.45, HZ], lens: 38 }; }, { amp: 0.004 }));
   R.setLight({ L: [0.1, -0.5], minUp: 0.2, rimA: 0.3 });
   pondBack(R, { cold: 0.5, memorial: false });
-  coolBehind(R, { col: 'rgba(12,18,56,0.62)' });
+  coolBehind(R, { col: 'rgba(12,18,56,0.78)' });
   const cam = R.cam;
   // the hole + radiating crack web (grows with tau)
   const m = groundEllipse(cam, HX, 0.004, HZ, 0.95, 0.7);
