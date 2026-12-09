@@ -20,7 +20,7 @@ export function createCompositor({ W, H, shots, draft }) {
   const noise = []; for (let i = 0; i < 4; i++) { const c = createCanvas(128, 128), x = c.getContext('2d'), d = x.createImageData(128, 128); for (let j = 0; j < d.data.length; j += 4) { const v = (hash(i, j, 9) * 255) | 0; d.data[j] = d.data[j + 1] = d.data[j + 2] = v; d.data[j + 3] = 255; } x.putImageData(d, 0, 0); noise.push(c); }
   const noisePat = noise.map((c) => ctx.createPattern(c, 'repeat'));
   const vig = ctx.createRadialGradient(W / 2, H * 0.48, H * 0.3, W / 2, H * 0.5, H * 0.72); vig.addColorStop(0, 'rgba(10,16,40,0)'); vig.addColorStop(1, 'rgba(10,16,40,0.34)');
-  const subjCanvases = new Map();
+  const subjScratch = new Map(), subjCanvases = new Map();
 
   function renderFrame(shot, f, { capture = false, noCaptions = false } = {}) {
     const m = shot.meta, gf = m.start + f;
@@ -33,6 +33,9 @@ export function createCompositor({ W, H, shots, draft }) {
     R.item = (pos, fn) => { const d = R.cam.project(pos[0], pos[1], pos[2]).depth; R.items.push({ d, fn }); };
     R.actor = (id, st, opts = {}) => { const s0 = st(R.t); if (s0.hidden) return; const at = s0.at || [0, 0, 0]; R.item(at, () => { const r = drawActor(R, id, st, opts); if (r) { R.lastActor = r; (R.actorLog ||= {})[id] = r; } }); };
     R.dog = (st, opts = {}) => { const s0 = st(R.t); if (s0.hidden) return; R.item(s0.at || [0, 0, 0], () => { drawDog(R, st, opts); }); };
+    // R.markSubject(id, fn): run any hand-drawn character/prop code (local helpers, plane-drawn dogs) so the motion gate measures its own pixels.
+    // fn draws on R.ctx (swapped to a scratch canvas while measuring); in a normal render it just runs fn().
+    R.markSubject = (id, fn) => { if (!capture) return fn(); let sc = subjScratch.get(W); if (!sc) { const c = createCanvas(W, H); sc = { canvas: c, ctx: c.getContext('2d') }; subjScratch.set(W, sc); } sc.ctx.clearRect(0, 0, W, H); const main = R.ctx; R.ctx = sc.ctx; let r; try { r = fn(); } finally { R.ctx = main; } main.drawImage(sc.canvas, 0, 0); R.capture(id, sc.canvas, { x: 0, y: 0, w: W, h: H }); return r; };
     R.flush = () => { R.items.sort((a, b) => b.d - a.d); for (const it of R.items) it.fn(); R.items.length = 0; };
     if (capture) R.capture = (id, layer, bb) => { let e = subjCanvases.get(id); if (!e) { const c = createCanvas(270, 480); e = { canvas: c, ctx: c.getContext('2d'), key: -1 }; subjCanvases.set(id, e); } if (e.key !== gf) { e.ctx.clearRect(0, 0, 270, 480); e.key = gf; } e.ctx.drawImage(layer, bb.x, bb.y, bb.w, bb.h, (bb.x * 270) / W, (bb.y * 480) / H, (bb.w * 270) / W, (bb.h * 480) / H); };
     shot.render(R);

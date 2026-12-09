@@ -8,7 +8,7 @@
  */
 import { shade } from './rig.mjs';
 const SIZE = { boy: 0.34, visitor: 0.38, lily: 0.24 };
-export function footprints(R, list, { y = 0, ghost = 0, now = R.t, snow = R.sky.snowShade, lit = R.sky.snowLit, life = 0.9, scale = 1 } = {}) {
+export function footprints(R, list, { y = 0, ghost = 0, now = R.t, snow = R.sky.snowShade, lit = R.sky.snowLit, life = 0.9, scale = 1, minPx = 15 } = {}) {
   // Each print is a pressed-in sole: blue-shadowed core (gradient), light lip on the lit side, crisp tread. Melting prints (boy/visitor): form with a sparkle,
   // glass over, then SOFTEN and FILL (core fades and shrinks, lip flattens to snow colour, steam) over `life` seconds. Lily's prints stay.
   const { ctx, cam } = R;
@@ -21,7 +21,8 @@ export function footprints(R, list, { y = 0, ghost = 0, now = R.t, snow = R.sky.
     const O = cam.project(p.x, y + 0.004, p.z); if (!O.visible || O.x < -120 || O.x > R.W + 120 || O.y < -60 || O.y > R.H + 120) continue;
     const A = cam.project(p.x + s, y + 0.004, p.z + c), B = cam.project(p.x + c, y + 0.004, p.z - s);
     const sign = p.foot === 'L' ? -1 : 1, a = ghost ? 0.6 : 1, grow = Math.min(1, 0.55 + age / 0.12 * 0.45);
-    ctx.save(); ctx.setTransform(A.x - O.x, A.y - O.y, B.x - O.x, B.y - O.y, O.x, O.y); ctx.scale(L * grow, L * grow);
+    ctx.save(); ctx.setTransform(A.x - O.x, A.y - O.y, B.x - O.x, B.y - O.y, O.x, O.y); const bk = Math.min(3, Math.max(1, (minPx * R.W / 540) / Math.max(1, O.scale * L))); // far prints are enlarged to at least minPx on screen and get a dark outline (contrast at distance)
+    ctx.scale(L * grow * bk, L * grow * bk);
     const sole = (dx, dy, k = 1) => { ctx.beginPath(); ctx.ellipse(-0.3 + dx, sign * 0.0 + dy, 0.2 * k, 0.16 * k, 0, 0, 7); ctx.ellipse(0.26 + dx, sign * 0.02 + dy, 0.3 * k, 0.2 * k, 0, 0, 7); ctx.rect(-0.3 + dx, -0.1 * k + dy, 0.56, 0.2 * k); };
     // 1. lit lip on the sun side (snow pushed up) and soft outer shadow
     ctx.globalAlpha = (0.9 - 0.7 * soft) * a; sole(0.035, -0.045, 1.12); ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.fill();
@@ -29,6 +30,7 @@ export function footprints(R, list, { y = 0, ghost = 0, now = R.t, snow = R.sky.
     // 2. deep blue core (the pressed depression) - shrinks as it fills
     const kk = Math.max(0.15, 1 - 0.55 * soft); ctx.globalAlpha = Math.min(1, fill * 1.15) * a; sole(0, 0.0, kk);
     const gr = ctx.createLinearGradient(0, -0.25, 0, 0.25); gr.addColorStop(0, ghost ? 'rgba(255,190,90,0.9)' : '#3F5E9E'); gr.addColorStop(1, ghost ? 'rgba(255,150,60,0.9)' : '#6F8FCB'); ctx.fillStyle = gr; ctx.fill();
+    if (bk > 1.15 && fill > 0.2) { ctx.globalAlpha = Math.min(1, fill) * a * 0.85; sole(0, 0, 1.0); ctx.strokeStyle = 'rgba(25,40,100,0.9)'; ctx.lineWidth = 0.06; ctx.stroke(); }
     // 3. tread / heel line so it reads as a boot print
     if (fill > 0.4) { ctx.globalAlpha = 0.55 * fill * a; ctx.strokeStyle = 'rgba(210,230,255,0.9)'; ctx.lineWidth = 0.025; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(0.1 + i * 0.07, -0.12); ctx.lineTo(0.1 + i * 0.07, 0.12); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(-0.42, 0); ctx.lineTo(-0.2, 0); ctx.stroke(); }
     // 4. glass sheen as it melts

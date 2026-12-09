@@ -1,17 +1,18 @@
 // S28 - front porch, 09:00. Wide: the Boy in the doorway, Lily far off in the yard making a snow angel. On the accent (f1631 = local 22) a crash push-in to CU: he presses a mittened fist to his chest, jaw set, breath cloud; then a slow 12% pull-back as he finishes the sentence. Crisp gold sun from camera-left, long blue shadows. Porch rail at the bottom of the wide.
 import { keyPath, withHandheld, withSpring } from '../lib/kit2/camera3d.mjs';
 import { houseExtScene } from '../sets/town.mjs';
-import { snowfall, groundBlob, quad } from '../lib/world.mjs';
+import { snowfall, groundBlob, quad, bgFocus } from '../lib/world.mjs';
 import * as P from '../lib/poses.mjs';
 import { step, bump, lerp, fidget } from './_helpers_a.mjs';
-export const meta = { framing: [{ f0: 0, type: 'geo', main: 'boy' }, { f0: 20, type: 'cu', main: 'boy' }], cuts: [0, 20], hour: () => 9.0, holdOk: [[22, 26]], actHold: { boy: [[22, 28]] } };
+export const meta = { framing: [{ f0: 0, type: 'geo', main: 'boy' }, { f0: 20, type: 'cu', main: 'boy' }], cuts: [0, 20], hour: () => 9.0, holdOk: [[22, 26]], actHold: { boy: [[22, 45]] } };
 const path = withHandheld(withSpring(keyPath([
   { t: 0, pos: [0.4, 1.55, 2.6], target: [0.2, 1.3, -3.2], lens: 40 }, { t: 0.5, pos: [0.38, 1.55, 2.5], target: [0.2, 1.3, -3.2], lens: 40, ease: 'in' },
-  { t: 0.8, pos: [0.3, 2.0, -1.5], target: [0.18, 1.85, -3.2], lens: 85, ease: 'out' }, { t: 1.2, pos: [0.3, 2.0, -1.6], target: [0.18, 1.85, -3.2], lens: 85 },
-  { t: 3.0, pos: [0.4, 2.05, -1.2], target: [0.2, 1.8, -3.2], lens: 80, ease: 'inOut' }]), { duration: 3, freq: 3, zeta: 0.55 }), { amp: 0.004 });
+  { t: 0.8, pos: [0.3, 1.95, -2.15], target: [0.18, 1.8, -3.2], lens: 85, ease: 'out' }, { t: 1.2, pos: [0.3, 1.95, -2.2], target: [0.18, 1.8, -3.2], lens: 85 },
+  { t: 3.0, pos: [0.4, 2.0, -1.95], target: [0.2, 1.8, -3.2], lens: 80, ease: 'inOut' }]), { duration: 3, freq: 3, zeta: 0.55 }), { amp: 0.004 });
 export function render(R) {
   R.useCam(path); R.setLight({ L: [-0.8, -0.4] });
-  houseExtScene(R, { doorOpen: 0.7, lamp: 0.9 });
+  houseExtScene(R, { doorOpen: 0.35, lamp: 0.9 });
+  if (R.t > 0.55) bgFocus(R, { blur: 4, dim: 0.45, tint: '#FFF3DC' });
   const t = R.t, fist = step(t, 0.65, 0.85), L0 = [0.95, -1.0];
   // the snow angel she is making (a pressed shape in the snow that grows as she flails)
   groundBlob(R, L0[0], 0.01, L0[1], 0.5, 0.35, 'rgba(110,140,200,0.35)');

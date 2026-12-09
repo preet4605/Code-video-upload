@@ -5,7 +5,7 @@
  * drawRig(ctx, spec, pose, {s, ox, oy}) draws one character with its feet at (ox,oy) screen px; s = px per metre.
  * pose fields (all optional, radians unless noted): yaw(deg), lean, sideLean, twist, bob, crouch(m),
  *   legL/legR: {a (thigh fwd swing), b (abduct), k (knee flex), f (foot pitch)}, armL/armR: {a (fwd), b (abduct), e (elbow flex), w(forearm twist)},
- *   hand:{L:'open'|'fist'|'point'|'hold'|'flat', R}, headYaw, headPitch, headRoll, face:{brow, mouth, blink(0..1), look:[x,y], blush, tear, expr}, sec:{flapL,flapR,scarf,braid,bun,tail}
+ *   hand:{L:'open'|'fist'|'point'|'hold'|'flat'|'mitten', R}, headYaw, headPitch, headRoll, face:{brow, mouth, blink(0..1), look:[x,y], blush, tear, expr}, sec:{flapL,flapR,scarf,braid,bun,tail}
  */
 import { Path2D } from './canvas.mjs';
 export const D2R = Math.PI / 180;
@@ -210,10 +210,11 @@ function drawHand(ctx, spec, pose, sd, A, wr, el, s) {
   const base = Math.atan2(uy, ux);
   if (g === 'open' || g === 'flat') for (let i = -1.5; i <= 1.5; i++) finger(base + i * 0.28, hr * (g === 'flat' ? 1.0 : 0.8), hr * 0.27);
   else if (g === 'point') { finger(base, hr * 1.5, hr * 0.26); finger(base + 0.9, hr * 0.5, hr * 0.27); finger(base + 1.2, hr * 0.5, hr * 0.27); finger(base - 0.9, hr * 0.5, hr * 0.27); }
+  else if (g === 'mitten') { ctx.beginPath(); ctx.ellipse(hx + ux * hr * 0.45, hy + uy * hr * 0.45, hr * 1.05, hr * 1.3, base + Math.PI / 2, 0, 7); paintEdge(ctx, col, s, shade(col, 0.72)); const tt = base + (sd > 0 ? -1 : 1) * 1.05; ctx.beginPath(); ctx.ellipse(hx + Math.cos(tt) * hr * 0.85, hy + Math.sin(tt) * hr * 0.85, hr * 0.42, hr * 0.62, tt + Math.PI / 2, 0, 7); paintEdge(ctx, col, s, shade(col, 0.72)); ctx.beginPath(); ctx.moveTo(wr.x, wr.y); ctx.lineTo(wr.x, wr.y); } // mitten: one bulb + thumb sleeve, no fingers
   else if (g === 'hold') { for (let i = -1.5; i <= 1.5; i++) finger(base + i * 0.42 + 0.0, hr * 0.7, hr * 0.28); } // fingers wrap around the prop
   else { for (let i = -1.5; i <= 1.5; i++) { const fx = hx + Math.cos(base + i * 0.5) * hr * 0.6, fy = hy + Math.sin(base + i * 0.5) * hr * 0.6; ctx.beginPath(); ctx.arc(fx, fy, hr * 0.3, 0, 7); paintEdge(ctx, col, s, shade(col, 0.72)); } }
   // thumb
-  const th = base + (sd > 0 ? -1 : 1) * 1.25; capsule(ctx, { x: hx + Math.cos(th) * hr * 0.4, y: hy + Math.sin(th) * hr * 0.4 }, { x: hx + Math.cos(th - (sd > 0 ? -0.35 : 0.35)) * hr * 1.3, y: hy + Math.sin(th - (sd > 0 ? -0.35 : 0.35)) * hr * 1.3 }, hr * 0.3, hr * 0.26); paintEdge(ctx, col, s, shade(col, 0.72));
+  const th = base + (sd > 0 ? -1 : 1) * 1.25; if (g !== 'mitten') capsule(ctx, { x: hx + Math.cos(th) * hr * 0.4, y: hy + Math.sin(th) * hr * 0.4 }, { x: hx + Math.cos(th - (sd > 0 ? -0.35 : 0.35)) * hr * 1.3, y: hy + Math.sin(th - (sd > 0 ? -0.35 : 0.35)) * hr * 1.3 }, hr * 0.3, hr * 0.26); paintEdge(ctx, col, s, shade(col, 0.72));
   A.handPos = { x: hx, y: hy, ux, uy, hr };
 }
 

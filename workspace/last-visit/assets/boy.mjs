@@ -56,10 +56,11 @@ export const boy = {
     ctx.beginPath(); ctx.arc(0, -ry * 1.13, rx * 0.12, 0, 7); ctx.fillStyle = shade(HAT, 1.12); ctx.fill();
     const flapA = (sec.lx || 0) * 1.1, wide = Math.abs(cs);
     for (const sd of [-1, 1]) {
-      if (Math.abs(sn) > 0.5 && sd * sn < 0 && Math.abs(sn) > 0.8) { /* far flap hidden in profile */ }
-      const x = sd * rx * (0.95 * wide + 0.1) * 1;
-      hang(ctx, x, -ry * 0.25, ry * 1.05, rx * 0.5, (sd * 0.07 + flapA + (sec.ly || 0) * 0.0) * (sd === (sn > 0 ? 1 : -1) ? 1 : 1), shade(HAT, 0.92), s, 0.75);
-      ctx.beginPath(); ctx.arc(x + Math.sin(flapA) * ry * 1.0, -ry * 0.25 + ry * 1.0, rx * 0.12, 0, 7); ctx.fillStyle = shade(HAT, 0.8); ctx.fill();
+      const face = sn > 0 ? 1 : -1, out = sec.flapOut || 0; // the flap on the FACE side hides behind the head once he turns (it used to hang over the eye/nose in profile); sec.flapOut 0..1 swings the near flap outward
+      if (sd === face && Math.abs(sn) > 0.45) continue;
+      const x = sd * rx * (0.95 * wide + 0.1) - (sd === -face ? sd * rx * 0.1 * Math.abs(sn) * -1 : 0) + sd * rx * 0.22 * out;
+      hang(ctx, x, -ry * 0.25, ry * 1.05, rx * 0.5, sd * 0.07 + flapA + sd * 0.55 * out, shade(HAT, 0.92), s, 0.75);
+      ctx.beginPath(); ctx.arc(x + Math.sin(flapA + sd * 0.55 * out) * ry * 1.0, -ry * 0.25 + ry * 1.0, rx * 0.12, 0, 7); ctx.fillStyle = shade(HAT, 0.8); ctx.fill();
     }
   },
 };

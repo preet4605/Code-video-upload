@@ -7,7 +7,10 @@
  */
 import { solveSkeleton } from './rig.mjs';
 const lerp = (a, b, t) => a + (b - a) * t, cosE = (u) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, u)));
-export function cycleLength(spec, kind, speed) { const H = spec.h; return kind === 'run' ? H * (0.95 + 0.22 * Math.min(speed, 4.2)) : H * (0.62 + 0.1 * Math.min(speed, 1.6)); }
+const isKid = (spec) => spec.h < 1.4; // children: upright stance leg + higher cadence (Builder B's kidRun, upstreamed)
+const KC = 0.35, KRD = 0.36, kcos = (u) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, u)));
+export function kidRunLeg(p) { if (p < KRD) { const u = p / KRD; return { a: lerp(KC, -KC, u), k: 0.02 + 0.05 * Math.sin(Math.PI * u), f: lerp(0, 0.5, Math.max(0, (u - 0.6) / 0.4)), lift: 0 }; } const u = (p - KRD) / (1 - KRD), e = kcos(u); return { a: lerp(-KC, KC, e) + 0.3 * Math.sin(Math.PI * u), k: 1.9 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.1)), 0.9), f: lerp(0.5, -0.1, u), lift: 0 }; }
+export function cycleLength(spec, kind, speed) { const H = spec.h; if (kind === 'run' && isKid(spec)) return 0.245 * speed + 0.1; return kind === 'run' ? H * (0.95 + 0.22 * Math.min(speed, 4.2)) : H * (0.62 + 0.1 * Math.min(speed, 1.6)); }
 export const gaitPhase = (spec, kind, speed, t) => (speed * t) / cycleLength(spec, kind, speed);
 function leg(kind, p, q) {
   const run = kind === 'run', d = run ? 0.36 : 0.6;
@@ -18,7 +21,7 @@ function leg(kind, p, q) {
 }
 export function walkPose(spec, phase, speed = 1.2, kind = 'walk') {
   const run = kind === 'run', ph = ((phase % 1) + 1) % 1, pL = ph, pR = (ph + 0.5) % 1;
-  const L = leg(kind, pL), R = leg(kind, pR);
+  const kidRun = run && isKid(spec), L = kidRun ? kidRunLeg(pL) : leg(kind, pL), R = kidRun ? kidRunLeg(pR) : leg(kind, pR);
   const d = run ? 0.36 : 0.6, spL = Math.sin(2 * Math.PI * ph), spR = -spL;
   let air = 0;
   if (run) { const f = (p) => (p >= d && p < 0.5 ? (p - d) / (0.5 - d) : p >= d + 0.5 - 0.0 && p < 1 ? (p - (d + 0.5)) / (0.5 - d) : -1); const a1 = f(pL); if (a1 >= 0 && a1 <= 1) air = Math.sin(Math.PI * a1); const pp = (pL + 0.5) % 1; const a2 = f(pp); if (a2 >= 0 && a2 <= 1) air = Math.max(air, Math.sin(Math.PI * a2)); air *= 0.045 * spec.h; }

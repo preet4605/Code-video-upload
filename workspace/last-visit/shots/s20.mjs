@@ -5,9 +5,9 @@ import { rectOn } from '../lib/world.mjs';
 import { CHARS } from '../assets/index.mjs';
 import * as P from '../lib/poses.mjs';
 import { step, bump, lerp, pathWalker, fidget } from './_helpers_a.mjs';
-export const meta = { framing: [{ f0: 0, type: 'geo' }], noSubject: true, hour: () => 7.9 };
-const path = withHandheld(keyPath([{ t: 0, pos: [0.05, 1.35, 3.9], target: [0, 1.25, -5], lens: 28 }, { t: 1.4, pos: [0.05, 1.35, 0.3], target: [0, 1.25, -6], lens: 28 }, { t: 1.75, pos: [0.0, 1.35, -0.3], target: [0.93, 1.3, -3.2], lens: 40, ease: 'inOut' }, { t: 2.8, pos: [0.05, 1.35, -0.6], target: [0.93, 1.3, -3.2], lens: 40 }]), { amp: 0.006 });
-const lily = pathWalker(CHARS.lily, [[-0.5, -0.2], [-0.5, -6.2]], { speed: 1.9, kind: 'run' }), boy = pathWalker(CHARS.boy, [[0.15, 0.9], [0.15, -6.2]], { speed: 1.9, kind: 'run' });
+export const meta = { framing: [{ f0: 0, type: 'geo' }], noSubject: true, hour: () => 7.9, locomotion: [{ id: 'lily', fn: (t) => ({ ...lilyW(t), at: [0, 0, 2.6 * t], yaw: 0, worldYaw: 0 }), t0: 0.3, t1: 2.2, speed: 2.6 }] };
+const path = withHandheld(keyPath([{ t: 0, pos: [0.05, 1.35, 3.9], target: [0, 1.25, -5], lens: 28 }, { t: 1.4, pos: [0.05, 1.35, 0.4], target: [0, 1.25, -6], lens: 28 }, { t: 1.75, pos: [0.0, 1.35, -0.3], target: [0.93, 1.3, -3.2], lens: 40, ease: 'inOut' }, { t: 2.8, pos: [0.05, 1.35, -0.6], target: [0.93, 1.3, -3.2], lens: 40 }]), { amp: 0.006 });
+const lilyW = (t) => pathWalker(CHARS.lily, [[-0.5, 0.83], [-0.5, -6.2]], { speed: 2.6, kind: 'run' })(t), lily = pathWalker(CHARS.lily, [[-0.5, 0.83], [-0.5, -6.2]], { speed: 2.6, kind: 'run' }), boy = pathWalker(CHARS.boy, [[0.15, 1.9], [0.15, -6.2]], { speed: 2.6, kind: 'run' });
 export function render(R) {
   R.useCam(path); R.setLight({ L: [0.6, -0.3] });
   const t = R.t;

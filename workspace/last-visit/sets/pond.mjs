@@ -6,7 +6,7 @@
  *   pondFront(R, o)  foreground reeds / bank lip (call after R.flush())
  * World: ice y=0 for z > -9; bank edge z=-9; far shore beyond. Camera sits at +z looking toward -z. Memorial at (-2.4, 0.12, -9.8).
  */
-import { plane, paper, P, groundSnow, groundEllipse, pine, bareTree, glowAt, smoke, snowfall, deckle, horizonY, rgbaH } from '../lib/world.mjs';
+import { sunDisc, plane, paper, P, groundSnow, groundEllipse, pine, bareTree, glowAt, smoke, snowfall, deckle, horizonY, rgbaH } from '../lib/world.mjs';
 import { drawSky } from '../lib/sky.mjs';
 import { shade, mixc } from '../lib/rig.mjs';
 import { hash, mulberry32 } from '../lib/kit2/util.mjs';
@@ -63,6 +63,7 @@ export function pondBack(R, o = {}) {
   const { ctx, cam, W, H, sky } = R, hy = horizonY(cam);
   const cold = o.cold || 0; if (cold) R.flash = cold;
   drawSky(ctx, W, H, hy, sky, cam, { seed: 2 });
+  if (o.sun) sunDisc(R, o.sun === true ? {} : o.sun);
   scenery(R, o, false);
   // snow bank (slightly raised) beyond the ice edge
   groundSnow(R, { y: 0.12, zNear: ICE_EDGE_Z, zFar: -90, lit: sky.snowLit, shd: sky.snowShade, far: mixc(sky.snowLit, sky.hor, 0.5), drifts: 22, seed: 11, area: [-30, 30, -60, ICE_EDGE_Z], glints: 60 });

@@ -6,7 +6,7 @@ import * as P from '../lib/poses.mjs';
 import { step, bump, lerp, fidget, fgBlob } from './_helpers_a.mjs';
 import { hash } from '../lib/kit2/util.mjs';
 export const meta = { framing: [{ f0: 0, type: 'cu', main: 'lily' }], hour: () => 8.2 };
-const path = withHandheld(keyPath([{ t: 0, pos: [0.3, 1.06, -0.2], target: [0.3, 1.05, -1.9], lens: 100 }, { t: 1.57, pos: [0.3, 1.06, -0.4], target: [0.3, 1.05, -1.9], lens: 100, ease: 'inOut' }]), { amp: 0.002 });
+const path = withHandheld(keyPath([{ t: 0, pos: [0.3, 0.98, -0.5], target: [0.3, 0.98, -1.9], lens: 100 }, { t: 1.57, pos: [0.3, 0.98, -0.7], target: [0.3, 0.98, -1.9], lens: 100, ease: 'inOut' }]), { amp: 0.002 });
 export function render(R) {
   R.useCam(path); R.setLight({ L: [-0.6, -0.15] });
   const t = R.t, fl = bump(t, 1.0, 0.45), halo = 0.35 + 0.65 * step(t, 0.75, 0.95) + 0.4 * fl;

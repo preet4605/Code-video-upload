@@ -179,3 +179,11 @@ export function bgFocus(R, { blur = 3, dim = 0.3, tint = '#2A1E2E' } = {}) {
   ctx.save(); ctx.filter = `blur(${(blur * W / 540).toFixed(1)}px)`; ctx.drawImage(_bt, 0, 0); ctx.filter = 'none'; ctx.restore();
   if (dim > 0) { ctx.save(); ctx.globalAlpha = dim; ctx.fillStyle = tint; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 }
+
+/** sun disc + glow at a world point (call right after drawSky, before hills/trees so they occlude it). o: {x=-40,y=14,z=-150, r=7 (m), col='#FFE2A0', glow=1, rays=0..1} */
+export function sunDisc(R, o = {}) {
+  const { ctx } = R, p = R.cam.project(o.x ?? -40, o.y ?? 14, o.z ?? -150); if (!p.visible) return;
+  const r = Math.max(6, p.scale * (o.r ?? 7)), col = o.col || '#FFE2A0', g = o.glow ?? 1;
+  ctx.save(); const gr = ctx.createRadialGradient(p.x, p.y, r * 0.5, p.x, p.y, r * 7); gr.addColorStop(0, `rgba(255,226,160,${0.55 * g})`); gr.addColorStop(1, 'rgba(255,226,160,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 0, R.W, R.H);
+  ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,250,235,0.7)'; ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.7, 0, 7); ctx.fill(); ctx.restore();
+}

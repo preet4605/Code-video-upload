@@ -5,7 +5,7 @@
  *   streetScene(R,o)   o:{title, sheetWindows}
  *   houseExtScene(R,o) o:{doorOpen 0..1, lamp 0..1}  -> returns anchors {door:[x,0,z], porchFront:z,...}
  */
-import { plane, paper, P, groundSnow, pine, bareTree, houseFace, box, quad, rectOn, smoke, glowAt, fence, snowfall, groundBlob, groundEllipse, horizonY, rgbaH } from '../lib/world.mjs';
+import { sunDisc, plane, paper, P, groundSnow, pine, bareTree, houseFace, box, quad, rectOn, smoke, glowAt, fence, snowfall, groundBlob, groundEllipse, horizonY, rgbaH } from '../lib/world.mjs';
 import { drawSky } from '../lib/sky.mjs';
 import { shade, mixc } from '../lib/rig.mjs';
 import { hash, mulberry32 } from '../lib/kit2/util.mjs';
@@ -17,6 +17,7 @@ export const HOUSE = { x: 3.4, z: -20, y: -0.6 }; // red-door house in the villa
 export function villageScene(R, o = {}) {
   const { ctx, cam, W, H, sky } = R, hy = horizonY(cam);
   drawSky(ctx, W, H, hy, sky, cam, { seed: 5 });
+  if (o.sun) sunDisc(R, o.sun === true ? {} : o.sun);
   const hz = (c, z) => mixc(c, mixc(sky.hor, sky.mid, 0.3), haze(R, z));
   // far hills
   plane(R, 0, -2, -150, (c) => { paper(c, [[-300, 0], [-300, 30], [-200, 55], [-120, 38], [-40, 66], [60, 44], [150, 70], [300, 36], [300, 0]], hz('#8A78B4', -150), { shadow: 0, edge: false }); });
@@ -70,6 +71,7 @@ export function houseBox(R, x, z, w, h, d, { wall = '#C9A27A', roof = '#7B8794',
 export function streetScene(R, o = {}) {
   const { ctx, cam, W, H, sky } = R, hy = horizonY(cam);
   drawSky(ctx, W, H, hy, sky, cam, { seed: 7 });
+  if (o.sun) sunDisc(R, o.sun === true ? {} : o.sun);
   const hz = (c, z) => mixc(c, mixc(sky.hor, sky.mid, 0.3), haze(R, z));
   plane(R, 0, 0, -120, (c) => { paper(c, [[-250, 0], [-250, 22], [-140, 36], [-40, 24], [60, 44], [170, 28], [250, 34], [250, 0]], hz('#7A74B4', -120), { shadow: 0, edge: false }); });
   groundSnow(R, { y: 0, zNear: 60, zFar: -110, lit: sky.snowLit, shd: sky.snowShade, drifts: 30, seed: 8, area: [-9, 9, -50, 6], glints: 50 });
@@ -89,6 +91,7 @@ export const HX = { x: 0, wallZ: -4.2, porchZ: -2.6, doorX: 0.0 };
 export function houseExtScene(R, o = {}) {
   const { ctx, cam, W, H, sky } = R, hy = horizonY(cam), hz = (c, z) => mixc(c, mixc(sky.hor, sky.mid, 0.3), haze(R, z));
   drawSky(ctx, W, H, hy, sky, cam, { seed: 9, glow: o.glow ?? 1 });
+  if (o.sun) sunDisc(R, o.sun === true ? {} : o.sun);
   plane(R, 0, 0, -120, (c) => { paper(c, [[-250, 0], [-250, 26], [-120, 40], [-30, 30], [70, 50], [160, 32], [250, 40], [250, 0]], hz('#7A74B4', -120), { shadow: 0, edge: false }); });
   // roofline of neighbours / row of village houses behind
   for (let i = 0; i < 9; i++) plane(R, -22 + i * 6 + hash(2, i) * 2, 0, -40, (c) => houseFace(c, 4 + hash(3, i) * 2, 2.6, { wall: hz(WALLS[i % 6], -40), roof: hz(ROOFS[i % 4], -40), snow: hz('#EEF5FB', -40), door: null, glow: o.lamp ?? 0.8, chimney: true, windows: 2, seed: i }));
