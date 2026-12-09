@@ -13,3 +13,6 @@
 - Better mitten/fist hand shapes; hug/contact IK helper; footprints basis robustness at close range (local stampPrint used).
 - Visitor face/skin separation from the sunset sky: gate separation fails in most CUs (0.03-0.16 vs 0.18).
 - Biscuit ECU eye: S66 uses a local drawn eye, not the biscuit asset.
+7. lib/gait.mjs run cycle fails its own locomotion gate (hip 0.73/0.92, slide 0.7+). Local fix in shots/_helpers_b.mjs (kidRun/runLeg/gateFn: straight stance leg, higher cadence). Please fold into lib/gait.mjs.
+8. Boy hat flaps cover the face once yaw (body+head) passes ~35 degrees (S37, S52, S57 limited to ~30). A flap-out option in assets/boy.mjs would help.
+9. Local dogFront is not registered with motion_check; S36/S38 are typed 'insert'. Swapping to R.dog would let them be measured.
