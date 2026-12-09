@@ -6,7 +6,7 @@ export const dad = {
   id: 'dad', h: 1.8, reflects: true, age: 38, foreSkin: true,
   prop: { ankle: 0.055, legLen: 0.88, torso: 0.54, neck: 0.055, headH: 0.245, headW: 0.86, shHalf: 0.29, hipHalf: 0.115, upperArm: 0.31, foreArm: 0.28, armR: 0.058, legR: 0.078, handR: 0.05, footLen: 0.26 },
   col: { skin: '#C98E67', skinShade: '#AE7753', cloth: RUST, sleeve: RUST, pants: '#33353C', boots: '#2d2220', hair: '#1a1210' },
-  face: { eye: 0.15, sep: 0.42, eyeY: 0.08, iris: '#2e1c12', brow: '#1a1210', browW: 0.011 },
+  face: { eye: 0.18, sep: 0.42, eyeY: 0.1, browK: 1.2, iris: '#2e1c12', brow: '#1a1210', browW: 0.011 },
   torso: [ { y: -0.06, wx: 0.2, wz: 0.15 }, { y: 0.12, wx: 0.225, wz: 0.16 }, { y: 0.32, wx: 0.28, wz: 0.17 }, { y: 0.48, wx: 0.34, wz: 0.16 }, { y: 0.56, wx: 0.28, wz: 0.12 } ],
   torsoDetail(ctx, { ring, s, facing, side }) {
     const b = ringBox(ring), cx = (b.x0 + b.x1) / 2 + side * (b.x1 - b.x0) * 0.22, w = b.x1 - b.x0, h = b.y1 - b.y0;

@@ -21,11 +21,11 @@ export function createCompositor({ W, H, shots, draft }) {
   const vig = ctx.createRadialGradient(W / 2, H * 0.48, H * 0.3, W / 2, H * 0.5, H * 0.72); vig.addColorStop(0, 'rgba(10,16,40,0)'); vig.addColorStop(1, 'rgba(10,16,40,0.34)');
   const subjCanvases = new Map();
 
-  function renderFrame(shot, f, { capture = false } = {}) {
+  function renderFrame(shot, f, { capture = false, noCaptions = false } = {}) {
     const m = shot.meta, gf = m.start + f;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
     ctx.fillStyle = '#111'; ctx.fillRect(0, 0, W, H);
-    const R = { ctx, W, H, f, t: f / 30, gf, T: gf / 30, meta: m, items: [], draft, light: {} };
+    const R = { ctx, W, H, f, t: f / 30, gf, T: gf / 30, meta: m, items: [], draft, light: {}, noCaptions };
     R.hour = m.hour ? m.hour(R.t, gf) : clockAt(gf); R.sky = skyAt(R.hour);
     R.useCam = (path, o = {}) => { const k = path(R.t); R.cam = makeCamera({ pos: k.pos, target: k.target, lens: k.lens, roll: k.roll || 0, W, H, focus: o.focus }); R.camKey = k; R.setLight(); return R.cam; };
     R.setLight = (o = {}) => { const S = R.sky; R.light = { L: lightScreenDir(R.cam, S, o.minUp ?? 0.3), key: S.key, rim: S.rim, shadow: S.shadow, shadowA: 0.5, shadowRGB: '48,58,120', keyA: 0.14, shadowA2: 0.3, ...(m.light || {}), ...o }; };
@@ -47,7 +47,7 @@ export function createCompositor({ W, H, shots, draft }) {
     ctx.fillStyle = vig; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.07; ctx.fillStyle = noisePat[gf % 4]; ctx.translate(hash(gf, 1) * 128, hash(gf, 2) * 128); ctx.fillRect(-128, -128, W + 256, H + 256); ctx.restore();
     if (m.letterbox) { const lb = m.letterbox(R.t); if (lb > 0) { ctx.fillStyle = '#000'; const bh = lb * H * 0.1; ctx.fillRect(0, 0, W, bh); ctx.fillRect(0, H - bh, W, bh); } }
-    if (!m.noCaptions) drawCaption(ctx, W, H, gf, { yBase: m.captionY ? m.captionY * H : null });
+    if (!m.noCaptions && !R.noCaptions) drawCaption(ctx, W, H, gf, { yBase: m.captionY ? m.captionY * H : null });
     if (m.fadeIn && R.t < m.fadeIn) { ctx.fillStyle = `rgba(0,0,0,${1 - R.t / m.fadeIn})`; ctx.fillRect(0, 0, W, H); }
   }
   return { canvas, ctx, renderFrame, W, H, subjCanvases };

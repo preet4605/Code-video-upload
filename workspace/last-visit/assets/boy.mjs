@@ -6,7 +6,7 @@ export const boy = {
   id: 'boy', h: 1.5, reflects: false, age: 12,
   prop: { ankle: 0.05, legLen: 0.56, torso: 0.45, neck: 0.03, headH: 0.31, headW: 0.95, shHalf: 0.2, hipHalf: 0.1, upperArm: 0.27, foreArm: 0.26, armR: 0.05, legR: 0.072, handR: 0.048, footLen: 0.2 },
   col: { skin: '#D99D6E', skinShade: '#BE8359', cloth: TEAL, sleeve: TEAL, pants: '#2B3340', boots: '#4A3426', glove: '#2E7480', cuff: '#173F49', hair: '#1c1412', scarf: MUST },
-  face: { eye: 0.19, sep: 0.4, eyeY: 0.1, iris: '#3b2417', brow: '#1c1412', browW: 0.009 },
+  face: { eye: 0.215, sep: 0.4, eyeY: 0.12, iris: '#3b2417', brow: '#1c1412', browW: 0.009 },
   torso: [
     { y: -0.13, wx: 0.255, wz: 0.175 }, { y: 0.02, wx: 0.245, wz: 0.17, sway: 0.0 }, { y: 0.22, wx: 0.235, wz: 0.16 }, { y: 0.4, wx: 0.255, wz: 0.155 }, { y: 0.49, wx: 0.2, wz: 0.12 },
   ],
@@ -23,11 +23,12 @@ export const boy = {
   drawNeckWear(ctx, { sk, pr, s, pose, phase }) {
     const nb = pr(sk.neckBase), sec = pose.sec || {}, facing = Math.cos(sk.yaw);
     const tailFront = facing > -0.2; // tail hangs over the front-left chest when we see his front, down the back otherwise
-    if (phase === 'back') { if (!tailFront) tail(1); return; }
-    // collar ring (scarf wrap) at the neck - always in front pass
-    ctx.beginPath(); ctx.ellipse(nb.x, nb.y + s * 0.012, s * (0.095 + 0.03 * Math.abs(facing)), s * 0.05, 0, 0, 7); paintEdge(ctx, MUST, s, shade(MUST, 0.7));
-    ctx.beginPath(); ctx.ellipse(nb.x - s * 0.02, nb.y + s * 0.02, s * 0.06, s * 0.03, 0, 0, 7); ctx.fillStyle = shade(MUST, 1.1); ctx.fill();
+    // collar ring (scarf wrap) is drawn in the BACK pass (behind the chin); the tail hangs in front when we see his front
+    if (phase === 'back') { collar(); if (!tailFront) tail(1); return; }
     if (tailFront) tail(0);
+    return;
+    function collar() { ctx.beginPath(); ctx.ellipse(nb.x, nb.y + s * 0.012, s * (0.095 + 0.03 * Math.abs(facing)), s * 0.05, 0, 0, 7); paintEdge(ctx, MUST, s, shade(MUST, 0.7));
+    ctx.beginPath(); ctx.ellipse(nb.x - s * 0.02, nb.y + s * 0.02, s * 0.06, s * 0.03, 0, 0, 7); ctx.fillStyle = shade(MUST, 1.1); ctx.fill(); }
     function tail(back) {
       const lag = (sec.lx || 0), sw = lag * 0.9 + (sec.wind || 0);
       const ox = nb.x + s * (back ? 0.0 : 0.075) * (1) + Math.sin(sk.yaw) * s * 0.04, oy = nb.y + s * 0.03, len = s * 0.42, w = s * 0.075;

@@ -6,7 +6,7 @@ export const mom = {
   id: 'mom', h: 1.65, reflects: true, age: 34,
   prop: { ankle: 0.05, legLen: 0.78, torso: 0.5, neck: 0.045, headH: 0.235, headW: 0.84, shHalf: 0.17, hipHalf: 0.105, upperArm: 0.29, foreArm: 0.26, armR: 0.037, legR: 0.062, handR: 0.036, footLen: 0.22 },
   col: { skin: '#E0A987', skinShade: '#C58F70', cloth: PLUM, sleeve: PLUM, pants: '#4A3C50', boots: '#3a2a2a', cuff: '#E3C06A', hair: '#2a1a16' },
-  face: { eye: 0.17, sep: 0.42, eyeY: 0.08, iris: '#3b2417', brow: '#2a1a16', browW: 0.0075 },
+  face: { eye: 0.205, lash: true, jaw: 0.8, sep: 0.42, eyeY: 0.1, iris: '#3b2417', brow: '#2a1a16', browW: 0.0075 },
   torso: [ { y: -0.44, wx: 0.2, wz: 0.15, sway: 1 }, { y: -0.2, wx: 0.205, wz: 0.145, sway: 0.6 }, { y: 0.0, wx: 0.2, wz: 0.145 }, { y: 0.19, wx: 0.15, wz: 0.115 }, { y: 0.35, wx: 0.168, wz: 0.135, zc: 0.03 }, { y: 0.45, wx: 0.175, wz: 0.115 }, { y: 0.52, wx: 0.15, wz: 0.09 } ],
   torsoDetail(ctx, { ring, s, facing, side, C }) {
     const b = ringBox(ring), cx = (b.x0 + b.x1) / 2 + side * (b.x1 - b.x0) * 0.2, w = b.x1 - b.x0, h = b.y1 - b.y0;

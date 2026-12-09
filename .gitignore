@@ -1,2 +1,3 @@
 workspace/downloads/**/*.wav
 workspace/last-visit/renders/
+workspace/last-visit/node_modules/
